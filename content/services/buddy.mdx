@@ -14,58 +14,47 @@ tags:
   - devops
 freeTierDetails:
   summary: >-
-    Docs describe Free with 1 seat, 2 concurrent runs, $1 monthly credit and
-    1 GB cache, but current pricing lists only a card-required trial and paid
-    plans. New-account Free availability is unconfirmed.
+    Buddy's pricing and plan docs no longer list a Free plan. New workspaces
+    get a 14-day trial that requires a card, with $5 of usage credit, then must
+    choose the paid Pro or Team plan.
   limits:
-    - 1 seat
-    - 2 concurrent pipeline runs
-    - $1 per month in compute and storage credit
-    - 1 GB pipeline cache
+    - No Free plan on the current pricing page or plans documentation
+    - Trial lasts 14 days or until its $5 usage credit is used, whichever comes first
+    - Trial includes 2 concurrents, 10 GB of pipeline cache and free extra seats
+    - Pro costs $29 per month with pay-as-you-go usage
   caveats:
-    - Current pricing requires a card for the trial; Free availability for new accounts conflicts with the docs
-    - Free workspaces freeze after 60 days with no login and are deleted 30 days
-      later; running pipelines do not count as activity
-    - Free excludes SSO and advanced permissions; Sandboxes are included
-    - Pipelines and sandboxes stop when the monthly usage credit is exhausted
-  resetPeriod: monthly
-  requiresCard: unknown
-  freeTierType: always-free
+    - A credit card is required to start the trial
+    - After the trial the workspace stays read-only until you select Pro or Team
+    - The current docs do not say what happens to workspaces that were already on Free
+  resetPeriod: none
+  requiresCard: true
+  freeTierType: trial
   hasHardCap: true
   overageRisk: low
   billingRiskNotes:
-    - Free has no pay-as-you-go billing; work stops until credit renews or the workspace is upgraded
-    - Compute and storage draw from the same $1 monthly credit
+    - The trial stops when its credit is used up; Pro and Team bill usage pay-as-you-go on top of the monthly fee
 quickstartSteps:
-  - First confirm whether Buddy still offers the documented Free plan to new
-    accounts; current pricing lists only a card-required trial and paid plans.
-  - If eligible, sign in with Google, GitHub, GitLab, or Bitbucket and create
-    a workspace. The docs describe a 14-day Team trial followed by Free, Pro,
-    or Team selection; current pricing instead lists Pro or Team.
-  - Create a project in the workspace and open it. It starts on an empty
-    Pipelines tab.
-  - Click New pipeline. Give it a name and a description, pick x64 or ARM64, and
-    set the RAM and vCPU for each run.
-  - Add actions such as build, test, or deploy, then run the pipeline and read
-    the log.
+  - Check the pricing page first; Buddy now offers only a 14-day trial that requires a card, then Pro or Team.
+  - Sign in with Google, GitHub, GitLab, or Bitbucket and create a workspace, which starts the trial.
+  - Create a project in the workspace and open it. It starts on an empty Pipelines tab.
+  - Click New pipeline, give it a name, and set the resources for each run.
+  - Add actions such as build, test, or deploy, run the pipeline, and watch the trial credit before it runs out.
 whenToUse: >-
-  Use Buddy when you want a visual pipeline editor for one small project and can
-  live with one seat and a small monthly compute and storage credit.
+  Consider Buddy when a paid CI/CD plan fits your budget and you want a visual
+  pipeline editor; use the 14-day trial to test one project first.
 whenNotToUse: >-
-  Avoid it when several people need seats, when more than two pipelines must
-  run at once, or when you need SSO and advanced permissions. Avoid it if you
-  cannot log in at least every 60 days.
+  Avoid it when you need an ongoing free CI/CD plan or cannot add a card to
+  start a trial.
 bestFor:
-  - solo developers
-  - one small project
+  - teams evaluating a paid visual pipeline tool
+  - short trials of one project
   - visual pipeline setup
 avoidIf:
-  - more than one seat
-  - more than two concurrent pipeline runs
-  - SSO and advanced permissions on the free plan
-  - long gaps without logging in
+  - needing an ongoing free plan
+  - not wanting to add a card for a trial
+  - long-running free CI for side projects
 productionReadiness: production-light
-lastUpdated: 2026-11-23
+lastUpdated: 2026-11-30
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://buddy.works/'
@@ -75,48 +64,52 @@ sourceUrls:
   - https://buddy.works/docs/basics/billing-and-usage/features
   - https://buddy.works/docs/basics/billing-and-usage/gbmin
   - https://buddy.works/docs/pipelines/introduction/creating-pipeline/pipeline-ui
-lastVerified: 2026-11-15
+lastVerified: 2026-11-30
 pricingUrl: 'https://buddy.works/pricing'
+status: ended
+changes:
+  - date: 2026-11-30
+    kind: ended
+    note: "Catalog correction: Buddy's pricing page and plans documentation no longer describe a Free plan. New workspaces get a card-required 14-day trial with $5 usage credit, then choose Pro or Team."
 answer: >-
-  Buddy's docs describe a Free plan with one seat and $1 monthly credit, but current pricing lists a card-required trial and paid plans, so new-account Free availability is unconfirmed.
-
+  Buddy has no ongoing free plan: its pricing and plan docs no longer list Free, and new workspaces get a 14-day trial that requires a card, with $5 of usage credit before choosing Pro or Team.
 ---
-You build pipelines in the web editor by adding actions one after another, or you define them in YAML. It suits a single developer who wants build, test, and deploy steps for one project.
-
-Current pricing and documentation conflict. Pricing lists a card-required 14-day trial followed by Pro or Team; the documentation still describes an ongoing Free plan. The limits below describe that documented Free plan, whose availability for new accounts needs confirmation.
+You build pipelines in the web editor by adding actions one after another, or you define them in YAML. Buddy runs build, test, and deploy steps, but it no longer publishes an ongoing free plan.
 
 ## What the free plan gives you
 
-The Free plan costs nothing and includes 1 seat, 2 concurrent pipeline runs, $1 of usage credit every month, and 1 GB of pipeline cache. Compute and storage share the credit, so it is not a fixed number of build minutes. The allowance depends on the resources assigned to each job and the storage it uses.
+There is no Free plan on the current pricing page or in the plans documentation. Both list Trial, Pro, and Team. The trial costs $0, begins automatically when you create a workspace, and requires a credit card to start.
 
-Free includes Buddy's features except SSO and advanced permissions, including Sandboxes. New workspaces start with a 14-day trial with Team features, $5 of usage credit, 10 GB of pipeline cache, and free extra seats. The docs say to choose Free, Pro, or Team after trial expiry and describe a read-only workspace until selection; current pricing lists only Pro or Team.
+The trial lasts 14 days and includes the same features as Team, including SSO and advanced permissions. It comes with $5 of usage credit for compute and storage, 10 GB of pipeline cache, free extra seats, and 2 concurrents. The credit is not a fixed number of build minutes. It is spent at the same rates as the paid plans, so the resources you assign to each pipeline decide how far it goes.
 
 ## When you hit a limit
 
-Free has no pay-as-you-go billing. Once the $1 credit is exhausted, pipelines and sandboxes stop until the credit renews at the start of the next month or you upgrade. Compute is charged against that credit at $0.00024 per CPU-minute and per GB-minute for container and Linux VM actions. Windows and macOS apply higher RAM multipliers, while storage is billed per GB-hour. Resource settings therefore affect how quickly the credit runs out. Free allows two concurrent runs and does not sell additional seats or concurrency.
+The trial ends after 14 days or when the $5 credit is used up, whichever comes first. You are then prompted to choose Pro or Team, and the workspace stays read-only until you pick one.
+
+Pro costs $29 per month and Team $299, each with pay-as-you-go usage on top. CPU-minutes and GB-minutes cost $0.00024 each, and GB-minutes on Windows and macOS VMs cost $0.00048 and $0.00144 because of a 2x and 6x multiplier. Extra seats cost $20 a month on Pro and $30 on Team.
 
 ## Gotchas
 
-- A free workspace freezes after 60 days with no activity, and Buddy deletes it for good if you do nothing in the next 30 days. Only a login counts as activity, not scheduled pipeline runs.
-- The workspace goes read-only when the 14-day trial ends, until you select a plan.
-- Rendered pricing uses euros in this locale, while the Free-plan documentation quotes dollars; confirm the selected currency and plan before upgrading.
+- The card requirement applies to the trial itself, so you cannot try Buddy without adding a payment method.
+- The 2 concurrents on the trial are a hard limit; Pro sells extra concurrents at $5 a month each.
+- The current docs do not say what happens to workspaces that were created on the old Free plan, so check your own billing page.
 
 ## Alternatives in this atlas
 
 - [GitHub Actions](/services/github-actions/): when your code is on GitHub and you want CI without leaving it.
-- [CircleCI](/tools/circleci/): when you need more concurrency and a larger free monthly pool.
-- [Buildkite](/services/buildkite/): when you need several users and more than one job running at once on a free plan.
+- [CircleCI](/tools/circleci/): when you want a CI service with an ongoing free plan.
+- [Buildkite](/services/buildkite/): when you can run your own agents and want a free plan for a small team.
 
 ## Questions people ask
 
 ### Is Buddy free?
 
-The docs still describe Free with 1 seat, 2 concurrent runs, $1 monthly credit and 1 GB cache. Current pricing instead advertises a card-required trial and paid plans, so ongoing Free access for new accounts is unconfirmed.
+Not on an ongoing basis. The pricing page and plans documentation list only a 14-day trial at $0, followed by the paid Pro or Team plan.
 
-### What happens when I use all the Buddy credit?
+### Does the Buddy trial need a credit card?
 
-Pipelines and sandboxes stop until the monthly credit renews or you upgrade. The Free plan does not bill additional usage on a pay-as-you-go basis.
+Yes. Both the pricing page and the plans documentation say a credit card is required to start the trial.
 
-### Does a free Buddy workspace get deleted?
+### What happens when the Buddy trial ends?
 
-It can. After 60 days with no login the workspace is frozen, and Buddy deletes it permanently if you do nothing within the next 30 days.
+You are prompted to select Pro or Team, and the workspace stays read-only until you do. The trial also ends early if the $5 usage credit runs out.
