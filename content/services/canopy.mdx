@@ -16,8 +16,9 @@ freeTierDetails:
   summary: Free Hobby plan includes 100 Amazon product data API requests per month.
   limits:
     - 100 requests/month
-    - 20 requests/minute on Hobby; excess requests return HTTP 429 until the minute passes
+    - Hobby is rate limited to up to 20 requests/minute
   caveats:
+    - The pricing page does not say what the API returns once the 100 monthly requests or the per-minute rate limit are used up
     - Pay-as-you-go plan charges $0.01 per request after the first 100
     - Premium plan starts at $99/month and includes 20K requests
   resetPeriod: monthly
@@ -45,8 +46,8 @@ avoidIf:
   - need high-volume production without paying
   - need data from sites other than Amazon
 productionReadiness: prototype
-lastVerified: 2026-11-23
-lastUpdated: 2026-11-23
+lastVerified: 2026-11-30
+lastUpdated: 2026-11-30
 popularityScore: 5
 usefulnessScore: 6
 officialUrl: 'https://www.canopyapi.co/'
@@ -60,7 +61,7 @@ changes:
     kind: changed
     note: Aligned card and cap flags with unpublished policies while retaining Hobby’s explicit no-additional-charges promise.
 answer: >-
-  Canopy's free Hobby plan includes 100 requests a month and allows 20 per minute with HTTP 429 above that rate; the card rule and monthly exhaustion behavior remain unconfirmed.
+  Canopy's free Hobby plan includes 100 Amazon data requests a month, rate limited to 20 per minute, with no additional charges listed; the card rule and what happens after the quota remain unconfirmed.
 
 ---
 You sign up in the dashboard, copy an API key, and call REST or GraphQL endpoints, or use the MCP server from an AI agent. It suits developers who want Amazon listing data without building a scraper or waiting for Amazon's official access.
@@ -75,7 +76,7 @@ You get the same API key for REST, GraphQL, and MCP. The paid plans add volume. 
 
 On the Hobby plan, the pricing page lists no additional charges, so the plan does not turn into a bill by itself. The pricing page does not say exactly what the API returns once you use up the 100 requests.
 
-The separate Hobby rate limit is explicit: up to 20 requests per minute. Requests above that receive HTTP 429 until the minute passes. Paid plans do not have this Hobby rate limit.
+Hobby also carries a rate limit of up to 20 requests per minute. The pricing page shows that rate limit only on the Hobby card, and it does not describe the error you get when you go over it, so space out your calls.
 
 To get more requests, move to the pay-as-you-go plan or to Premium. Both are billed monthly, and the page says volume discounts apply automatically as you grow. Check the dashboard before you run a large batch.
 
@@ -98,7 +99,7 @@ Yes, within limits. The Hobby plan gives you 100 requests per month, forever, wi
 
 ### What happens when I go over the Canopy free limit?
 
-The pricing page lists no additional charges on Hobby and does not say how the API responds past 100 monthly requests. Its separate 20-request-per-minute limit returns HTTP 429 until the minute passes. Pay-as-you-go offers extra monthly requests at $0.01 each.
+The pricing page lists no additional charges on Hobby and does not say how the API responds past 100 monthly requests or above the rate limit of 20 requests per minute. Pay-as-you-go offers extra monthly requests at $0.01 each.
 
 ### Does Canopy have an MCP server for AI agents?
 
