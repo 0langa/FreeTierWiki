@@ -10,12 +10,12 @@ describe("getFreshness", () => {
     expect(getFreshness({ ...base, status: "ended", lastVerified: "2026-09-25" }, now)).toEqual({ state: "ended", date: "2026-09-25" });
   });
 
-  it("is 'checked' within 180 days of lastVerified", () => {
-    expect(getFreshness({ ...base, lastVerified: "2026-03-29" }, now)).toEqual({ state: "checked", date: "2026-03-29" });
+  it("is 'checked' within 90 days of lastVerified", () => {
+    expect(getFreshness({ ...base, lastVerified: "2026-06-27" }, now)).toEqual({ state: "checked", date: "2026-06-27" });
   });
 
-  it("is 'stale' after 180 days", () => {
-    expect(getFreshness({ ...base, lastVerified: "2026-03-28" }, now)).toEqual({ state: "stale", date: "2026-03-28" });
+  it("is 'stale' after 90 days", () => {
+    expect(getFreshness({ ...base, lastVerified: "2026-06-26" }, now)).toEqual({ state: "stale", date: "2026-06-26" });
   });
 
   it("falls back to the import date", () => {

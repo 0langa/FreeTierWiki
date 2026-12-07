@@ -27,7 +27,7 @@ Free plans, credits, and trials have different tradeoffs. Each entry labels its 
 | **Medium** | Usage above the free allowance can be billed to a card on file. |
 | **High** | Usage is billed from the start, or there is no current free offer. |
 
-A **checked date** records when the entry was compared with official sources. The source scanner does not advance this date automatically. Entries become stale after 180 days. An **imported date** means the entry has not been re-checked; use it as a starting point for research. Changed and ended offers are marked separately.
+A **checked date** records when the entry was compared with official sources. The source scanner does not advance this date automatically. Entries become stale after 90 days. An **imported date** means the entry has not been re-checked; use it as a starting point for research. Changed and ended offers are marked separately.
 
 **Not confirmed** means the provider does not clearly publish a card or cap policy, or its official sources conflict. These entries are excluded from filters that promise a confirmed no-card plan or hard cap. A recent checked date does not resolve an unpublished policy; read the caveats.
 

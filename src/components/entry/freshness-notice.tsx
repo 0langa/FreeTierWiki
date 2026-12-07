@@ -52,7 +52,7 @@ export function FreshnessNotice({
     case "stale":
       return (
         <Notice tone="warn">
-          Last checked in <strong>{formatMonth(freshness.date)}</strong>, more than 6 months ago. Confirm the limits on the official pricing page.
+          Last checked in <strong>{formatMonth(freshness.date)}</strong>, more than 3 months ago. Confirm the limits on the official pricing page.
         </Notice>
       );
     case "imported":
