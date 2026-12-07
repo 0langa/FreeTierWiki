@@ -29,15 +29,16 @@ freeTierDetails:
   caveats:
     - The Free card marks SSL monitoring, domain name monitoring, Slack alerts, and Discord alerts as not included
     - Paid-plan trials require a credit card and charge when the trial ends unless canceled
-    - "Enforcement of the listed free allowance is not confirmed in the cited public sources"
+    - At 20 monitors, Free blocks new monitors; existing checks keep running
     - Twilio SMS and WhatsApp work through Free webhooks, but Twilio charges separately
     - For new paid subscriptions, Indie costs €9 per month and includes 50 monitors with 1-minute checks
   resetPeriod: none
   requiresCard: false
   freeTierType: always-free
-  hasHardCap: unknown
+  hasHardCap: true
   overageRisk: low
   billingRiskNotes:
+    - 'Reaching the 20-monitor limit does not trigger an automatic upgrade or charge.'
     - 'Free needs no card. A paid-plan trial requires a card and automatically bills unless canceled.'
 quickstartSteps:
   - 'Click Start Monitoring Free on uptimeobserver.com and create your account.'
@@ -62,7 +63,7 @@ avoidIf:
   - you monitor many sites
   - you need Slack, Discord, or SSL monitoring without paying
 productionReadiness: production-light
-lastUpdated: 2026-11-23
+lastUpdated: 2026-12-07
 lastVerified: 2026-11-23
 popularityScore: 5
 usefulnessScore: 7
@@ -71,9 +72,13 @@ sourceUrls:
   - 'https://uptimeobserver.com/pricing'
   - 'https://uptimeobserver.com'
   - 'https://uptimeobserver.com/integrations'
+  - 'https://support.uptimeobserver.com/plans-and-limits/'
 pricingUrl: 'https://uptimeobserver.com/pricing'
 status: changed
 changes:
+  - date: 2026-12-07
+    kind: changed
+    note: Clarified enforcement of the existing Free monitor cap; the provider did not change the allowance.
   - date: 2026-11-23
     kind: changed
     note: Updated integration documentation explicitly includes Twilio SMS and WhatsApp on Free through webhooks, with separate Twilio charges.
@@ -87,7 +92,7 @@ changes:
     kind: changed
     note: Aligned card requirement and limit enforcement flags with the scope and uncertainty of the cited policy evidence.
 answer: >-
-  UptimeObserver.com's free plan lists 20 monitors at a 5-minute interval with email and webhook alerts, with no credit card and no published enforcement policy for the monitor allowance.
+  UptimeObserver.com offers five-minute checks with no credit card and a hard cap of 20 monitors; reaching the cap does not trigger an automatic upgrade or charge.
 
 ---
 You use UptimeObserver in a web dashboard, and the home page says setup takes about 2 minutes. Checks run from several regions. It suits indie makers and small teams, and the Free plan's chat alerts go through Telegram.
@@ -100,7 +105,7 @@ New paid subscribers get a 14-day card-required trial that bills unless cancelle
 
 ## When you hit a limit
 
-The Free plan lists a 20-monitor allowance. See the paid plans if you need more monitors. UptimeObserver gives no details on free limit enforcement.
+The Free plan has a hard cap of 20 monitors. At the cap, existing monitors keep running, but you cannot add another unless you remove one or upgrade. Reaching the cap does not trigger an automatic upgrade or charge. UptimeObserver's [support documentation](https://support.uptimeobserver.com/plans-and-limits/) confirms the backend limit, and its operator [confirmed what happens at the cap](https://github.com/0langa/FreeTierWiki/issues/91).
 
 Free signup needs no credit card. The pricing page gives no bundled SMS allowance. The updated integrations page explicitly includes Twilio SMS and WhatsApp on Free through webhooks, within the two-webhook allowance; Twilio charges separately and WhatsApp needs approved Business message templates. You can use Telegram or push services such as Pushover for urgent alerts instead.
 
