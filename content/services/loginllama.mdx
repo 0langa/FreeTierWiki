@@ -19,14 +19,14 @@ freeTierDetails:
     - Full API with risk scoring and risk codes
   caveats:
     - No credit card required
-    - The pages do not say the 100 free checks renew, so treat them as a starting allowance
+    - The pricing FAQ says the 100 free checks are a one-off allowance and do not renew each month
     - API requests are rate limited to 100 requests per minute per API key, or 60 for test keys
-    - Exhausted API credits return HTTP 402
+    - New login checks return HTTP 402 until you pick a plan
     - Test keys are free and spend no credits, but they never score a real login
   resetPeriod: none
   requiresCard: false
   freeTierType: credit
-  hasHardCap: unknown
+  hasHardCap: true
   overageRisk: low
   monthlyCreditAmount: 100 free checks per new account
 quickstartSteps:
@@ -56,8 +56,8 @@ avoidIf:
   - more than 100 free login checks
   - a full auth provider
 productionReadiness: production-light
-lastUpdated: 2026-11-15
-lastVerified: 2026-11-15
+lastUpdated: 2026-12-07
+lastVerified: 2026-12-07
 popularityScore: 5
 usefulnessScore: 7
 officialUrl: 'https://loginllama.app'
@@ -70,6 +70,9 @@ sourceUrls:
   - 'https://loginllama.app/faq'
 status: changed
 changes:
+  - date: 2026-12-07
+    kind: changed
+    note: "Catalog correction: the pricing FAQ says the 100 free checks are a one-off allowance that does not renew, and new login checks return HTTP 402 until a plan is chosen."
   - date: '2026-11-09'
     kind: changed
     note: 'The free offer is now 100 free login checks for each new account, with no card, and the paid Starter plan starts at $9 a month for 5,000 checks.'
@@ -80,26 +83,26 @@ changes:
     kind: changed
     note: "Replaced an obsolete pricing-page access warning with current paid plan details and documented HTTP 402 for exhausted API credits."
 answer: >-
-  LoginLlama gives each new account 100 free login checks with no card, exhausted API credits return HTTP 402, and the pages do not say whether the free checks ever renew.
+  LoginLlama gives each new account 100 free login checks with no card, the checks are a one-off allowance that does not renew, and new login checks return HTTP 402 until you pick a plan.
 
 ---
 LoginLlama is not a login system. You call its REST API, or an SDK for Node.js, Python, or PHP, right before you finish a login, and act on the score it returns.
 
 ## What the free plan gives you
 
-The home page and pricing page say you start with 100 free checks and no card, and the FAQ says every new account gets 100 free login checks. The FAQ directs you to pick a paid plan after the starting checks are used. Each check scores one login on a scale from 0 to 10 or higher and returns risk codes such as impossible travel, new device, and known VPN. Your app then decides to block the login, step up to MFA, or allow it.
+The home page and pricing page say you start with 100 free checks and no card, and the FAQ says every new account gets 100 free login checks. The pricing FAQ says the checks are a one-off allowance that does not renew each month, and that you pick a paid plan after they are used. Each check scores one login on a scale from 0 to 10 or higher and returns risk codes such as impossible travel, new device, and known VPN. Your app then decides to block the login, step up to MFA, or allow it.
 
 The pricing table lists paid Starter at $9 per month for 5,000 checks, Professional at $49 for 50,000, and Enterprise at $199 for unlimited checks. Requests are rate limited to 100 per minute per API key, or 60 for test keys. Test keys are free but never score a real login.
 
 ## When you hit a limit
 
-The API docs define HTTP 402 Payment Required for no API credits remaining and HTTP 429 for rate limits. They do not say whether the free checks behave like paid API credits, or when free requests resume after the checks run out.
+The pricing FAQ says new login checks return a 402 response until you pick a plan, and that you get an email before the checks run out. The API docs define HTTP 402 Payment Required for no API credits remaining and HTTP 429 for rate limits. The free checks do not renew, so checks stay off until you choose a plan.
 
 Because your login flow calls this API, plan for both cases. Decide in your code whether a failed check should allow the login or block it, and keep an eye on your remaining credits. The home page says the SDKs and plugins let a login through if LoginLlama cannot answer.
 
 ## Gotchas
 
-- The 100 free checks are a starting allowance, and the pages do not say they renew each month.
+- The 100 free checks are a one-off allowance and do not renew each month.
 - The rate limit is 100 requests per minute per API key. A login burst can reach it.
 - LoginLlama scores logins only. You still need your own auth provider to sign users in.
 
