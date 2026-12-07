@@ -1,6 +1,6 @@
 import type { AtlasEntry } from "@/types/content";
 
-export const STALE_AFTER_DAYS = 180;
+export const STALE_AFTER_DAYS = 90;
 const DAY_MS = 86_400_000;
 
 export type Freshness =

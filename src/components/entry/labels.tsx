@@ -67,7 +67,7 @@ export function FreshnessLabel({ freshness }: { freshness: Freshness }) {
       );
     case "stale":
       return (
-        <span className={`${BASE} ${DASHED} border-warn text-warn`} title="Checked more than 6 months ago">
+        <span className={`${BASE} ${DASHED} border-warn text-warn`} title="Checked more than 3 months ago">
           {formatMonth(freshness.date)}
         </span>
       );
