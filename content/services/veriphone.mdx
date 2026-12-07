@@ -12,13 +12,15 @@ tags:
   - list-cleaning
 freeTierDetails:
   summary: >-
-    A free account includes 1,000 shared credits a month with no credit card
-    required. At the monthly limit the API returns a 402 status and
-    validations pause until you top up or credits renew.
+    A free account includes 1,000 credits a month for standard validations,
+    with no credit card required. At the monthly limit the API returns a 402
+    status and validations pause until you top up or credits renew. Current
+    Carrier Lookups need paid credits.
   limits:
     - 1,000 credits per month, covering 1,000 standard validations
-    - 1 credit per standard validation, 10 credits per Current Carrier Lookup
+    - 1 credit per standard validation; a Current Carrier Lookup costs 10 credits and needs paid credits, so it returns 402 on Free with no paid credits
   caveats:
+    - Free credits pay for standard lookups only
     - Paid credits come from monthly plans or pay-as-you-go packs
   resetPeriod: monthly
   requiresCard: false
@@ -35,16 +37,16 @@ whenToUse: >-
   Use Veriphone when you need phone validation for a small app and up to
   1,000 lookups a month covers it.
 whenNotToUse: >-
-  Avoid relying on the free tier if you need many live carrier lookups,
-  since each one costs 10 credits.
+  Avoid the free tier if you need live carrier lookups, since each one
+  costs 10 credits and needs paid credits.
 bestFor:
   - signup form phone validation
   - a free tier that pauses instead of billing
 avoidIf:
   - high-volume list cleaning on the free tier
 productionReadiness: production-light
-lastUpdated: 2026-11-15
-lastVerified: 2026-11-15
+lastUpdated: 2026-12-07
+lastVerified: 2026-12-07
 popularityScore: 5
 usefulnessScore: 6
 officialUrl: 'https://veriphone.io'
@@ -53,7 +55,11 @@ sourceUrls:
   - "https://veriphone.io/docs"
   - 'https://veriphone.io/pricing'
 pricingUrl: 'https://veriphone.io/pricing'
+status: changed
 changes:
+  - date: 2026-12-07
+    kind: changed
+    note: "Catalog correction: the vendor docs say free credits pay for standard lookups only and a Current Carrier Lookup on the free plan with no paid credits returns 402; the entry had said free credits covered carrier lookups. Starter is now listed at $17 a month."
   - date: 2026-10-21
     kind: changed
     note: "Expressed the free allowance as shared credits and removed an unsupported calendar-month reset date; added current v3 API onboarding."
@@ -61,7 +67,7 @@ changes:
     kind: new
     note: Added to the atlas.
 answer: >-
-  Veriphone's free account includes 1,000 shared credits a month with no card, and at the limit it returns 402 and pauses validations instead of billing you, with a Current Carrier Lookup costing 10 credits.
+  Veriphone's free account includes 1,000 credits a month for standard validations with no card, and at the limit it returns 402 and pauses validations instead of billing you; a Current Carrier Lookup costs 10 credits and needs paid credits.
 
 ---
 
@@ -69,7 +75,7 @@ Veriphone validates phone numbers and looks up carriers. You send a number and g
 
 ## What the free plan gives you
 
-Signing up is free and includes 1,000 shared credits a month, with no credit card required. Credits are shared across features: 1 credit is one standard validation, and 10 credits are one Current Carrier Lookup. A Current Carrier Lookup that cannot be resolved is charged as a standard validation. Paid options start with the Starter plan at $12.99 a month for 10,000 credits, or pay-as-you-go packs such as 10,000 credits for $24 that never expire. If you have a monthly plan and credit packs, the page explains how both draw on credits for validations and lookups.
+Signing up is free and includes 1,000 credits a month, with no credit card required. Free credits pay for standard validations only, at 1 credit each. A Current Carrier Lookup costs 10 credits and needs paid credits; on the free plan with no paid credits it returns a 402 status. A Current Carrier Lookup that cannot be resolved is charged as a standard validation. Paid options start with the Starter plan at $17 a month for 10,000 credits, or pay-as-you-go packs such as 10,000 credits for $24 that never expire. If you have a monthly plan and credit packs, the page explains how both draw on credits for validations and lookups.
 
 ## When you hit a limit
 
@@ -77,7 +83,7 @@ The FAQ says that when you use the API and hit the monthly limit, it returns a 4
 
 ## Gotchas
 
-- Current Carrier Lookups cost 10 credits each, so the free allowance covers far fewer of them.
+- Current Carrier Lookups cost 10 credits each and need paid credits, so the free allowance does not cover them.
 - A 402 response means you are out of credits, so handle it in your signup flow instead of rejecting the number.
 - Monthly plan credits reset each month, while pay-as-you-go credits never expire.
 
@@ -99,4 +105,4 @@ The API returns a 402 status code and validations pause until you top up or the 
 
 ### How many credits does a carrier lookup use?
 
-A Current Carrier Lookup uses 10 credits, while a standard validation uses 1.
+A Current Carrier Lookup uses 10 credits and needs paid credits, while a standard validation uses 1 and can use free credits.
