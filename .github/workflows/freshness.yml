@@ -4,8 +4,8 @@ name: Weekly pricing check
 # issue for changed, unreadable, noisy or still-unreviewed sources. The hashes live on the `freshness-data` branch.
 # Entry dates change only after an entry review; this source scanner does not modify main.
 # The page content is only parsed and hashed: it is never run, never sent to a model, and never put in the issue.
-# The Sunday slot gives the Monday 10:00 Europe/Berlin Codex review time to find the issue: GitHub has
-# started this schedule up to eight hours late.
+# The Sunday slot gives the scheduled Monday review time to find the issue: GitHub has started this schedule up to
+# eight hours late. Each new issue carries the full queue, so the run closes the older open ones.
 
 on:
   schedule:
@@ -77,6 +77,7 @@ jobs:
           retention-days: 90
 
       - name: Open an issue when something needs a look
+        id: issue
         if: github.ref == 'refs/heads/main' && steps.check.outputs.flagged != '0'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -85,7 +86,29 @@ jobs:
         run: |
           printf '\nFull queue: [download the pricing-check artifact](%s#artifacts).\n' "$RUN_URL" >> freshness-report.md
           gh label create freshness --description "Weekly pricing check" --color FBCA04 --force
-          gh issue create --label freshness --title "Pricing check $(date -u +%F): $FLAGGED to look at" --body-file freshness-report.md
+          url=$(gh issue create --label freshness --title "Pricing check $(date -u +%F): $FLAGGED to look at" --body-file freshness-report.md)
+          echo "Opened $url"
+          # The issue exists now, so a surprising URL only leaves the older issues open; it never fails the run.
+          case "${url##*/}" in
+            ''|*[!0-9]*) echo "::warning::Could not read the new issue number from $url, so older pricing-check issues stay open." ;;
+            *) printf 'number=%s\n' "${url##*/}" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Close the issues this one supersedes
+        # Every weekly issue carries the full review queue, so only the newest stays open. A failure here must not
+        # keep this week's hashes from being saved.
+        if: steps.issue.outputs.number != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEW_ISSUE: ${{ steps.issue.outputs.number }}
+        run: |
+          open=$(gh issue list --label freshness --state open --limit 100 --json number --jq '.[].number')
+          for number in $open; do
+            if [ "$number" != "$NEW_ISSUE" ]; then
+              gh issue close "$number" --comment "Superseded by #$NEW_ISSUE. Each weekly check carries the full review queue forward."
+            fi
+          done
 
       - name: Save this week's hashes
         if: github.ref == 'refs/heads/main'
