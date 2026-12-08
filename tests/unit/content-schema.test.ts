@@ -28,9 +28,9 @@ function baseData(): Record<string, unknown> {
   };
 }
 
-function problemsOf(data: Record<string, unknown>): string[] {
+function problemsOf(data: Record<string, unknown>, now?: Date): string[] {
   try {
-    parseEntry({ kind: "services", slug: "x", data });
+    parseEntry({ kind: "services", slug: "x", data, now });
   } catch (error) {
     if (error instanceof ContentError) return error.problems;
     throw error;
@@ -187,6 +187,32 @@ describe("parseEntry", () => {
     expect(problemsOf({ ...baseData(), lastVerified: "2024-02-30" })).toEqual([
       expect.stringContaining("'lastVerified' must be a date like 2026-09-25"),
     ]);
+  });
+
+  describe("unreachableSince", () => {
+    const now = new Date("2026-12-08T15:00:00Z");
+    const parse = (unreachableSince: unknown) => parseEntry({ kind: "services", slug: "neon", data: { ...baseData(), unreachableSince }, now });
+    const problemsWith = (unreachableSince: unknown) => problemsOf({ ...baseData(), unreachableSince }, now);
+
+    it("is optional", () => {
+      expect(parse(undefined).unreachableSince).toBeUndefined();
+      expect(parse("").unreachableSince).toBeUndefined();
+    });
+
+    it("reads a YAML date or a date string, up to and including today", () => {
+      expect(parse(new Date("2026-12-01T00:00:00.000Z")).unreachableSince).toBe("2026-12-01");
+      expect(parse("2026-12-08").unreachableSince).toBe("2026-12-08");
+    });
+
+    it("rejects text and impossible dates like the other date fields", () => {
+      expect(problemsWith("last week")).toEqual(["'unreachableSince' must be a date like 2026-09-25"]);
+      expect(problemsWith("2026-02-30")).toEqual(["'unreachableSince' must be a date like 2026-09-25"]);
+    });
+
+    it("rejects a date in the future", () => {
+      expect(problemsWith("2026-12-09")).toEqual(["'unreachableSince' must not be in the future"]);
+      expect(problemsWith(new Date("2027-01-01T00:00:00.000Z"))).toEqual(["'unreachableSince' must not be in the future"]);
+    });
   });
 
   it("accepts numbers in optional text fields", () => {

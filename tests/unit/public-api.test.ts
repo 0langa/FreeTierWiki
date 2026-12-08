@@ -26,6 +26,12 @@ describe("public catalog API", () => {
     expect(row.markdownUrl).toBe("https://freetier.wiki/services/neon/index.md");
   });
 
+  it("ships the day the provider's site became unreachable, or null", () => {
+    expect(toPublicEntry(makeEntry()).unreachableSince).toBeNull();
+    expect(toPublicEntry(makeEntry({ unreachableSince: "2026-12-05" })).unreachableSince).toBe("2026-12-05");
+    expect(entrySchema.properties.unreachableSince).toMatchObject({ type: ["string", "null"], description: expect.stringContaining("unreachable") });
+  });
+
   it("sorts entries by id and counts them", () => {
     const catalog = publicCatalog([makeEntry({ id: "tools:b" }), makeEntry({ id: "services:a" })], "2026-10-29");
     expect(catalog.entries.map((entry) => entry.id)).toEqual(["services:a", "tools:b"]);
