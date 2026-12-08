@@ -87,3 +87,55 @@ it("requires a recorded source-comparison date and rejects malformed JSON ID bat
     expect(fs.readFileSync(file, "utf8")).toBe(before);
   } finally { fs.rmSync(f.dir, { recursive: true, force: true }); }
 });
+it("with --skip-refused acknowledges every valid ID and lists each refused one with its reason", () => {
+  const f = fixture();
+  try {
+    const file = path.join(f.dir, "hashes.json");
+    fs.writeFileSync(file, JSON.stringify({ ...f.baseline, entries: { ...f.baseline.entries, "services/b": { ...f.source, state: "blocked" } } }));
+    const ids = ["services/a", { id: "services/b", outcome: "corrected" }, "services/missing", "../a", { noId: "services/a" }, "services/a"];
+    fs.writeFileSync(path.join(f.dir, "ids.json"), JSON.stringify(ids));
+    const result = run(f.dir, "--ids-file", "ids.json", "--skip-refused");
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).toBe([
+      "Acknowledged 1 of 5 IDs.",
+      "Refused 4:",
+      `- services/b: acknowledgement needs a current readable v2 or v${HASH_VERSION} source fingerprint; scan the source first`,
+      "- services/missing: Unknown content id",
+      "- ../a: not a valid content ID",
+      "- (missing id): not a valid content ID",
+      "",
+    ].join("\n"));
+    const after = JSON.parse(fs.readFileSync(file, "utf8"));
+    expect(after.entries["services/a"].reviewedFingerprint).toMatchObject({ hash: "h1", verificationDate: "2026-10-21" });
+    expect(after.entries["services/b"]).toEqual({ ...f.source, state: "blocked" });
+    expect(fs.readFileSync(path.join(f.dir, "content/services/a.mdx"), "utf8")).toBe(f.entry);
+  } finally { fs.rmSync(f.dir, { recursive: true, force: true }); }
+});
+it("with --skip-refused fails and writes nothing only when every ID is refused", () => {
+  const f = fixture();
+  try {
+    const file = path.join(f.dir, "hashes.json");
+    fs.writeFileSync(file, JSON.stringify({ ...f.baseline, entries: { ...f.baseline.entries, "services/b": { ...f.source, changedAt: "2026-10-22T12:00:00Z" } } }));
+    const before = fs.readFileSync(file, "utf8");
+    const result = run(f.dir, "--skip-refused", "--ids", "services/b,services/missing");
+    expect(result.status).toBe(1);
+    expect(result.stdout).toBe("Acknowledged 0 of 2 IDs.\nRefused 2:\n- services/b: lastVerified must record a source comparison on or after 2026-10-22\n- services/missing: Unknown content id\n");
+    expect(result.stderr).toContain("Every ID was refused");
+    expect(fs.readFileSync(file, "utf8")).toBe(before);
+  } finally { fs.rmSync(f.dir, { recursive: true, force: true }); }
+});
+it("with --skip-refused accepts an empty list, while a mixed batch without the flag still fails", () => {
+  const f = fixture();
+  try {
+    const file = path.join(f.dir, "hashes.json"), before = fs.readFileSync(file, "utf8");
+    fs.writeFileSync(path.join(f.dir, "ids.json"), "[]");
+    const empty = run(f.dir, "--ids-file", "ids.json", "--skip-refused");
+    expect(empty.status, empty.stderr).toBe(0);
+    expect(empty.stdout).toBe("Nothing to acknowledge: the ID list is empty.\n");
+    expect(run(f.dir, "--ids-file", "ids.json").status).not.toBe(0);
+    const mixed = run(f.dir, "--ids", "services/a,services/missing");
+    expect(mixed.status).not.toBe(0);
+    expect(mixed.stderr).toContain("Unknown content id: services/missing");
+    expect(fs.readFileSync(file, "utf8")).toBe(before);
+  } finally { fs.rmSync(f.dir, { recursive: true, force: true }); }
+});
