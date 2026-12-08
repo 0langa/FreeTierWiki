@@ -1,5 +1,4 @@
 // Deliberately acknowledge sources only after comparing entries with the stored source revision.
-// The acknowledgement records the price-line hash too, so it stays current until the price lines or cited sources change.
 // node scripts/verify/acknowledge-freshness.mjs --hashes data/source-hashes.json --ids services/a,tools/b
 // --ids-file accepts a JSON array of ID strings or review-result objects with an id field.
 // No fetches, content date edits, or implicit acknowledgement of the entire catalog.
