@@ -1,7 +1,7 @@
 // @ts-check
 // Pure rules for a "deep" entry body: the `##` sections in SECTIONS, in that order, and 350 to 700 words in all.
 // The CLI in scripts/verify/check-depth.mjs feeds real files in; the unit tests feed fixtures.
-import { numericValue, parseNumericLocale } from "./numeric-format.mjs";
+import { detectNumericLocale, numericValue, parseNumericLocale } from "./numeric-format.mjs";
 
 export const SECTIONS = [
   { title: "What the free plan gives you", minWords: 80, maxWords: 140 },
@@ -50,27 +50,59 @@ export function splitSections(body) {
 
 const MULTIPLIERS = /** @type {Record<string, number>} */ ({ k: 1e3, thousand: 1e3, m: 1e6, million: 1e6, b: 1e9, billion: 1e9 });
 const FIGURE = /(?<![\p{L}\d.,])((?:\d+(?:[.,]\d+|[ \u00a0\u202f]\d{3}(?!\d))*|[.,]\d+)(?:e[+-]?\d+)?)(?:\s?(thousand|million|billion)\b|(k|m|b)(?![\p{L}\d]))?/giu;
+const GROUP_SPACE = /[ \u00a0\u202f]/;
+// A currency sign, perhaps with a space, right before a number.
+const CURRENCY_BEFORE = /\p{Sc}\s?$/u;
+// A price split across elements: "$19 .99" from <span>$19</span><span>.99</span>.
+const SPLIT_PRICE = /\p{Sc}\s?(\d+)\s([.,]\d{1,2})(?![\d.,])/gu;
 
 /**
  * Every number in the text, as the value a reader would take from it ("2 million" and "2,000,000" are the same).
  * @param {string} text
  * English notation is the default. Source-specific hints resolve ambiguous values such as 1.234.
  * Malformed numeric tokens are retained with an undefined value so claims cannot evade checking.
+ * After a currency sign a space ends the number: "$119 105 \u20ac" is two prices (often two currencies side by side),
+ * not 119,105; no locale writes a space-grouped amount after the sign.
  * @param {{ numericLocale?: import("./numeric-format.mjs").NumericLocale }} [options]
  * @returns {Array<{ raw: string, value: number | undefined }>}
  */
 export function extractFigures(text, { numericLocale } = {}) {
   const locale = parseNumericLocale(numericLocale) ?? "en-US";
   const out = [];
-  for (const match of text.matchAll(FIGURE)) {
-    const base = numericValue(match[1], locale);
+  const figures = new RegExp(FIGURE.source, FIGURE.flags);
+  for (let match; (match = figures.exec(text)); ) {
+    let raw = match[0];
+    let digits = match[1];
     // A lowercase single "m" or "b" is minutes, meters, or bits ("60m"), never million or billion.
-    const letter = match[3] === "m" || match[3] === "b" ? "" : match[3];
-    const word = (match[2] ?? letter ?? "").toLowerCase();
-    const value = base === undefined ? undefined : word ? base * MULTIPLIERS[word] : base;
-    out.push({ raw: match[0].trim(), value: Number.isFinite(value) ? value : undefined });
+    /** @type {string | undefined} */
+    let multiplier = match[2] ?? (match[3] === "m" || match[3] === "b" ? undefined : match[3]);
+    if (GROUP_SPACE.test(digits) && CURRENCY_BEFORE.test(text.slice(Math.max(0, match.index - 2), match.index))) {
+      raw = digits = digits.split(GROUP_SPACE)[0];
+      multiplier = undefined;
+      figures.lastIndex = match.index + digits.length;
+    }
+    const base = numericValue(digits, locale);
+    const value = base === undefined ? undefined : multiplier ? base * MULTIPLIERS[multiplier.toLowerCase()] : base;
+    out.push({ raw: raw.trim(), value: Number.isFinite(value) ? value : undefined });
   }
   return out;
+}
+
+/**
+ * The figures a fetched source page supports. Without an explicit hint the page's own number typography is used
+ * when it is unambiguous (see detectNumericLocale), and a price split across elements ("$19 .99") also counts whole.
+ * @param {string} text
+ * @param {import("./numeric-format.mjs").NumericLocale} [numericLocale]
+ * @returns {Array<{ raw: string, value: number | undefined }>}
+ */
+export function sourceFigures(text, numericLocale) {
+  const locale = numericLocale ?? detectNumericLocale(text);
+  const figures = extractFigures(text, { numericLocale: locale });
+  for (const match of text.matchAll(SPLIT_PRICE)) {
+    const value = numericValue(`${match[1]}${match[2]}`, locale ?? "en-US");
+    if (value !== undefined) figures.push({ raw: match[0], value });
+  }
+  return figures;
 }
 
 /**
@@ -93,8 +125,13 @@ function dottedIdentifier(raw) {
   return parts.length === 3 || parts.every(part => Number(part) <= 255);
 }
 
-/** @param {string} body @param {Array<{raw: string, value: number | undefined}>} evidence @returns {string[]} */
-function missingFigures(body, evidence) {
+/**
+ * Figures in an entry body that no figure in `evidence` supports, as written in the body.
+ * @param {string} body
+ * @param {Array<{raw: string, value: number | undefined}>} evidence
+ * @returns {string[]}
+ */
+export function missingFigures(body, evidence) {
   const known = new Set(evidence.map((figure) => figure.value).filter((value) => value !== undefined));
   const identifiers = new Set(evidence.filter(figure => figure.value === undefined && dottedIdentifier(figure.raw)).map(figure => figure.raw));
   const missing = new Set();
@@ -226,7 +263,7 @@ export function checkDepth({ id, data, body, entries, evidence, skipped = false 
     if (usable.length === 0) {
       problems.push("no fetched page for this entry matches 'sourceUrls'");
     } else {
-      const missing = missingFigures(body, usable.flatMap((page) => extractFigures(page.text, { numericLocale: page.numericLocale })));
+      const missing = missingFigures(body, usable.flatMap((page) => sourceFigures(page.text, page.numericLocale)));
       if (missing.length) problems.push(`numbers not found on any fetched source page: ${missing.join(", ")}`);
       const fetched = usable.map((page) => page.fetchedAt.slice(0, 10)).sort().at(-1) ?? "";
       // A source review advances lastVerified; unchanged content keeps its lastUpdated date.
