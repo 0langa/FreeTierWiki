@@ -1,0 +1,158 @@
+name: Acknowledge reviewed sources
+
+# After a weekly pricing review merges, records on the freshness-data branch which source revisions it compared, so
+# the weekly check stops queueing them. The review PR comes from a routine/pricing-review-* branch and adds a records
+# file, docs/reviews/<date>-pricing-<issue>.json, written by `npm run verify:report`. Every record whose outcome is
+# not `unresolved` is acknowledged. IDs the acknowledgement refuses, such as a removed entry, an unreadable source or
+# a source that changed after the review, are listed in the job summary and stay in the queue.
+# To retry, run this workflow by hand with the PR number.
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Number of the merged review pull request
+        required: true
+        type: number
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  acknowledge:
+    name: Acknowledge reviewed source revisions
+    # The routine pushes its branch to this repository; a fork's branch of the same name never qualifies.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged == true &&
+      startsWith(github.event.pull_request.head.ref, 'routine/pricing-review-') &&
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The weekly check uses the same group, so a scan and an acknowledgement never write freshness-data at once.
+    # It is set on the job rather than the workflow, so other closed pull requests never queue in it.
+    concurrency:
+      group: freshness
+      cancel-in-progress: false
+    steps:
+      - name: Find the review records
+        id: review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
+        run: |
+          case "$PR" in
+            ''|*[!0-9]*) echo "::error::'$PR' is not a pull request number."; exit 1 ;;
+          esac
+          info=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '[.merged, .base.ref, .merge_commit_sha] | @tsv')
+          IFS=$'\t' read -r merged base commit <<< "$info"
+          if [ "$merged" != "true" ] || [ "$base" != "main" ]; then
+            echo "::error::PR #$PR is not merged into main, so it has no review to acknowledge."
+            exit 1
+          fi
+          if ! [[ "$commit" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::PR #$PR has no merge commit."
+            exit 1
+          fi
+          printf 'commit=%s\n' "$commit" >> "$GITHUB_OUTPUT"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" \
+            --jq '.[] | select(.status != "removed") | .filename | select(test("^docs/reviews/[^/]*-pricing-[^/]*\\.json$"))' \
+            > "$RUNNER_TEMP/records.txt"
+          count=$(wc -l < "$RUNNER_TEMP/records.txt")
+          printf 'records=%s\n' "$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" -eq 0 ]; then
+            echo "PR #$PR adds or changes no docs/reviews/*-pricing-*.json records file, so there is nothing to acknowledge." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Check out the merge commit
+        if: steps.review.outputs.records != '0'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.review.outputs.commit }}
+          persist-credentials: true
+
+      - name: Set up Node
+        if: steps.review.outputs.records != '0'
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.review.outputs.records != '0'
+        run: npm ci
+
+      - name: List the reviewed entries
+        id: ids
+        if: steps.review.outputs.records != '0'
+        run: |
+          mapfile -t files < "$RUNNER_TEMP/records.txt"
+          valid=()
+          for file in "${files[@]}"; do
+            if jq -e 'type == "array"' "$file" > /dev/null; then
+              valid+=("$file")
+            else
+              echo "::warning::$file is not a JSON array of review records, so it was skipped."
+            fi
+          done
+          # An unresolved entry was not compared, so its source revision stays in the queue.
+          echo '[]' > "$RUNNER_TEMP/reviewed-ids.json"
+          if [ "${#valid[@]}" -gt 0 ]; then
+            jq -s '[.[][] | objects | select(.outcome != "unresolved") | .id] | unique' "${valid[@]}" > "$RUNNER_TEMP/reviewed-ids.json"
+          fi
+          count=$(jq length "$RUNNER_TEMP/reviewed-ids.json")
+          printf 'count=%s\n' "$count" >> "$GITHUB_OUTPUT"
+          echo "$count reviewed entries in ${files[*]}."
+
+      - name: Acknowledge on freshness-data
+        if: steps.review.outputs.records != '0' && steps.ids.outputs.count != '0'
+        env:
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tree="$RUNNER_TEMP/freshness-data"
+          output="$RUNNER_TEMP/acknowledge.txt"
+          # Reads the current freshness-data revision and commits the acknowledgement on top of it in a worktree.
+          acknowledge() {
+            git fetch --depth=1 origin freshness-data
+            revision=$(git rev-parse FETCH_HEAD)
+            if [ -d "$tree" ]; then git worktree remove --force "$tree"; fi
+            git worktree add --detach "$tree" "$revision"
+            mkdir -p data
+            cp "$tree/source-hashes.json" data/source-hashes.json
+            # Acknowledges every ID it can and lists the refused ones; it fails only when it refuses them all.
+            if ! node scripts/verify/acknowledge-freshness.mjs --hashes data/source-hashes.json \
+              --ids-file "$RUNNER_TEMP/reviewed-ids.json" --skip-refused > "$output"; then
+              tee -a "$GITHUB_STEP_SUMMARY" < "$output"
+              echo "::error::Every reviewed ID was refused, so nothing was acknowledged."
+              exit 1
+            fi
+            cat "$output"
+            count=$(sed -n 's/^Acknowledged \([0-9][0-9]*\) of .*/\1/p' "$output")
+            cp data/source-hashes.json "$tree/source-hashes.json"
+            git -C "$tree" add source-hashes.json
+            if ! git -C "$tree" diff --cached --quiet; then
+              git -C "$tree" commit -m "Acknowledge $count reviewed source revisions from PR #$PR"
+            fi
+          }
+          acknowledge
+          if ! git push origin "$(git -C "$tree" rev-parse HEAD):refs/heads/freshness-data"; then
+            # A rejected push usually means a scan or another acknowledgement moved the branch after it was read.
+            # Then the acknowledgement is redone once on the new revision; any other failure stops here.
+            if [ "$(git ls-remote origin refs/heads/freshness-data | cut -f1)" = "$revision" ]; then
+              echo "::error::The push failed although freshness-data did not move."
+              exit 1
+            fi
+            echo "freshness-data moved after it was read, so the acknowledgement is redone on the new revision."
+            acknowledge
+            git push origin "$(git -C "$tree" rev-parse HEAD):refs/heads/freshness-data"
+          fi
+          { printf '### Acknowledged source revisions from PR #%s\n\n' "$PR"; cat "$output"; } >> "$GITHUB_STEP_SUMMARY"
