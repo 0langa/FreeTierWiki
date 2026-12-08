@@ -35,6 +35,16 @@ it("acknowledges only explicitly selected current readable sources and leaves co
     expect(fs.readFileSync(path.join(f.dir, "content/services/a.mdx"), "utf8")).toBe(f.entry);
   } finally { fs.rmSync(f.dir, { recursive: true, force: true }); }
 });
+it("records the price-line hash, so a later change elsewhere on the pages keeps the review current", () => {
+  const f = fixture();
+  try {
+    const file = path.join(f.dir, "hashes.json");
+    fs.writeFileSync(file, JSON.stringify({ ...f.baseline, entries: { ...f.baseline.entries, "services/a": { ...f.source, priceHash: "p1" } } }));
+    const result = run(f.dir, "--ids", "services/a");
+    expect(result.status, result.stderr).toBe(0);
+    expect(JSON.parse(fs.readFileSync(file, "utf8")).entries["services/a"].reviewedFingerprint).toMatchObject({ hash: "h1", markupHash: "m1", priceHash: "p1" });
+  } finally { fs.rmSync(f.dir, { recursive: true, force: true }); }
+});
 it("accepts explicit JSON ID and review-result arrays", () => {
   const f = fixture();
   try {

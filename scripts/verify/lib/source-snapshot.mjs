@@ -1,6 +1,6 @@
 // @ts-check
 import { createHash } from "node:crypto";
-import { excerpt, htmlToText } from "./pages.mjs";
+import { excerpt, htmlToText, priceLines } from "./pages.mjs";
 
 /** Version of the hashed inputs. compareRuns reads an older stored record through the matching legacy hash. */
 export const HASH_VERSION = 3;
@@ -66,20 +66,120 @@ function stableAttribute(tag, name, value) {
   return value;
 }
 
+// A start tag: name, attributes and an optional self-closing slash. A quoted '>' belongs to an attribute value.
+const START_TAG = /<([a-z][a-z0-9:-]*)((?:\s+[^\s=<>/'"]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*)\s*(\/?)>/;
+const ATTRIBUTE = /\s+([^\s=<>/'"]+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>`]+))?/g;
+const VOID_ELEMENT = /^(?:area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/;
+
+/** @param {string} attributes @returns {Map<string, string>} lower-case names to unquoted values */
+function attributeMap(attributes) {
+  return new Map([...attributes.matchAll(ATTRIBUTE)].map(([, name, raw]) => [name.toLowerCase(), (raw ?? "").replace(/^["']|["']$/g, "").trim().toLowerCase()]));
+}
+
+/** @param {string} name @param {Map<string, string>} attributes */
+const hiddenElement = (name, attributes) => name === "dialog" || attributes.has("hidden") || attributes.get("aria-hidden") === "true";
+/** @param {string} name @param {Map<string, string>} attributes */
+const navigationElement = (name, attributes) => name === "nav" || attributes.get("role") === "navigation";
+
+/**
+ * Where the element whose start tag ends at `from` ends, counting nested elements of the same name.
+ * Without a matching end tag only the start tag goes, so broken markup cannot hide the rest of the page.
+ * @param {string} html
+ * @param {string} name
+ * @param {number} from
+ */
+function elementEnd(html, name, from) {
+  const tags = new RegExp(`<(/?)${name}(?=[\\s/>])(?:[^>"']|"[^"]*"|'[^']*')*?(/?)>`, "gi");
+  tags.lastIndex = from;
+  let depth = 1;
+  for (let match; (match = tags.exec(html)); ) {
+    if (match[2]) continue;
+    depth += match[1] ? -1 : 1;
+    if (depth === 0) return tags.lastIndex;
+  }
+  return from;
+}
+
+/**
+ * Markup without the elements `drop` selects, content included.
+ * @param {string} html markup without scripts, styles and comments
+ * @param {(name: string, attributes: Map<string, string>) => boolean} drop
+ */
+function withoutElements(html, drop) {
+  let out = "";
+  let at = 0;
+  const tags = new RegExp(START_TAG.source, "gi");
+  for (let match; (match = tags.exec(html)); ) {
+    const name = match[1].toLowerCase();
+    if (!drop(name, attributeMap(match[2]))) continue;
+    out += html.slice(at, match.index);
+    at = VOID_ELEMENT.test(name) || match[3] ? tags.lastIndex : elementEnd(html, name, tags.lastIndex);
+    tags.lastIndex = at;
+  }
+  return out + html.slice(at);
+}
+
+/**
+ * Markup without what a visitor does not see on load: <dialog> elements and elements marked `hidden` or
+ * aria-hidden="true". A pricing page can carry a sign-in dialog; that does not make it a sign-in page.
+ * @param {string} html markup without scripts, styles and comments
+ */
+export function visibleMarkup(html) {
+  return withoutElements(html, hiddenElement);
+}
+
+// Ids generated per request or per build (a trace id, a UUID). They never state an offer.
+const GENERATED_TOKEN = /\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{16,}\b|\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/gi;
+
+/**
+ * The price lines of a page: the priceLines selection over the page text without its navigation menus (<nav>,
+ * role="navigation"), whose docs sidebars and menus change with every new page. Hidden content stays: a hidden
+ * element can hold the other currency or billing period of a price.
+ * @param {string} inert markup without scripts, styles and comments
+ */
+function pagePriceText(inert) {
+  return priceLines(htmlToText(withoutElements(inert, navigationElement))).join("\n");
+}
+
+/** @param {string} html */
+const headingText = (html) => [...html.matchAll(/<(?:title|h1)\b[^>]*>([\s\S]*?)<\/(?:title|h1)>/gi)].map((m) => htmlToText(m[1])).join("\n");
+
+/** @param {string} html */
+const withoutCode = (html) => html.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, "").replace(/<!--[\s\S]*?-->/g, "");
+
+/**
+ * @param {string} inert markup without scripts, styles and comments
+ * @returns {"maintenance" | "challenge" | "login" | undefined}
+ */
+function accessIssueOf(inert) {
+  const headings = headingText(inert);
+  if (/(?:security|scheduled|precautionary|under(?:going)?|down for) maintenance|^maintenance(?:\s*[|·-].*)?$|^our apps are offline/im.test(headings)) return "maintenance";
+  if (/making sure.*not a bot|just a moment|checking your browser|verify (?:that )?you are human|prove your humanity|automated access notice|attention required.*cloudflare/im.test(headings)) return "challenge";
+  // Only a visible sign-in heading and a visible password field make a sign-in page.
+  const visible = visibleMarkup(inert);
+  return /^(?:sign in|log in|login)\b/im.test(headingText(visible)) && /<input\b[^>]*type\s*=\s*["']?password/i.test(visible) ? "login" : undefined;
+}
+
+/**
+ * A maintenance, bot-check or sign-in page served in place of the document.
+ * @param {string} html
+ */
+export function pageAccessIssue(html) {
+  return accessIssueOf(withoutCode(html));
+}
+
 /**
  * Preserve all readable text, plus a separate structural signal for tables and non-text icons/images.
  * Markup changes require inspection, not an inference about which feature or price changed.
+ * `priceText` holds the page's price lines (see pagePriceText) and `priceHash` their hash with generated ids masked:
+ * the weekly scan flags a change there.
  * @param {string} html
  */
 export function sourceSnapshot(html) {
-  const inert = html.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, "").replace(/<!--[\s\S]*?-->/g, "");
+  const inert = withoutCode(html);
   const text = htmlToText(inert);
-  const headings = [...inert.matchAll(/<(?:title|h1)\b[^>]*>([\s\S]*?)<\/(?:title|h1)>/gi)].map((m) => htmlToText(m[1])).join("\n");
-  const accessIssue = /(?:security|scheduled|precautionary|under(?:going)?|down for) maintenance|^maintenance(?:\s*[|·-].*)?$|^our apps are offline/im.test(headings)
-    ? "maintenance"
-    : /making sure.*not a bot|just a moment|checking your browser|verify (?:that )?you are human|prove your humanity|automated access notice|attention required.*cloudflare/im.test(headings)
-      ? "challenge"
-      : /^(?:sign in|log in|login)\b/im.test(headings) && /<input\b[^>]*type\s*=\s*["']?password/i.test(html) ? "login" : undefined;
+  const accessIssue = accessIssueOf(inert);
+  const prices = pagePriceText(inert);
   // Preserve inert tag order and meaningful attributes, including CSS/span indicators in div-based cards.
   // A quoted '>' is part of an attribute value, not a tag boundary. Omit volatile IDs and analytics data.
   const tags = inert.match(/<\/?[a-z][a-z0-9:-]*(?:\s+[^\s=<>/'"]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*\/?>/gi) ?? [];
@@ -106,6 +206,8 @@ export function sourceSnapshot(html) {
     text,
     // Preserve case: 5m (minutes) and 5M (million) need not mean the same allowance.
     hash: digest(text.replace(/\s+/g, ' ').trim()),
+    priceHash: digest(prices.replace(GENERATED_TOKEN, 'id')),
+    priceText: prices,
     legacyHash: hashExcerpt(excerpt(text)),
     markupHash: digest([...structure(true), ...stableVectors].join('\n')),
     // Version 2 hashed attribute values as served. Kept so the first version 3 scan compares like with like.
