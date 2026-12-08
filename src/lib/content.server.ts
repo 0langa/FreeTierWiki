@@ -2,6 +2,8 @@ import "server-only";
 
 import { cache } from "react";
 
+import { splitCatalog } from "@/lib/availability";
+import { BUILD_NOW } from "@/lib/build-info";
 import { readRemovals } from "@/lib/changelog-file";
 import { readComparisons, type Comparison } from "@/lib/comparisons-file";
 import { CONTENT_DIR, listContentFiles, readEntryFile } from "@/lib/content-files";
@@ -14,8 +16,8 @@ async function load() {
   const files = await listContentFiles(CONTENT_DIR);
   const loaded = await Promise.all(files.map((file) => readEntryFile(file)));
   const entries = loaded.map(({ entry }) => entry).sort((a, b) => a.title.localeCompare(b.title));
-  const catalog = entries.filter((entry) => entry.status !== "ended");
-  const ended = entries.filter((entry) => entry.status === "ended");
+  // Unreachable entries hide after a week, counted from the build day like the freshness labels.
+  const { catalog, ended, unreachable } = splitCatalog(entries, BUILD_NOW);
   const byPath = new Map<string, AtlasEntryWithBody>(
     loaded.map(({ entry, body }) => [`${entry.kind}/${entry.slug}`, { ...entry, body: { raw: body } }]),
   );
@@ -24,7 +26,7 @@ async function load() {
   const popular = await readPopular();
   const changesReport = await readChangesReport();
   const providers = providerGroups(catalog);
-  return { entries, catalog, ended, byPath, removals, comparisons, popular, providers, changesReport };
+  return { entries, catalog, ended, unreachable, byPath, removals, comparisons, popular, providers, changesReport };
 }
 
 // Static export prerenders every entry page as its own render. React's `cache()`
@@ -42,12 +44,18 @@ export async function getAllEntries(): Promise<AtlasEntry[]> {
   return (await loadAll()).entries;
 }
 
+/** The live catalog: no ended offers, and no offers whose provider's site has been down for a week or more. */
 export async function getCatalogEntries(): Promise<AtlasEntry[]> {
   return (await loadAll()).catalog;
 }
 
 export async function getEndedEntries(): Promise<AtlasEntry[]> {
   return (await loadAll()).ended;
+}
+
+/** Offers left out of the catalog because their provider's site has been down for a week or more. */
+export async function getUnreachableEntries(): Promise<AtlasEntry[]> {
+  return (await loadAll()).unreachable;
 }
 
 export async function getEntryWithBody(kind: ContentKind, slug: string): Promise<AtlasEntryWithBody | undefined> {

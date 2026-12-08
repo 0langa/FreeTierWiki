@@ -3,7 +3,16 @@ import type { MetadataRoute } from "next";
 import { BUILD_NOW } from "@/lib/build-info";
 import { changelogRoutes } from "@/lib/changelog-view";
 import { reportPath } from "@/lib/changes-report";
-import { getAllEntries, getCatalogEntries, getChangesReport, getComparisons, getPopular, getProviderGroups, getRemovals } from "@/lib/content.server";
+import {
+  getAllEntries,
+  getCatalogEntries,
+  getChangesReport,
+  getComparisons,
+  getPopular,
+  getProviderGroups,
+  getRemovals,
+  getUnreachableEntries,
+} from "@/lib/content.server";
 import { toListItem } from "@/lib/entry-view";
 import { FILTER_SLUGS, filterDomains, filterItems } from "@/lib/filter-pages";
 import { latestChanges } from "@/lib/home-data";
@@ -77,7 +86,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.6,
     })),
-    ...entries.map((entry) => ({
+    // An entry hidden while its provider's site is down keeps its page, so the page stays here. Ended pages do not.
+    ...[...entries, ...(await getUnreachableEntries())].map((entry) => ({
       url: absoluteUrl(entry.url),
       // Date the actual content change, not a verification that left the content unchanged.
       lastModified: entry.lastUpdated,

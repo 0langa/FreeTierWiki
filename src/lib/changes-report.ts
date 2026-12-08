@@ -1,3 +1,5 @@
+import { isListed } from "@/lib/availability";
+import { BUILD_NOW } from "@/lib/build-info";
 import { absoluteUrl, REPO_URL } from "@/lib/links";
 import { API_BASE } from "@/lib/public-api";
 import type { ChangesReport, ReportEvent } from "@/lib/report-file";
@@ -81,9 +83,12 @@ function countByRisk(entries: AtlasEntry[]): Record<OverageRisk, number> {
   ) as Record<OverageRisk, number>;
 }
 
-/** Live free tiers by hard cap (rows) and billing risk (columns). Ended entries have no plan left to bill. */
-export function capRiskTable(entries: AtlasEntry[]): CapRiskTable {
-  const live = entries.filter((entry) => entry.status !== "ended");
+/**
+ * Listed free tiers by hard cap (rows) and billing risk (columns). Ended entries have no plan left to bill, and
+ * entries hidden while their provider's site is down are not listed.
+ */
+export function capRiskTable(entries: AtlasEntry[], now: Date = BUILD_NOW): CapRiskTable {
+  const live = entries.filter((entry) => isListed(entry, now));
   return {
     total: live.length,
     rows: CAP_STATES.map((cap) => {

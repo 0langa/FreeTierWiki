@@ -13,6 +13,9 @@ Entries live in `content/services/` and `content/tools/` as MDX files with front
 | `sourceUrls` | Official pages supporting the entry's claims. |
 | `status` | `active`, `changed`, or `ended`. |
 | `changes` | Dated notes with `kind: new`, `changed`, or `ended`; feeds the changelog. |
+| `unreachableSince` | Optional. Day the weekly review found the provider's site down. Remove it when the site is back. |
+
+An entry with `unreachableSince` shows a notice that its limits cannot be confirmed. From 7 days after that date, counted from the build day, it leaves every listing as an ended entry does, but its page stays online and in the sitemap. [Ended offers](https://freetier.wiki/ended-offers/) lists it under **Currently unreachable**. The date cannot be in the future. `HIDE_UNREACHABLE_AFTER_DAYS` in [`src/lib/availability.ts`](../src/lib/availability.ts) sets the 7 days.
 
 `freeTierDetails.requiresCard` and `freeTierDetails.hasHardCap` accept `true`, `false`, or the literal YAML value `unknown`. Use a boolean only when official sources establish that answer. Use `unknown` for an unpublished or conflicting policy, and describe the precise gap in the entry's caveats or body. Missing fields also parse as `unknown`; they never establish a no-card plan or the absence of a hard cap. The site displays unknown policies as **Not confirmed**, excludes them from the corresponding no-card/hard-cap filters, and awards no safety-ranking bonus for an unconfirmed policy.
 

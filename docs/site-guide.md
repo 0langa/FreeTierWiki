@@ -29,6 +29,8 @@ A checked date means the entry was compared with official sources. Source scans 
 
 Entries can be `active`, `changed`, or `ended`. Changed and ended offers carry change notes. Ended offers keep their original pages and sources in the [Ended offers archive](https://freetier.wiki/ended-offers/), linked in the Browse footer and changelog. Use **Report outdated info** on an entry to open a GitHub issue with its URL pre-filled.
 
+When the weekly review finds a provider's site down, it sets `unreachableSince` on the entry. The entry page then says the site has been unreachable since that day, so the limits cannot be confirmed right now. Ended entries show their ended notice only. Seven days after that date, counted from the build day, the entry leaves the catalog the way an ended entry does: home, Explorer, category, provider and comparison pages, search, the API, and `llms.txt`. Its page stays online and in the sitemap, and the Ended offers archive lists it under **Currently unreachable**. Removing the field brings the entry back.
+
 ## Changelog and RSS
 
 The [changelog](https://freetier.wiki/changelog/) lists new, changed, ended, and removed entries, newest first, with 100 changes per page. The filters apply to the full history, and filters and page links work without JavaScript. Subscribe to the [RSS feed](https://freetier.wiki/changelog/feed.xml) to follow updates.

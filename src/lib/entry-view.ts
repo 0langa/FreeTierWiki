@@ -1,3 +1,4 @@
+import { isListed } from "@/lib/availability";
 import { DOMAIN_LABELS } from "@/lib/content";
 import { getFreshness, type Freshness, type FreshnessState } from "@/lib/freshness";
 import type {
@@ -172,10 +173,10 @@ export function fromExplorerData(data: unknown): ListItem[] {
   );
 }
 
-/** Other live entries in the same category, safest first. Ended offers are never suggested. */
+/** Other live entries in the same category, safest first. Ended and hidden unreachable offers are never suggested. */
 export function relatedItems(entry: AtlasEntry, all: AtlasEntry[], now: Date, limit = 4): ListItem[] {
   return all
-    .filter((other) => other.domain === entry.domain && other.id !== entry.id && other.status !== "ended")
+    .filter((other) => other.domain === entry.domain && other.id !== entry.id && isListed(other, now))
     .map((other) => toListItem(other, now))
     .sort(compareSafety)
     .slice(0, limit);

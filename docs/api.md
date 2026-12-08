@@ -34,6 +34,7 @@ Each entry has the facts shown on its page:
 | `productionReadiness` | `prototype`, `side-project`, `production-light`, or `production-ready` |
 | `lastChecked` | Day the entry was last compared with official sources, or `null` |
 | `lastUpdated` | Day the entry data last changed |
+| `unreachableSince` | Day since which the provider's site has been unreachable, or `null`. After 7 days the entry is left out of the file until the site is back. |
 | `pricingUrl`, `officialUrl`, `docsUrl`, `sources` | Official pages |
 
 "Unknown" is not "no". An entry with `cardRequired: "unknown"` may still ask for a card.

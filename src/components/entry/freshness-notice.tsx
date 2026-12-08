@@ -1,6 +1,7 @@
 import { Clock, TriangleAlert } from "lucide-react";
 
-import { formatMonth } from "@/lib/format";
+import { unreachableSince } from "@/lib/availability";
+import { formatDay, formatMonth } from "@/lib/format";
 import type { Freshness } from "@/lib/freshness";
 import type { AtlasEntry } from "@/types/content";
 
@@ -41,13 +42,24 @@ export function FreshnessNotice({
       </Notice>
     );
   }
+  const since = unreachableSince(entry);
+  // A site that is down cannot be checked, so this note replaces the advice to confirm the limits there.
+  const unreachable = since ? (
+    <Notice tone="warn">
+      The provider&apos;s site has been unreachable since <strong>{formatDay(since)}</strong>, so these limits cannot be confirmed right now.
+    </Notice>
+  ) : null;
   if (entry.status === "changed" && latest) {
     return (
-      <Notice tone="warn">
-        <strong>Changed in {formatMonth(latest.date)}:</strong> {latest.note}
-      </Notice>
+      <>
+        <Notice tone="warn">
+          <strong>Changed in {formatMonth(latest.date)}:</strong> {latest.note}
+        </Notice>
+        {unreachable}
+      </>
     );
   }
+  if (unreachable) return unreachable;
   switch (freshness.state) {
     case "stale":
       return (

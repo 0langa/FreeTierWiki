@@ -51,11 +51,14 @@ type ParseInput = {
   kind: ContentKind;
   slug: string;
   data: Record<string, unknown>;
+  /** A date that records something already seen must not be after this UTC day. Defaults to the current time. */
+  now?: Date;
 };
 
-export function parseEntry({ kind, slug, data }: ParseInput): AtlasEntry {
+export function parseEntry({ kind, slug, data, now = new Date() }: ParseInput): AtlasEntry {
   const id = `${kind}:${slug}`;
   const problems: string[] = [];
+  const today = now.toISOString().slice(0, 10);
 
   const text = (value: unknown, field: string): string => {
     if (typeof value === "string" && value.trim()) return value.trim();
@@ -114,6 +117,11 @@ export function parseEntry({ kind, slug, data }: ParseInput): AtlasEntry {
     }
     const parsed = toDateString(value);
     if (!parsed) problems.push(`'${field}' must be a date like 2026-09-25`);
+    return parsed;
+  };
+  const pastDate = (value: unknown, field: string): string | undefined => {
+    const parsed = date(value, field, false);
+    if (parsed && parsed > today) problems.push(`'${field}' must not be in the future`);
     return parsed;
   };
   const url = (value: unknown, field: string): string | undefined => {
@@ -196,6 +204,7 @@ export function parseEntry({ kind, slug, data }: ParseInput): AtlasEntry {
     status: oneOf(data.status, ENTRY_STATUSES, "status", "active"),
     lastVerified: date(data.lastVerified, "lastVerified", false),
     pricingUrl: url(data.pricingUrl, "pricingUrl"),
+    unreachableSince: pastDate(data.unreachableSince, "unreachableSince"),
     changes,
   };
 
