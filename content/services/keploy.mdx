@@ -36,9 +36,9 @@ freeTierDetails:
 quickstartSteps:
   - Install the Keploy CLI with the install script from keploy.io on Linux or macOS, or the PowerShell command on Windows.
   - Run `keploy login` to sign in to a free Keploy account.
-  - Start your app through Keploy with `keploy record -c` and your app's run command.
-  - Send requests to your app so Keploy captures the traffic as tests and mocks.
-  - Replay them against a new build with `keploy test -c` and the same run command.
+  - Record the calls your tests make with `keploy mock record -c "TEST_COMMAND"`, adding --local to keep the recording in your repository.
+  - Run your tests so Keploy captures the calls they make and the answers.
+  - Replay them with `keploy mock replay -c "TEST_COMMAND"`, using the same test command.
 whenToUse: >-
   Use Keploy to build regression tests for a backend service from real traffic
   instead of writing every test and mock by hand.
@@ -54,8 +54,8 @@ avoidIf:
   - you need more than 100 test runs a month for free
   - you need Enterprise terms, which the pricing page lists as custom
 productionReadiness: prototype
-lastUpdated: 2026-11-23
-lastVerified: 2026-11-23
+lastUpdated: 2026-12-14
+lastVerified: 2026-12-14
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://keploy.io/'
@@ -95,9 +95,9 @@ Moving up means the Pro plan at $19 per user per month with $19 of included usag
 
 ## Gotchas
 
-- On macOS, start your app itself, not a launcher such as `npm start`, or Keploy cannot record it.
+- On macOS, start the test runner itself rather than through a launcher such as npm test.
 - `keploy login` has a `--manual-login` option, and in CI you sign in with an API key.
-- The install guide says a free account is all you need for the CLI.
+- The install guide says you need a free Keploy account to record and replay, except that --local recordings are kept in your repository without an account.
 
 ## Alternatives in this atlas
 
@@ -113,7 +113,7 @@ Yes, in part. The Playground plan is free forever and includes 30 test suite gen
 
 ### Does Keploy need a credit card?
 
-No. The pricing page says there is no credit card for Playground. The docs say a free account is all you need for the CLI.
+No. The pricing page says there is no credit card for Playground. The install guide says you need a free Keploy account to record and replay, except for --local recordings.
 
 ### Does Keploy need code changes in my app?
 

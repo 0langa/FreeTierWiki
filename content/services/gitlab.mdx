@@ -16,21 +16,21 @@ tags:
 freeTierDetails:
   summary: >-
     Free tier includes 400 compute minutes per month, 10 GiB of storage, and 5 users per private top-level
-    group. Hosted runners may require identity verification using a card.
+    group. GitLab.com shared runners require card details.
   limits:
     - 400 compute minutes per month
     - 5 users per private top-level group
     - 10 GiB of Git repository and LFS storage per project
     - Static application security testing is included
   caveats:
-    - GitLab-hosted runners can require identity verification by email, phone or card depending on account risk
-    - Self-managed runners do not consume GitLab-hosted compute minutes
+    - GitLab's pricing FAQ says card details are required to use GitLab.com shared runners; the card is verified without a charge
+    - Self-managed runners do not consume GitLab-hosted compute minutes and need no card
     - You can purchase additional compute minutes
     - >-
       The Premium plan costs $29 per user per month, billed annually, and has unlimited licensed
       users
   resetPeriod: monthly
-  requiresCard: unknown
+  requiresCard: true
   freeTierType: always-free
   hasHardCap: true
   overageRisk: low
@@ -61,8 +61,8 @@ avoidIf:
   - you need more than 400 shared-runner minutes for free
   - you cannot provide a card for shared runners
 productionReadiness: production-light
-lastVerified: 2026-11-23
-lastUpdated: 2026-11-23
+lastVerified: 2026-12-14
+lastUpdated: 2026-12-14
 popularityScore: 8
 usefulnessScore: 8
 officialUrl: 'https://about.gitlab.com/'
@@ -77,12 +77,16 @@ sourceUrls:
   - 'https://docs.gitlab.com/ci/quick_start/'
   - 'https://docs.gitlab.com/ci/pipelines/instance_runner_compute_minutes/'
   - 'https://docs.gitlab.com/subscriptions/gitlab_com/compute_minutes/'
+status: changed
 changes:
+  - date: 2026-12-14
+    kind: changed
+    note: "Catalog correction: card details are required to use GitLab.com shared runners, per the pricing FAQ; the card check was previously listed as unknown."
   - date: 2026-10-21
     kind: changed
     note: "Scoped five-user cap to private top-level groups, storage to repository/LFS per project, and described runner grace/enforcement plus purchased-minute validity."
 answer: >-
-  GitLab’s Free plan includes 400 compute minutes each month, and hosted runners may require a card for identity verification, which GitLab handles separately from billing.
+  GitLab’s Free plan includes 400 compute minutes each month, and GitLab.com shared runners require card details, which GitLab verifies without charging you.
 
 ---
 You use GitLab.com in the browser and push code with Git. Each project has its own repository, issues, and merge requests. It suits solo developers, open-source maintainers, and private groups of up to 5 people; public top-level groups are exempt from that user cap.
@@ -103,7 +107,7 @@ You can purchase additional compute minutes. The docs say purchased minutes are 
 
 ## Gotchas
 
-- GitLab may ask for a phone number or card before you can use hosted runners. A self-managed runner avoids the hosted-runner verification step.
+- GitLab requires card details to use shared runners. A self-managed runner, or turning off shared runners, avoids this.
 - The five-user limit applies only to private top-level groups; public top-level groups and qualifying community programs are exempt. The compute quota applies to the group, no matter how many users it has.
 - AI features come from a separate credits add-on and are not part of the Free plan.
 
@@ -121,7 +125,7 @@ Yes. The Free plan includes 5 users per private top-level group, 400 compute min
 
 ### Does GitLab need a credit card?
 
-There is no card for the Free subscription itself. GitLab can ask some users for a card to verify their identity, including before running jobs on GitLab-hosted runners. Verification is separate from billing and does not charge the card.
+The Free subscription itself needs no card, but GitLab requires card details to use GitLab.com shared runners. The card is verified without a charge. A self-managed runner, or turning off shared runners, avoids this.
 
 ### What happens when I use up my GitLab CI minutes?
 

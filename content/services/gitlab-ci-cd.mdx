@@ -15,15 +15,15 @@ tags:
   - shared runners
 freeTierDetails:
   summary: >-
-    Free tier includes 400 compute minutes per month and 5 users per private top-level group. Hosted runners may require a card for identity verification.
+    Free tier includes 400 compute minutes per month and 5 users per private top-level group. GitLab.com requires card details to use its shared runners.
   limits:
     - 400 compute minutes per month
     - 5 users per private top-level group
     - 10 GiB of Git repository and LFS storage per project
     - Self-managed runners can be added without spending hosted compute minutes
   caveats:
-    - GitLab-hosted runners can require identity verification by email, phone or card depending on account risk
-    - A self-managed runner avoids the hosted-runner verification step
+    - GitLab's pricing FAQ says card details are required to use GitLab.com shared runners; the card is verified without a charge
+    - Card details are not required if you bring your own runner or disable shared runners
     - >-
       You can purchase additional compute minutes; purchased minutes are used only after the monthly
       quota runs out and roll over
@@ -31,7 +31,7 @@ freeTierDetails:
       Premium costs $29 per user per month, billed annually, and includes 10,000 compute minutes per
       month
   resetPeriod: monthly
-  requiresCard: unknown
+  requiresCard: true
   freeTierType: always-free
   hasHardCap: true
   overageRisk: low
@@ -44,7 +44,7 @@ quickstartSteps:
     Sign up for GitLab.com and create a project (or use an existing one) where you have the
     Maintainer or Owner role.
   - >-
-    Check Settings > CI/CD > Runners. GitLab may ask you to verify your identity before using hosted runners.
+    Optional on GitLab.com, which provides instance runners; to check, select Settings > CI/CD and expand Runners. Expect to add card details before shared runners run jobs.
   - Create a `.gitlab-ci.yml` file at the root of the repository with a few jobs and stages.
   - Commit the file; the pipeline starts by itself.
   - Open Build > Pipelines to watch the stages and read each job log.
@@ -63,8 +63,8 @@ avoidIf:
   - you run heavy pipelines on shared runners for free
   - you cannot provide a card and have no runner
 productionReadiness: production-light
-lastVerified: 2026-11-23
-lastUpdated: 2026-11-23
+lastVerified: 2026-12-14
+lastUpdated: 2026-12-14
 popularityScore: 8
 usefulnessScore: 8
 officialUrl: 'https://about.gitlab.com/stages-devops-lifecycle/continuous-integration/'
@@ -80,12 +80,16 @@ sourceUrls:
   - 'https://docs.gitlab.com/ci/runners/'
   - 'https://docs.gitlab.com/ci/pipelines/instance_runner_compute_minutes/'
   - 'https://docs.gitlab.com/subscriptions/gitlab_com/compute_minutes/'
+status: changed
 changes:
+  - date: 2026-12-14
+    kind: changed
+    note: "Catalog correction: card details are required to use GitLab.com shared runners, per the pricing FAQ; the card check was previously listed as unknown."
   - date: 2026-10-21
     kind: changed
     note: "Scoped five-user cap to private top-level groups, storage to repository/LFS per project, and described runner grace/enforcement plus purchased-minute validity."
 answer: >-
-  GitLab CI/CD includes 400 hosted compute minutes a month, extra minutes are a separate purchase, and some accounts need a card to complete identity verification for hosted runners.
+  GitLab CI/CD includes 400 hosted compute minutes a month, extra minutes are a separate purchase, and GitLab.com requires card details to use its shared runners, unless you use your own runner.
 
 ---
 You describe your pipeline in a `.gitlab-ci.yml` file and read the results under the Build menu, then Pipelines. GitLab.com supplies instance runners, or you can register your own. It suits small teams and solo developers on GitLab.
@@ -106,7 +110,7 @@ You can purchase additional compute minutes. The docs say purchased minutes are 
 
 ## Gotchas
 
-- GitLab uses risk-based verification to prevent abuse of free compute. If prompted, complete the requested checks or switch the project to a self-managed runner.
+- GitLab requires card details to use shared runners, to discourage abuse of free compute. A self-managed runner, or turning off shared runners, avoids this.
 - Linux hosted runners are generally available. GitLab lists hosted Windows and macOS as beta.
 - The quota applies to the top-level group.
 
@@ -123,7 +127,7 @@ Yes, within limits. The Free plan includes 400 compute minutes per month and 5 u
 
 ### Does GitLab CI/CD need a credit card?
 
-GitLab may request a card for identity verification before you can run some hosted jobs. Verification does not charge the card. You can also run jobs on your own runner.
+Yes, to use GitLab.com shared runners; GitLab verifies the card without charging it. Card details are not required if you bring your own runner or disable shared runners.
 
 ### What happens when I run out of GitLab compute minutes?
 

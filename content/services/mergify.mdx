@@ -1,7 +1,7 @@
 ---
 title: Mergify
 description: >-
-  Mergify adds a merge queue, CI insights, and merge protections to GitHub
+  Mergify adds a merge queue, a test engine, and merge protections to GitHub
   pull requests. It is for teams that want main to stay green.
 provider: Mergify
 domain: devops
@@ -14,12 +14,12 @@ tags:
 freeTierDetails:
   summary: >-
     Free for open source projects (unlimited users) and for private teams of
-    up to 5 active contributors, with all three products included.
+    up to 5 active contributors, with Merge Queue and Test Engine included.
   limits:
     - Unlimited users for open source projects
     - Up to 5 users on the Free plan for private teams
-    - 'All 3 products included: CI Insights, Test Engine, Merge Queue'
-    - 24 hours of CI Insights retention and 7 days of Test Engine retention
+    - 'Merge Queue and Test Engine included on every plan'
+    - 7 days of Test Engine data retention on Free
   caveats:
     - "The permanent Free card requirement and service or billing behavior above five active contributors are not published"
     - Billing counts active real users who opened or updated a PR in the last 30 days
@@ -32,7 +32,7 @@ freeTierDetails:
 quickstartSteps:
   - Sign in at mergify.com.
   - Install the Mergify GitHub App on your repository; you need GitHub admin rights to add one.
-  - Open the Repositories page of the dashboard and tick the products you want, then choose Save Changes.
+  - Open the Repositories page of the dashboard and tick the products you want, then choose Save.
   - Require your CI status checks on the target branch; the queue does not wait for CI if no checks are required. Follow the guide to add Mergify as an exempt bypass actor for applicable rulesets.
   - Open a pull request and comment `@mergifyio queue` to add it to the merge queue.
   - Watch Mergify update the pull request, wait for required checks, and merge it.
@@ -41,7 +41,7 @@ whenToUse: >-
   private team of up to 5 active contributors.
 whenNotToUse: >-
   Avoid it if you use a host other than GitHub, if a private team has more than
-  5 active contributors, or if you need longer CI Insights retention than 24 hours.
+  5 active contributors, or if you need longer Test Engine data retention than 7 days.
 bestFor:
   - open source maintainers
   - small private teams on GitHub
@@ -51,8 +51,9 @@ avoidIf:
   - private teams over 5 active contributors
   - long data retention on the free plan
 productionReadiness: production-light
-lastUpdated: 2026-11-23
-lastVerified: 2026-11-23
+status: changed
+lastUpdated: 2026-12-14
+lastVerified: 2026-12-14
 popularityScore: 7
 usefulnessScore: 8
 officialUrl: 'https://mergify.com'
@@ -66,6 +67,9 @@ sourceUrls:
   - 'https://docs.mergify.com/billing/'
 pricingUrl: 'https://mergify.com/pricing'
 changes:
+  - date: 2026-12-14
+    kind: changed
+    note: "Catalog correction: the pricing page lists Merge Queue and Test Engine on every plan and gives 7 days of Test Engine retention on Free; removed CI Insights and its retention period, which no source states."
   - date: '2026-10-21'
     kind: changed
     note: "Corrected the catalog to three Mergify products and distinguished CI Insights from Test Engine retention. Marked the permanent-Free card requirement and contributor-cap enforcement as unknown; the no-card promise applies explicitly to the Max trial."
@@ -77,7 +81,7 @@ You install the Mergify GitHub App, choose which products to turn on per reposit
 
 ## What the free plan gives you
 
-Open Source is free with unlimited users; private Free permits 5. Both include CI Insights, Test Engine and Merge Queue, with differing feature coverage in the pricing table. CI Insights retention is 24 hours and Test Engine 7 days; paid Max retains 30 days.
+Open Source is free with unlimited users; private Free permits 5. Both include Merge Queue and Test Engine, with differing feature coverage in the pricing table. Test Engine data retention is 7 days on Free; paid Max retains 30 days.
 
 Billing counts active contributors for 30 days after opening/updating a PR, including head-branch updates attributed to their author. Bots, inactive teammates, reviews and comments alone do not count; each person counts once across repositories. Pricing FAQ excludes one-off contributors, while detailed billing counts anyone opening/updating a PR. Confirm that exception in the dashboard rather than assuming a single contribution is exempt.
 
@@ -88,7 +92,7 @@ The pricing page does not say what happens when a private team grows past 5 acti
 ## Gotchas
 
 - Adding a repository needs GitHub admin rights, and each product is switched on per repository.
-- Free CI Insights retention is 24 hours, while Test Engine retention is 7 days. Max keeps both for 30 days.
+- Free Test Engine data retention is 7 days. Max keeps it for 30 days.
 - Mergify works with GitHub. The docs describe installing a GitHub App and do not mention other hosts.
 
 ## Alternatives in this atlas
@@ -101,7 +105,7 @@ The pricing page does not say what happens when a private team grows past 5 acti
 
 ### Is Mergify free?
 
-Yes. It is free for open source projects and for private teams of up to 5 active contributors. All three products are included.
+Yes. It is free for open source projects and for private teams of up to 5 active contributors. Merge Queue and Test Engine are both included.
 
 ### Does Mergify need a credit card?
 
