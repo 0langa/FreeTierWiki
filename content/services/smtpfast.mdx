@@ -24,13 +24,14 @@ freeTierDetails:
     - 1 sending domain
     - 30-day content retention
     - 10 API requests per second
+    - 100 emails per hour for the whole team
   caveats:
-    - The page does not say what happens on the free plan when the 3,000 emails are used
+    - When the 3,000 monthly emails and any prepaid credits are used up, sends are refused with HTTP 429 and code monthly_quota_exceeded
     - Prepaid extra credits are for active accounts and cost $0.001 per extra email
   resetPeriod: monthly
   requiresCard: false
   freeTierType: always-free
-  hasHardCap: unknown
+  hasHardCap: true
   overageRisk: low
   billingRiskNotes:
     - Extra volume is sold as prepaid credits, so it is bought up front rather than billed after the fact
@@ -54,8 +55,8 @@ avoidIf:
   - you need several sending domains for free
   - you send more than 3,000 emails a month
 productionReadiness: side-project
-lastUpdated: 2026-11-23
-lastVerified: 2026-11-23
+lastUpdated: 2026-12-14
+lastVerified: 2026-12-14
 popularityScore: 3
 usefulnessScore: 6
 officialUrl: 'https://smtpfa.st/'
@@ -76,7 +77,7 @@ changes:
     kind: new
     note: Added to the atlas.
 answer: >-
-  SMTPfast's free plan sends 3,000 emails a month to 1,000 contacts with no card; monthly exhaustion behavior is undocumented, and extra mail is sold as prepaid credits at $0.001 each.
+  SMTPfast's free plan sends 3,000 emails a month to 1,000 contacts with no card; sends are refused with HTTP 429 once the month's emails and any prepaid credits are used, and extra mail is sold as prepaid credits at $0.001 each.
 
 ---
 
@@ -90,7 +91,7 @@ Sending works over the JSON REST API or through the SMTP bridge, where your API 
 
 ## When you hit a limit
 
-The reviewed pricing and docs do not say what happens when Free uses its 3,000 monthly emails. Usage follows the UTC calendar month, separate from paid billing periods. Free allows 10 API requests per second; exceeding that rate returns HTTP 429 with Retry-After. This rate limit does not establish monthly exhaustion behavior.
+When Free has used its 3,000 monthly emails and no prepaid credits remain, a send is refused with HTTP 429 and code monthly_quota_exceeded. Usage follows the UTC calendar month, separate from paid billing periods, so the allowance returns with the next month. Free also allows 100 emails per hour for the whole team and 10 API requests per second; going over a rate returns HTTP 429 with Retry-After.
 
 If you only need extra volume for a spike, active accounts can buy prepaid email credits at $0.001 per extra email, which works out at $1 for 1,000 extra emails. The plan allowance is used first, then prepaid credits cover overflow; buying credits does not unlock paid features. For a steady increase, the Starter plan is $9 a month for 25,000 emails, 10,000 contacts, and 3 sending domains.
 
