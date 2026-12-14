@@ -32,7 +32,7 @@ freeTierDetails:
     - A fixed 2 GB disk enters read-only mode at 95% usage; continued Free quota excess can separately restrict the organization
     - Community support only on Free
   resetPeriod: monthly
-  requiresCard: false
+  requiresCard: unknown
   freeTierType: always-free
   hasHardCap: true
   overageRisk: none
@@ -58,8 +58,8 @@ avoidIf:
   - Pro plan daily backups needed
   - high-availability requirements
 productionReadiness: production-light
-lastUpdated: 2026-11-23
-lastVerified: 2026-11-23
+lastUpdated: 2026-12-14
+lastVerified: 2026-12-14
 popularityScore: 8
 usefulnessScore: 8
 officialUrl: 'https://supabase.com/'
@@ -78,7 +78,7 @@ changes:
     kind: changed
     note: "Corrected automatic backup eligibility and clarified Free signup and shared quota scope."
 answer: >-
-  Supabase Database has a 500 MB Free allowance on shared CPU with no card or overage fees, and the database becomes read-only when its fixed 2 GB disk reaches 95% usage.
+  Supabase Database has a 500 MB Free allowance on shared CPU with no overage fees, though the card rule is not confirmed, and the database becomes read-only when its fixed 2 GB disk reaches 95% usage.
 
 ---
 You work in the Supabase dashboard with the Table Editor and SQL Editor, call the database through the auto-generated API and client libraries, or connect with any Postgres tool. It suits builders who want a full Postgres database without running a server.
@@ -91,7 +91,7 @@ You can have 2 active free projects. Paused projects do not count toward that qu
 
 ## When you hit a limit
 
-Exceeding 500 MB/project triggers organization notification and potentially HTTP 402 after grace, relieved next billing cycle. Dropping below quota does not immediately reset grace; repeat excess may restrict without another grace period until several cycles stay compliant.
+Exceeding the 500 MB database quota triggers an organization notification first. Continued excess can lead to HTTP 402 for the whole organization, because database size is summed across all its projects as a daily average. Dropping below quota does not immediately reset grace; repeat excess may restrict without another grace period until several cycles stay compliant.
 
 Separately, each Free disk is 2 GB including data, WAL and system files. At 95%, it becomes read-only; filling it shuts down Postgres until upgrade. This is best-effort: in-flight writes/WAL can fill it anyway.
 

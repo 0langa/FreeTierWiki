@@ -15,7 +15,7 @@ tags:
 freeTierDetails:
   summary: >-
     Basic plan on RapidAPI includes 100 requests/month with a hard request cap and a 5-request/second
-    limit. Bandwidth overages can be billed, and RapidAPI warns that providers may require a card for plans with overage fees.
+    limit. Bandwidth overages can be billed, and RapidAPI docs say freemium APIs require a credit card even for the free plan.
   limits:
     - 100 requests/month
     - 5 requests/second rate limit
@@ -23,11 +23,11 @@ freeTierDetails:
     - 10,240 MB/month bandwidth, then $0.001 per MB
   caveats:
     - Requires a RapidAPI account to get an API key
-    - RapidAPI says a provider may require a credit card when a quota has overage fees
+    - RapidAPI docs say freemium APIs require a credit card, even for the free plan; the listing's pricing FAQ says the card is charged on subscription
     - The request quota has a hard limit, but the separate bandwidth quota has an overage fee
     - Provider fetch failures returned as 5xx responses do not count toward the request quota or charge
   resetPeriod: monthly
-  requiresCard: unknown
+  requiresCard: true
   freeTierType: always-free
   hasHardCap: false
   overageRisk: high
@@ -35,13 +35,13 @@ freeTierDetails:
     - The Basic plan lists paid bandwidth overages even though requests stop at 100/month.
 quickstartSteps:
   - Sign up for a free RapidAPI account from the RapidAPI home page.
-  - Open the Scraper's Proxy listing and select the Basic plan on the Pricing tab and review any card requirement and bandwidth-overage terms.
+  - Open the Scraper's Proxy listing and select the Basic plan on the Pricing tab and review the card requirement and bandwidth-overage terms.
   - Back on the Endpoints tab, open the Standard GET playground under Standard Fetch Raw Webpages, enter a target page, and use its request control after subscribing.
   - Switch to Code Snippets, choose your language, and copy the request into your scraper.
   - Allow at least a 30-second timeout as the provider recommends, and handle quota or request failures in your client.
 whenToUse: >-
   Use it to test a scraper or fetch a few hundred pages a year through
-  proxies, when a RapidAPI account and possible card requirement are acceptable.
+  proxies, when a RapidAPI account and a card on file are acceptable.
 whenNotToUse: >-
   Avoid it for high-volume scraping, for projects that cannot give a credit
   card, or when you cannot risk a bandwidth fee.
@@ -57,14 +57,17 @@ avoidIf:
 productionReadiness: prototype
 status: changed
 changes:
+  - date: 2026-12-14
+    kind: changed
+    note: "Catalog correction: RapidAPI docs say freemium APIs require a credit card even for the free plan, so the card requirement is now listed as required."
   - date: 2026-10-06
     kind: changed
     note: "Corrected the no-card/no-overage claim: RapidAPI freemium billing and a separate bandwidth fee apply."
   - date: 2026-10-21
     kind: changed
     note: "Corrected Basic email support to excluded and documented conflicting current listing and older general credit-card wording. Marked the specific API card requirement unknown while retaining its confirmed bandwidth overage warning."
-lastUpdated: 2026-11-23
-lastVerified: 2026-11-23
+lastUpdated: 2026-12-14
+lastVerified: 2026-12-14
 popularityScore: 5
 usefulnessScore: 6
 officialUrl: 'https://rapidapi.com/scapers-proxy-scapers-proxy-default/api/scrapers-proxy2'
@@ -77,7 +80,7 @@ sourceUrls:
   - 'https://docs.rapidapi.com/docs/consumer-quick-start-guide'
   - 'https://rapidapi.com/scapers-proxy-scapers-proxy-default/api/scrapers-proxy2/details'
 answer: >-
-  Scraper's Proxy Basic stops at 100 requests a month, but bandwidth past 10,240 MB costs $0.001 per MB, so it is not fee-free, and the card rule is not confirmed.
+  Scraper's Proxy Basic stops at 100 requests a month, but bandwidth past 10,240 MB costs $0.001 per MB, so it is not fee-free, and RapidAPI's docs say freemium APIs require a card.
 
 ---
 You call Scraper's Proxy through the RapidAPI hub with an HTTP request, and you can test it from the browser first. It suits developers who want to try proxy scraping on a few pages.
@@ -88,7 +91,7 @@ The Basic plan costs $0 a month and sits on RapidAPI. It includes 100 requests a
 
 The API has endpoints to fetch raw pages by GET or POST, to fetch pages with a rendered browser, and to turn a page into JSON. Allow for the extra time browser rendering takes when choosing a request timeout.
 
-The current listing warns that providers may require a card for overage plans. Its older general guide says freemium APIs require one; confirm before subscribing.
+RapidAPI's docs say freemium APIs require a credit card, even for the free plan, and the listing's pricing FAQ says the card is charged on subscription.
 
 ## When you hit a limit
 
@@ -98,7 +101,7 @@ RapidAPI's own rules also apply. Its docs say freemium plans can charge overage 
 
 ## Gotchas
 
-- Basic includes paid bandwidth overages. Confirm card requirements and billing controls before subscribing.
+- Basic includes paid bandwidth overages. A card is required even for the free plan, so check billing controls before subscribing.
 - The 100 requests are a hard limit, but the bandwidth fee is not, so the two limits behave differently.
 - Large pages use more of the bandwidth quota. The listing advises setting the accept-encoding header to gzip, which uses less bandwidth.
 
@@ -112,7 +115,7 @@ RapidAPI's own rules also apply. Its docs say freemium plans can charge overage 
 
 ### Is Scraper's Proxy free?
 
-There is a free Basic plan with 100 requests a month. You need a RapidAPI account, extra bandwidth is billed, and the listing warns that a card may be required.
+There is a free Basic plan with 100 requests a month. You need a RapidAPI account, extra bandwidth is billed, and RapidAPI docs say a card is required.
 
 ### What happens when I go over the Scraper's Proxy free limit?
 
@@ -120,4 +123,4 @@ The Basic plan has a hard limit on requests, so it stops at 100 a month. Bandwid
 
 ### Does Scraper's Proxy need a credit card?
 
-The current listing says providers may require a card for plans with overage fees, while older general docs say freemium APIs require one. Basic has bandwidth overages, so confirm the requirement before subscribing.
+Yes. RapidAPI docs say freemium APIs require a credit card, even for the free plan, and Basic also has bandwidth overages, so check billing controls before subscribing.
