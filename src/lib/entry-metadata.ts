@@ -2,8 +2,9 @@ import { plainText } from "@/lib/entry-body";
 import { SITE_NAME } from "@/lib/metadata";
 import type { AtlasEntry } from "@/types/content";
 
+/** Keep a former name in search titles: people search for it long after a rename. */
 function searchName(entry: AtlasEntry): string {
-  return entry.title.replace(/ \((?:formerly [^)]+|Azure Security Center)\)$/, "");
+  return entry.title.replace(/ \(Azure Security Center\)$/, "").replace(/ \(formerly ([^)]+)\)$/, " ($1)");
 }
 
 /** Keep product names intact; spend the remaining title space on useful context. */
