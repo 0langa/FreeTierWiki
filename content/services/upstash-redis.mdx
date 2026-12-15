@@ -28,7 +28,7 @@ freeTierDetails:
     - Free plan includes community and email support
     - Upgrading to pay as you go needs a credit card
     - The first 10 database base-fee exemption is scoped to pay-as-you-go; Free has 1 database.
-    - Free databases are archived after at least 30 days of inactivity, with a backup you can restore
+    - Free databases with no requests are deleted after about 30 days of inactivity; Upstash takes a backup you can restore
   resetPeriod: monthly
   requiresCard: false
   freeTierType: always-free
@@ -59,8 +59,8 @@ avoidIf:
   - need VPC peering
   - need advanced Redis modules
 productionReadiness: production-light
-lastUpdated: 2026-11-23
-lastVerified: 2026-11-23
+lastUpdated: 2026-12-14
+lastVerified: 2026-12-14
 popularityScore: 7
 usefulnessScore: 8
 officialUrl: 'https://upstash.com/docs/redis'
@@ -83,7 +83,7 @@ changes:
       Updated storage with conflict disclosure, clarified database fees and qualified obsolete quota
       guidance.
 answer: >-
-  Upstash Redis's free plan includes 500K commands a month and 250MB of data, though the interactive comparison says 256MB, with no card, and free databases are archived after at least 30 days idle.
+  Upstash Redis's free plan includes 500K commands a month and 250MB of data, though the interactive comparison says 256MB, with no card, and free databases with no requests are deleted after about 30 days.
 
 ---
 You create databases in the Upstash Console and connect with `redis-cli`, any Redis client, or the HTTP-based `@upstash/redis` SDK that works in serverless and edge runtimes. It suits developers who want Redis without managing a server.
@@ -98,13 +98,13 @@ Free includes community and email support. Pay as you go raises the data size to
 
 Commands beyond Free's 500K monthly quota return exceptions. Commands-per-second excess temporarily throttles, often waiting for capacity; oversized requests are rejected. Pay-as-you-go excess can trigger email/rate limiting.
 
-Entering a card upgrades to pay-as-you-go at $0.2/100K commands with higher limits. Its optional monthly budget sends alerts at 70%/90%, then rate-limits the database and caps billing when exceeded. Mid-month Fixed-to-pay-as-you-go moves count only pay-as-you-go spending toward that budget. Treat monthly quotas, throughput and payload size as separate limits: queueing a burst cannot fix an exhausted monthly allowance.
+Entering a card upgrades to pay-as-you-go at $0.2/100K commands with higher limits. Its optional monthly budget sends alerts at 70%/90%, then caps billing when exceeded and, for budgets under $1,000, also rate-limits the database. Mid-month Fixed-to-pay-as-you-go moves count only pay-as-you-go spending toward that budget. Treat monthly quotas, throughput and payload size as separate limits: queueing a burst cannot fix an exhausted monthly allowance.
 
 ## Gotchas
 
 - Free has 1 database. Machine-readable pricing scopes the first 10 database base-fee exemption to pay-as-you-go; commands and storage still incur usage charges.
 - Global databases count replication as commands. A write to a database with one primary and one read region costs two commands.
-- A regular free database is archived after at least 30 days of inactivity; Upstash keeps a backup you can restore into a new database.
+- A free database with no requests is deleted after about 30 days; Upstash warns you by email first and keeps a backup you can restore into a new database.
 
 ## Alternatives in this atlas
 
@@ -124,4 +124,4 @@ Commands above 500K per month return an exception on Free. On pay as you go, Ups
 
 ### Does Upstash Redis work without signing up?
 
-The current pricing page no longer advertises the previously listed no-signup instant database. Use the documented account-based Free setup; continued availability of that older endpoint is not confirmed.
+Yes. The pricing FAQ says a POST request to https://upstash.com/start-redis gives you a free Redis database instantly, with no signup, credit card, or API key. If you do not claim it into an account, it is deleted after 3 days.

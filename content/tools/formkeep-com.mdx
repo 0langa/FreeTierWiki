@@ -14,46 +14,47 @@ tags:
   - spam filter
   - json api
 freeTierDetails:
-  summary: The free plan allows unlimited forms with 50 submissions a month, spam protection, and 1 month of retention.
+  summary: The free plan allows unlimited forms with 100 submissions a month across the account, spam protection, and 30 days of history.
   limits:
     - Unlimited forms
-    - 50 submissions/month (each form has its own monthly limit)
+    - 100 submissions/month per account, shared by all forms
     - Spam protection
-    - Daily notifications
-    - 1 month retention
+    - Instant email notifications
+    - 100 MB of file uploads, 10 MB largest file
+    - 1 seat and 30 days of history
   caveats:
-    - Excess submissions wait until reset or upgrade; those still waiting at the retention deadline are deleted
-    - FormKeep branding shows in notification emails and hosted forms
-    - File attachments and webhooks start on Essential; realtime notifications and all integrations start on Professional
+    - Over the limit, FormKeep says it keeps every submission and shows them in your dashboard when you upgrade
+    - Redirects and thank-you pages on your own site, without FormKeep branding, start on Starter
+    - Signed webhooks start on Starter; Zapier, Sheets, Slack and other integrations start on Pro
   resetPeriod: monthly
   requiresCard: false
   freeTierType: always-free
-  hasHardCap: true
+  hasHardCap: false
   overageRisk: none
 quickstartSteps:
   - Choose Start Free Account on formkeep.com and sign up without a credit card.
   - Create a new form endpoint.
   - Copy the endpoint URL from the Setup tab.
   - Set that URL as the action of your HTML form, or post to it with JavaScript.
-  - Set up daily email notifications. Webhooks require the paid Essential plan.
+  - Set up email notifications. Signed webhooks require the paid Starter plan.
   - Submit a test entry and check that it arrives.
 whenToUse: >-
   Use FormKeep when you build your own HTML form and want spam filtering and
-  notifications without a server, and 50 submissions a month is enough.
+  notifications without a server, and 100 submissions a month is enough.
 whenNotToUse: >-
-  Avoid it if you expect more than 50 submissions a month, need file
-  attachments, or need to keep entries longer than 1 month on the free plan.
+  Avoid it if you expect more than 100 submissions a month, need more than
+  100 MB of file storage, or need to keep entries longer than 30 days on the free plan.
 bestFor:
   - static sites
   - landing pages
   - simple feedback forms
 avoidIf:
-  - need file attachments
-  - need more than 50 submissions a month
-  - need entries kept longer than a month
+  - need more than 100 MB of file storage
+  - need more than 100 submissions a month
+  - need entries kept longer than 30 days
 productionReadiness: prototype
-lastVerified: 2026-11-23
-lastUpdated: 2026-11-23
+lastVerified: 2026-12-14
+lastUpdated: 2026-12-14
 popularityScore: 5
 usefulnessScore: 6
 officialUrl: 'https://www.formkeep.com/'
@@ -66,6 +67,9 @@ sourceUrls:
   - 'https://www.formkeep.com/'
 status: changed
 changes:
+  - date: 2026-12-14
+    kind: changed
+    note: "Catalog correction: the pricing page now lists 100 free submissions a month per account and says every submission is kept over the limit; the earlier hold-then-delete wording and Essential, Professional and Premium plan names are no longer on the page."
   - date: 2026-11-23
     kind: changed
     note: Observed a revised overflow policy holding excess submissions until reset or upgrade, with deletion at the retention deadline; effective date not published.
@@ -73,47 +77,48 @@ changes:
     kind: changed
     note: "Corrected shifted integration-table columns: Free has no integration, Essential has webhooks, Professional has All; qualified card requirement."
 answer: >-
-  FormKeep.com's free plan allows 50 submissions a month per form with no card; excess entries wait for reset or upgrade, but are deleted if they reach the 1-month retention limit.
+  FormKeep.com's free plan allows 100 submissions a month across the account with no card; over the limit, FormKeep says it keeps every submission and shows them when you upgrade.
+
 
 ---
 You set your form's action to a FormKeep endpoint or post JSON to it like a regular API. You can also use the drag-and-drop form builder if you do not want to write HTML.
 
 ## What the free plan gives you
 
-The free plan costs $0 a month and lets you create unlimited forms. It includes spam protection, a form designer, and a branded thank-you page. The plan allows 50 submissions a month, and the pricing page says each form has its own monthly limit.
+The free plan costs $0 a month and lets you create unlimited forms. It includes spam protection, a form builder with hosted pages, and CSV export. The plan allows 100 submissions a month, and the pricing page says limits are per account, across all your forms, and that spam never counts.
 
-Notifications arrive daily on the free plan, and FormKeep stores submissions for 1 month. Paid plans keep them for longer, from 3 months up to forever. Premium is inconsistent: its card says permanent retention, but the comparison table says 12 months; confirm that paid entitlement before subscribing.
+Instant email notifications use your own templates on every plan, and the free plan keeps 30 days of history. It also includes 100 MB of file uploads, with 10 MB as the largest file.
 
-FormKeep shows its branding in notification emails and on hosted forms. On the paid plans you control the thank-you message and can redirect people back to your site. Essential adds attachments, field rules, and webhooks. The Free integration cell is empty; All integrations starts on Professional.
+Redirects and thank-you pages on your own site, without FormKeep branding, start on Starter. Signed webhooks start on Starter too, and integrations such as Zapier, Sheets and Slack start on Pro.
 
 ## When you hit a limit
 
-The pricing page now says excess submissions are kept waiting, hidden from your dashboard and not delivered. They are released when the monthly count resets or you upgrade. Submissions still waiting when they reach the form's retention period are deleted; Free retention is 1 month. This wording was observed on November 23, 2026; the provider does not give an effective date.
+FormKeep emails you at 80% and 100% of the monthly limit. The pricing page says that after that it keeps every submission, tells you how many are waiting, and shows them in your dashboard when you upgrade.
 
-Excess submissions are held rather than billed automatically. Free signup does not require a credit card. Higher allowances require a paid plan. Essential costs $4.99 a month for 1k submissions and includes 1 form. Professional costs $19.50 a month for 10k submissions. Premium costs $59.00 a month for 100k submissions.
+Free signup does not require a credit card. Higher allowances require a paid plan. Starter costs $15 a month for 2,000 submissions and 5 GB. Pro costs $35 a month for 10,000 submissions. Business costs $90 a month for 50,000 submissions. The pricing page does not describe automatic charges for extra submissions.
 
 ## Gotchas
 
-- Submissions over the limit are temporarily hidden and undelivered. Those still waiting after 1 month are deleted on Free.
-- Free notifications are daily, while the Professional plan lists realtime notifications.
-- File attachments are not part of the free plan, and the Essential plan lists them as an added feature.
+- The 100 submissions are shared by all your forms, so one busy form uses up the limit for the rest.
+- Free history is 30 days, and moving to a lower plan removes history older than that plan keeps, after a warning.
+- Signed webhooks and integrations such as Zapier are not on the free plan.
 
 ## Alternatives in this atlas
 
 - [Formspree.io](/tools/formspree-io/): when you want another form backend with a free tier.
 - [Formsubmit.co](/tools/formsubmit-co/): when you want unlimited submissions delivered by email with no account.
-- [Formcarry.com](/tools/formcarry-com/): when you want extra submissions saved instead of ignored.
+- [Formcarry.com](/tools/formcarry-com/): when you want a free plan limited to 1 form.
 
 ## Questions people ask
 
 ### Is FormKeep free?
 
-Yes. The free plan costs $0 and includes unlimited forms with 50 submissions a month. Paid plans start at $4.99 a month.
+Yes. The free plan costs $0 and includes unlimited forms with 100 submissions a month. Paid plans start at $15 a month.
 
 ### What happens when I go over the FormKeep submission limit?
 
-They wait, hidden and undelivered, until the monthly count resets or you upgrade. Any still waiting at the retention deadline are deleted. There is no published automatic overage charge.
+FormKeep emails you at 80% and 100% and says it keeps every submission. You see the waiting ones in your dashboard when you upgrade.
 
 ### Does FormKeep need a credit card?
 
-No credit card is required for a free account, according to FormKeep's privacy policy.
+No credit card is required for a free account, according to the pricing page and FormKeep's privacy policy.

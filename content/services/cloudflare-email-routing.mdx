@@ -29,7 +29,7 @@ freeTierDetails:
       Workers that handle incoming email count toward the Workers Free CPU and
       memory limits
     - Sending to arbitrary recipients needs the Workers Paid plan
-    - Free sends to verified destinations must use your routing domains
+    - Free sends to verified destinations from routing domains are a legacy path
   resetPeriod: none
   requiresCard: false
   freeTierType: always-free
@@ -61,8 +61,8 @@ avoidIf:
   - you need hosted mailboxes
   - you need to send to arbitrary recipients for free
 productionReadiness: production-ready
-lastUpdated: 2026-11-23
-lastVerified: 2026-11-23
+lastUpdated: 2026-12-14
+lastVerified: 2026-12-14
 popularityScore: 7
 usefulnessScore: 8
 officialUrl: 'https://www.cloudflare.com/developer-platform/products/email-routing/'
@@ -98,8 +98,8 @@ If a Worker handles incoming email, it counts toward the standard Workers CPU an
 
 ## Gotchas
 
-- Each routing rule sends to one destination; to forward one pattern to several inboxes you need a Worker that calls forward() once per destination. Every destination must be verified before it receives mail. Free sends to verified destinations do not consume monthly or daily sending quotas, but must originate from your routing domains.
-- A Worker reply fails if the incoming email contains more than 100 References entries. Sends through the send_email binding can appear as dropped in the routing summary even when delivered; use sending metrics to check delivery.
+- Each routing rule sends to one destination; to forward one pattern to several inboxes you need a Worker that calls forward() once per destination. Every destination must be verified before it receives mail. Free sends to verified destinations do not consume monthly or daily sending quotas. Sending from your routing domains is a legacy path, and Cloudflare recommends onboarding a sending domain instead.
+- A Worker reply fails if the incoming email contains more than 100 References entries. Sends through the send_email binding from an onboarded sending domain appear in Email Sending analytics and the Activity log, not in Email Routing analytics.
 - You must be using Cloudflare DNS for your domain to use Email Service.
 
 ## Alternatives in this atlas
