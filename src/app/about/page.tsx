@@ -70,6 +70,9 @@ export default function AboutPage() {
               A date with a check mark is the day the entry was last compared with official sources. The weekly source scanner does not advance this date automatically. If a check is more than 3 months
               older than the site build, it shows as stale.
             </Term>
+            <Term name={<FreshnessLabel freshness={{ state: "unconfirmed", attempted: "2026-09-26" }} />}>
+              An unconfirmed date shows when we tried to check the offer. The entry keeps its last confirmed date separately.
+            </Term>
             <Term name={<FreshnessLabel freshness={{ state: "imported", date: "2024-06-09" }} />}>
               A gray date is when the entry&apos;s data is from (about June 2024). Nobody has re-checked it since. It may be out of date.
             </Term>

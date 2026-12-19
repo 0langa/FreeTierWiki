@@ -203,6 +203,7 @@ export function parseEntry({ kind, slug, data, now = new Date() }: ParseInput): 
     sourceUrls: list(data.sourceUrls, "sourceUrls"),
     status: oneOf(data.status, ENTRY_STATUSES, "status", "active"),
     lastVerified: date(data.lastVerified, "lastVerified", false),
+    lastCheckAttempt: pastDate(data.lastCheckAttempt, "lastCheckAttempt"),
     pricingUrl: url(data.pricingUrl, "pricingUrl"),
     unreachableSince: pastDate(data.unreachableSince, "unreachableSince"),
     changes,

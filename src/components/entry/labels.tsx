@@ -59,6 +59,13 @@ const DASHED = "border-b border-dashed pb-px";
 
 export function FreshnessLabel({ freshness }: { freshness: Freshness }) {
   switch (freshness.state) {
+    case "unconfirmed":
+      return (
+        <span className="inline-flex flex-col align-top font-mono text-xs text-warn">
+          <time dateTime={freshness.attempted}>{formatDay(freshness.attempted)}</time>
+          <span>Unconfirmed</span>
+        </span>
+      );
     case "checked":
       return (
         <span className={`${BASE} text-risk-none`} title="Checked against the official pricing page">

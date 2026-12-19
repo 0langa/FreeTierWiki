@@ -4,7 +4,7 @@ import { FreshnessLabel, RiskPill } from "@/components/entry/labels";
 import { OfferText } from "@/components/entry/offer-text";
 import { FREE_TIER_TYPE_LABELS, PRODUCTION_READINESS_LABELS } from "@/lib/content";
 import { pricingUrl } from "@/lib/entry-view";
-import { shortUrl } from "@/lib/format";
+import { formatDay, shortUrl } from "@/lib/format";
 import type { Freshness } from "@/lib/freshness";
 import { reportUrl } from "@/lib/links";
 import type { AtlasEntry } from "@/types/content";
@@ -85,6 +85,9 @@ export function FactsLabel({ entry, freshness }: { entry: AtlasEntry; freshness:
           <span>
             Last checked: <FreshnessLabel freshness={freshness} />
           </span>
+        ) : null}
+        {freshness.state === "unconfirmed" && entry.lastVerified ? (
+          <span>Last confirmed on {formatDay(entry.lastVerified)}</span>
         ) : null}
         {sources.length > 0 ? (
           <details className="group">

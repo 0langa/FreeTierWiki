@@ -15,7 +15,7 @@ freeTierDetails:
     A free key, with no card, gives 50,000 lookups a month with core fields (VPN, Tor and relay flags, country and network). Past the quota, lookups are refused until it resets.
   limits:
     - 50,000 lookups a month on a free key, core fields only
-    - Proxy and bot flags, evidence, and city, company and abuse contact fields need the paid Data plan
+    - Bot flags and city need Starter; proxy flags need Scale; company and abuse contact need Max
   caveats:
     - Proxy and other detailed fields are outside the free response
     - Missing fields do not mean false
@@ -42,8 +42,8 @@ avoidIf:
   - identity verification
   - large full-field workloads
 productionReadiness: side-project
-lastVerified: 2026-12-07
-lastUpdated: 2026-12-07
+lastVerified: 2026-12-19
+lastUpdated: 2026-12-19
 popularityScore: 3
 usefulnessScore: 7
 officialUrl: 'https://vpndetection.io/'
@@ -54,6 +54,9 @@ sourceUrls:
   - "https://vpndetection.io/"
 status: changed
 changes:
+  - date: 2026-12-19
+    kind: changed
+    note: Updated paid plan names and field availability to match the current pricing table.
   - date: 2026-12-07
     kind: changed
     note: "Catalog correction: the vendor now describes the free plan as a free key with 50,000 lookups a month and core fields; every request needs a key, and past the quota lookups are refused until it resets. The entry had described unlimited keyless basic lookups and a 100-lookup full-field trial, which the vendor pages no longer show."
@@ -69,20 +72,20 @@ answer: >-
   lookups are refused until it resets.
 
 ---
-VPNDetection returns information about the network behind an IP address. Your application can use it as one signal when investigating traffic or explaining why a connection came from a known VPN or relay. The provider exposes core fields on the free plan and a richer set of fields on its paid Data plan.
+VPNDetection returns information about the network behind an IP address. Your application can use it as one signal when investigating traffic or explaining why a connection came from a known VPN or relay. The provider exposes core fields on the free plan and richer sets of fields on its paid plans.
 
 ## What the free plan gives you
 
-A free API key needs no card and gives 50,000 lookups a month with core fields: the VPN, Tor, relay and anycast flags, the country, the network and the hostname. Every request needs a key. The proxy and bot flags, the evidence behind each flag, and the city, company and abuse contact fields belong to the paid Data plan. The two response shapes matter when building a parser. A field missing from an answer is not on your plan, and the vendor says it is never a no. Record that as missing information and preserve the distinction in your application.
+A free API key needs no card and gives 50,000 lookups a month with core fields: the VPN, Tor, relay and anycast flags, the country, the network and the hostname. Every request needs a key. Starter adds bot flags and city; Scale adds proxy detection, while Max adds VPN confidence, company and abuse contact information. These response differences matter when building a parser. A field missing from an answer is not on your plan, and the vendor says it is never a no. Record that as missing information and preserve the distinction in your application.
 
 ## When you hit a limit
 
-Past the free quota, lookups are refused until it resets; the vendor says a refused lookup returns a 429. Overage is off until you turn it on in Billing, and then it is billed up to the cap you set; past the cap, lookups are refused again until reset. If most of your workload needs the full fields, compare the Data plan and its per-lookup overage rate before choosing one. A retry can repeat work unnecessarily, especially if the issue is that a particular field is outside the free response.
+Past the free quota, lookups are refused until it resets; the vendor says a refused lookup returns a 429. On paid plans, overage is off until you turn it on in Billing; charges can run up to an optional cap, and past a set cap lookups are refused until reset. If most of your workload needs additional fields, compare the paid plans and their per-lookup overage rates. A retry can repeat work unnecessarily, especially if the issue is that a particular field is outside the free response.
 
 ## Gotchas
 
 - Treat a missing field in the free response as unavailable. It does not establish that the IP is clear of that network type. Classification describes network infrastructure. Avoid treating it as proof of a person’s identity.
-- Commercial use in your own product is allowed, but the pricing FAQ prohibits reselling or redistributing API answers or using them in a competing service. Batches on the Data plan can contain up to 1,000 addresses, but each address counts as a lookup. Overage is optional, not automatic.
+- Commercial use in your own product is allowed, but the pricing FAQ prohibits reselling or redistributing API answers or using them in a competing service. Batches on paid plans can contain up to 1,000 addresses, but each address counts as a lookup. Overage is optional, not automatic.
 - Free accounts also get Tor IP, Relay IP and Relay Provider datasets under CC BY-SA 4.0, with attribution and share-alike requirements.
 
 ## Alternatives in this atlas

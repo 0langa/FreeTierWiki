@@ -6,6 +6,7 @@ import { HIDE_UNREACHABLE_AFTER_DAYS, unreachableSince } from "@/lib/availabilit
 import { DOMAIN_LABELS } from "@/lib/content";
 import { getEndedEntries, getUnreachableEntries } from "@/lib/content.server";
 import { formatDay } from "@/lib/format";
+import { pendingCheck } from "@/lib/freshness";
 import { pageUrl } from "@/lib/metadata";
 import type { AtlasEntry } from "@/types/content";
 
@@ -58,7 +59,9 @@ export default async function EndedOffersPage() {
   const unreachable = (await getUnreachableEntries())
     .flatMap((entry): Row[] => {
       const since = unreachableSince(entry);
-      return since ? [{ entry, date: since, note: `${entry.provider} · ${DOMAIN_LABELS[entry.domain]}` }] : [];
+      const attempt = pendingCheck(entry);
+      const checked = attempt ? ` · Checked ${formatDay(attempt)}, unconfirmed` : "";
+      return since ? [{ entry, date: since, note: `${entry.provider} · ${DOMAIN_LABELS[entry.domain]}${checked}` }] : [];
     })
     .sort(newestFirst);
 

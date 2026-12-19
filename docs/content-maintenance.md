@@ -8,6 +8,7 @@ Entries live in `content/services/` and `content/tools/` as MDX files with front
 | --- | --- |
 | `answer` | Required. One sentence, 20 to 45 words, shown under the title. It says whether the offer is free, what you get, and whether it can bill you. The build fails for every page if an entry has none. |
 | `lastVerified` | ISO date of the last entry comparison with official sources. Drives freshness labels; source scans never advance it automatically. |
+| `lastCheckAttempt` | Optional ISO date of an inconclusive review. Keep the prior verification date. A completed comparison on or after the attempt clears the warning. Remove the attempt field when updating the entry. |
 | `lastUpdated` | Date the published information changed. Preserve it when a review confirms the entry is unchanged. |
 | `pricingUrl` | Provider's current official pricing page. |
 | `sourceUrls` | Official pages supporting the entry's claims. |

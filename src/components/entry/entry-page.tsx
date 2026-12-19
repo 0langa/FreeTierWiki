@@ -108,7 +108,7 @@ export function EntryPage({ entry, related, comparisons = [], providerHref }: En
                 {category}
               </Link>
             )}
-            {freshness.state === "checked" || freshness.state === "stale" ? (
+            {freshness.state === "checked" || freshness.state === "stale" || freshness.state === "unconfirmed" ? (
               <>
                 <span aria-hidden>·</span>
                 <span className="inline-flex items-center gap-1.5">

@@ -13,7 +13,7 @@ import { liveComparisons } from "@/lib/comparison-view";
 import { getCatalogEntries, getComparisons, getPopular } from "@/lib/content.server";
 import { compareSafety, toListItem } from "@/lib/entry-view";
 import { FEED_ALTERNATE } from "@/lib/feed";
-import { formatDay, formatMonth } from "@/lib/format";
+import { formatDay } from "@/lib/format";
 import { latestChanges, topCategories } from "@/lib/home-data";
 import { pageUrl } from "@/lib/metadata";
 import { mostVisited } from "@/lib/popular-view";
@@ -265,7 +265,7 @@ export default async function HomePage() {
           <ol className="mt-4 grid gap-x-8 gap-y-2.5 text-[14px] md:grid-cols-2">
             {changes.map((change) => (
               <li key={`${change.url}-${change.date}`} className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                <span className="shrink-0 font-mono text-xs text-ink-3">{formatMonth(change.date)}</span>
+                <span className="shrink-0 font-mono text-xs text-ink-3">{formatDay(change.date)}</span>
                 <Link href={change.url} className="font-semibold hover:underline">
                   {change.title}
                 </Link>
