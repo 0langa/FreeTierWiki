@@ -32,6 +32,12 @@ describe("public catalog API", () => {
     expect(entrySchema.properties.unreachableSince).toMatchObject({ type: ["string", "null"], description: expect.stringContaining("unreachable") });
   });
 
+  it("keeps the previous comparison separate from an unsuccessful attempt", () => {
+    const entry = makeEntry({ lastVerified: "2026-12-07", lastCheckAttempt: "2026-12-19" });
+    expect(toPublicEntry(entry)).toMatchObject({ lastChecked: "2026-12-07", lastCheckAttempt: "2026-12-19" });
+    expect(toPublicEntry({ ...entry, lastVerified: "2026-12-19" }).lastCheckAttempt).toBeNull();
+  });
+
   it("sorts entries by id and counts them", () => {
     const catalog = publicCatalog([makeEntry({ id: "tools:b" }), makeEntry({ id: "services:a" })], "2026-10-29");
     expect(catalog.entries.map((entry) => entry.id)).toEqual(["services:a", "tools:b"]);

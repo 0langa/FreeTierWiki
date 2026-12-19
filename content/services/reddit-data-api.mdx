@@ -40,14 +40,16 @@ whenNotToUse: >-
 bestFor: [existing bot maintainers, moderators, migration planning]
 avoidIf: [new long-term public data feeds, unapproved commercial use, unrestricted data exports]
 productionReadiness: prototype
-lastUpdated: 2026-11-23
-lastVerified: 2026-11-23
+lastUpdated: 2026-12-19
+lastVerified: 2026-12-19
 popularityScore: 8
 usefulnessScore: 6
 officialUrl: https://developers.reddit.com/
 docsUrl: https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki
 pricingUrl: https://support.reddithelp.com/hc/en-us/articles/14945211791892-Developer-Platform-Accessing-Reddit-Data
 sourceUrls:
+  - https://support.reddithelp.com/hc/en-us/articles/56522817019156-Changelog-December-10-2026
+  - https://redditinc.com/policies/data-api-terms
   - https://www.reddit.com/r/redditdev/comments/1xulk8k/data_api_migration_reminder_register_your_apps/
   - https://support.reddithelp.com/hc/en-us/articles/55472297340308-Changelog-November-10-2026
   - https://www.reddit.com/r/redditdev/comments/1wubcvf/moving_data_api_apps_to_the_developer_platform/
@@ -57,6 +59,9 @@ sourceUrls:
   - https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy
   - https://developers.reddit.com/docs/guides/migrate/public-api
 changes:
+  - date: 2026-12-19
+    kind: changed
+    note: December policy and changelog confirm approved-only external automation and the existing public API wind-down timeline.
   - date: 2026-11-23
     kind: changed
     note: The previously readable r/redditdev RSS feed now returns an empty Not Found document; the exact shutdown date is unknown.
@@ -79,17 +84,17 @@ The Reddit API is still free for eligible, approved non-commercial use, but that
 
 Reddit's [Data API wiki](https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki) allows 100 queries/minute/OAuth client averaged over 10 minutes. Approved developers read/modify content within authorized uses; unauthenticated requests are blocked. Free chat permits 2,000 messages/recipient/day, 3,000 total/day and 300 bot room joins/day.
 
-This API is transitional for existing integrations. The [migration reminder](https://www.reddit.com/r/redditdev/comments/1xulk8k/data_api_migration_reminder_register_your_apps/) confirms new access requests closed October 31, 2026. Removal for unregistered/unengaged apps/users starts January 12, 2027; remaining public access closes in March, without a specified day. Registration supports migration, not indefinite access. November 30, 2026 is the migration-funding registration deadline, not API shutdown.
+This API is transitional for existing integrations. The [migration reminder](https://www.reddit.com/r/redditdev/comments/1xulk8k/data_api_migration_reminder_register_your_apps/) confirms new access requests closed October 31, 2026. Removal for unregistered/unengaged apps/users starts January 12, 2027; remaining public access closes in March, without a specified day. Registration supports migration, not indefinite access. Registration for migration funding closed November 30, 2026. Reddit reiterated the January and March API access dates in its December 10 changelog.
 
 ## When you hit a limit
 
 Monitor the rate-limit headers for usage, remaining requests and reset time. Back off when the allowance is exhausted; creating additional accounts to evade restrictions is not an approved workaround. The free quota is enforced, rather than a published pay-as-you-go overage offer.
 
-Commercial access is separate: Reddit requires permission and a contract, with no universal commercial price stated in the cited help page. Register an existing app and report migration blockers early. The Devvit migration guide describes feature requests and exemptions for capabilities that do not map directly.
+Commercial access is separate: Reddit requires explicit written permission and a separate agreement for commercial use, with no universal commercial price stated. The December 16 Responsible Builder Policy requires Devvit for apps on Reddit and limits external programmatic activity to explicitly approved use cases. Register an existing app and report migration blockers early. The Devvit migration guide describes feature requests and exemptions for capabilities that do not map directly.
 
 ## Gotchas
 
-- Reddit's announced RSS support cutoff was 13 November 2026. Its [November 10 reminder](https://support.reddithelp.com/hc/en-us/articles/55472297340308-Changelog-November-10-2026) recommends Discord Relay for common moderator alerts and says there is no replacement for RSS feeds outside a community you moderate. The public [r/redditdev feed](https://www.reddit.com/r/redditdev/.rss) previously returned posts, but now returns an empty Atom document titled Not Found; the direct fetch also returns a not-found response. That establishes the checked feed's current unavailability, not the exact shutdown date or the state of every feed.
+- Reddit's announced RSS support cutoff was 13 November 2026. Its [November 10 reminder](https://support.reddithelp.com/hc/en-us/articles/55472297340308-Changelog-November-10-2026) recommends Discord Relay for common moderator alerts and says there is no replacement for RSS feeds outside a community you moderate. The public [r/redditdev feed](https://www.reddit.com/r/redditdev/.rss) previously returned posts, but on 23 November 2026 returned an empty Atom document titled Not Found; the direct fetch also returned a not-found response. That establishes the checked feed's unavailability on that date, not the exact shutdown date or the state of every feed.
 - Reddit directs academic research to Reddit for Researchers. Approval for a bot does not grant unrestricted research or commercial reuse.
 - A third-party seller's free trial does not establish ongoing access, rights to redistribute Reddit content, or support after the shutdown. Check those separately.
 

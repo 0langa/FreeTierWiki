@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/site/page-header";
 import { CHANGELOG_FILTERS, changelogPage, changelogPath, changelogRoutes, type ChangelogFilter } from "@/lib/changelog-view";
 import { getAllEntries, getRemovals } from "@/lib/content.server";
 import { FEED_ALTERNATE, FEED_PATH } from "@/lib/feed";
-import { formatMonth } from "@/lib/format";
+import { formatDay } from "@/lib/format";
 import { latestChanges } from "@/lib/home-data";
 import { pageUrl } from "@/lib/metadata";
 
@@ -76,7 +76,7 @@ export async function ChangelogPage({ filter = "all", page = 1 }: { filter?: Cha
           <ol className="divide-y divide-line rounded-2xl border border-line bg-surface">
             {rows.filter((row) => row.date.startsWith(year)).map((row, index) => (
               <li key={`${row.url}-${row.date}-${row.kind}-${index}`} data-kind={row.kind} className="grid gap-1 px-4 py-4 sm:grid-cols-[110px_1fr] sm:gap-x-3 sm:px-5">
-                <span className="font-mono text-xs font-medium leading-7 text-ink-3">{formatMonth(row.date)}</span>
+                <span className="font-mono text-xs font-medium leading-7 text-ink-3">{formatDay(row.date)}</span>
                 <div>
                   <span className="flex flex-wrap items-center gap-2 text-[15.5px] font-semibold">
                     <Link href={row.url} className="hover:underline">{row.title}</Link>

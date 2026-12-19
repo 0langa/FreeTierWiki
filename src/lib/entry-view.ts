@@ -59,7 +59,7 @@ export function pricingUrl(entry: AtlasEntry): string | undefined {
 }
 
 const RISK_POINTS: Record<OverageRisk, number> = { none: 40, low: 30, medium: 15, high: 0 };
-const FRESHNESS_POINTS: Record<FreshnessState, number> = { checked: 30, stale: 10, imported: 5, ended: 0 };
+const FRESHNESS_POINTS: Record<FreshnessState, number> = { checked: 30, stale: 10, imported: 5, unconfirmed: 0, ended: 0 };
 
 export function safetyScore(item: Pick<ListItem, "risk" | "card" | "cap" | "status" | "freshness">): number {
   if (item.status === "ended") return -1000;

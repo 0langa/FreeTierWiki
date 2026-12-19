@@ -33,6 +33,7 @@ Each entry has the facts shown on its page:
 | `limits`, `caveats`, `billingNotes` | The free allowance and its watch-out notes; `**bold**` marks numbers |
 | `productionReadiness` | `prototype`, `side-project`, `production-light`, or `production-ready` |
 | `lastChecked` | Day the entry was last compared with official sources, or `null` |
+| `lastCheckAttempt` | Day of a later inconclusive check, or `null`. A failed attempt leaves `lastChecked` at the last completed comparison. |
 | `lastUpdated` | Day the entry data last changed |
 | `unreachableSince` | Day since which the provider's site has been unreachable, or `null`. After 7 days the entry is left out of the file until the site is back. |
 | `pricingUrl`, `officialUrl`, `docsUrl`, `sources` | Official pages |
