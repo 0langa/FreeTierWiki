@@ -1,7 +1,7 @@
 ---
 title: Worre
 description: >-
-  Worre is a Windows dashboard for developers who use Azure DevOps Services.
+  Worre is a dashboard for Azure DevOps Services, currently in preview on Windows.
   It shows the deployments recorded for each environment and the builds
   waiting for approval.
 provider: Binair
@@ -13,12 +13,14 @@ tags:
   - windows
 freeTierDetails:
   summary: >-
-    The Windows app is free for developers. You can try it offline with
-    sample data or connect to a project you have permission to view.
+    The Windows preview is free for personal and internal business use.
+    Binair plans to keep the developer dashboard free after preview.
   limits:
     - Requires Windows 10 or 11 on x64
     - Uses Azure DevOps Services YAML deployment jobs targeting Environments
   caveats:
+    - Microsoft sign-in gives Worre your Azure DevOps permissions, including writes if your account has them
+    - Deployment history stays on the PC after sign-out
     - Classic releases and Azure DevOps Server are unsupported
     - The public pages do not specify a card policy or a numerical usage cap
   requiresCard: unknown
@@ -26,12 +28,13 @@ freeTierDetails:
   hasHardCap: unknown
   overageRisk: none
   billingRiskNotes:
-    - Developer use is free. Azure DevOps billing is separate from Worre.
+    - Azure DevOps billing is separate. Binair plans to charge companies for team management and governance.
 quickstartSteps:
   - Open Pipelines in Azure DevOps Services and choose Environments.
   - Pick an environment and look for a known run under Deployments.
   - Install Worre on Windows and choose Try sample data to explore offline.
-  - If permitted, sign in with Microsoft and select the project, environment and pipeline.
+  - For viewing only, sign in with an approved Azure DevOps account that can read the project but cannot approve or manage runs.
+  - Select the project, environment and pipeline.
   - Compare the recorded run with the entry you found in Azure DevOps.
 whenToUse: >-
   Use it to compare the last recorded deployments across several pipelines before a release handover.
@@ -44,23 +47,24 @@ avoidIf:
   - Classic release pipelines
   - self-hosted Azure DevOps Server
 productionReadiness: prototype
-lastUpdated: 2026-12-17
-lastVerified: 2026-12-17
+lastUpdated: 2026-12-19
+lastVerified: 2026-12-19
 popularityScore: 1
 usefulnessScore: 5
 officialUrl: 'https://worre.dev/'
 docsUrl: 'https://worre.dev/docs/'
 sourceUrls:
   - 'https://worre.dev/'
+  - 'https://worre.dev/terms.html'
   - 'https://github.com/binair-io/worre-packages'
   - 'https://github.com/binair-io/worre-packages/blob/main/deployment-check.md'
 pricingUrl: 'https://worre.dev/'
 changes:
-  - date: 2026-12-17
+  - date: 2026-12-19
     kind: new
-    note: Added the free Windows dashboard for Azure DevOps Services deployments.
+    note: Added Worre, a free Windows preview for checking Azure DevOps deployments and pending approvals.
 answer: >-
-  Worre is always free for developers to check Azure Pipelines deployments and pending approvals on Windows, with no usage charges from Worre.
+  Worre’s Windows preview lets developers check Azure Pipelines deployment history and pending approvals for free, including at work, while Azure DevOps charges remain separate.
 ---
 
 A build can pass its tests while production still waits for approval. Worre puts the recorded deployment and the waiting build in the same view so you can check both during a handover.
@@ -69,7 +73,7 @@ A build can pass its tests while production still waits for approval. Worre puts
 
 The desktop app shows which pipeline run reached each selected Azure DevOps Environment. For example, you can check whether the API reached production while the website is still in staging. You can also see pending approvals without having to approve a run.
 
-The developer app is free on an ongoing basis. The publisher describes company management and governance as a planned paid offering. You can explore the dashboard with offline sample data before deciding whether to connect a project. With a real project, compare an existing release. You do not need to start another deployment.
+The preview license covers personal and internal business use. [Binair says](https://github.com/0langa/FreeTierWiki/pull/104#issuecomment-7864504296) it plans to keep the dashboard, deployment history and pending approvals free for developers after preview, including at work. It plans to charge companies for team management and governance. You can explore offline sample data or compare an existing release without starting a deployment.
 
 ## When you hit a limit
 
@@ -77,9 +81,9 @@ The publisher lists no monthly deployment allowance or overage price and does no
 
 ## Gotchas
 
-- A rollback outside Azure Pipelines can change the running version without changing the last recorded deployment.
-- A job that only waits for approval can leave a record even when a different job deploys the application. Check the steps that actually shipped the change.
-- Worre caches deployment information locally. Check your team's storage policy before connecting a work project, especially on a shared computer.
+- An approval-only job or a rollback outside Azure Pipelines can leave the recorded deployment out of step with the live version. Check the job that shipped the change.
+- Selecting a project only filters the dashboard. Worre can act with your Azure DevOps permissions. For viewing only, use an account without approval or run-management rights.
+- Worre keeps deployment history in readable JSON on the PC after sign-out. It can include project names, build titles and approvers’ names. Check your team’s storage policy before connecting a work project.
 
 ## Alternatives in this atlas
 
@@ -92,9 +96,9 @@ The publisher lists no monthly deployment allowance or overage price and does no
 
 Yes. Select Try sample data when the app opens. The example runs let you explore the dashboard without connecting an Azure DevOps organization.
 
-### Does a successful deployment identify the exact application version?
+### Does opening a waiting build start a deployment?
 
-The run identifies the deployment. If a release pipeline deploys an artifact produced by a different build, check the artifact version in the run before reporting which version shipped.
+No, opening a build only shows its details. To approve it, you review the action preview and confirm. Confirming can start the deployment and automatically cancel older runs waiting at the same gate for the same pipeline and branch.
 
 ### Does Worre work with Classic releases?
 
