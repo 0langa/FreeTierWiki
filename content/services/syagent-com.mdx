@@ -2,7 +2,7 @@
 title: SyAgent
 description: >-
   SyAgent monitors Linux servers and website uptime with a small agent and a web
-  dashboard. It is a free beta tool for hobbyists and small deployments.
+  dashboard. It is a free tool for hobbyists and small deployments.
 provider: SyAgent
 domain: observability
 tags:
@@ -15,45 +15,45 @@ tags:
   - bash
 freeTierDetails:
   summary: >-
-    Entirely free monitoring for up to 25 servers and 25 uptime checks per
-    user, with email, Telegram, Pushsafer, Pushover, and webhook alerts.
+    Free Linux server and uptime monitoring, with email, Telegram, Pushsafer,
+    Pushover, and webhook alerts. Numeric server and monitor limits are shown
+    in your dashboard, not on the public pages.
   limits:
-    - 25 servers per user
-    - 25 uptime monitors per user
-    - Metrics retained 7 days
-    - Unread alarms retained 2 months
+    - Server and uptime monitor limits are shown in your dashboard
+    - Raw server metrics retained 48 hours
+    - Uptime check results retained 7 days
+    - Alarms retained about 2 months
   caveats:
     - "Enforcement of the listed free allowance is not confirmed in the cited public sources"
-    - Run by a single developer as a hobby project, with no paid tier or SLA
-    - Currently in beta
+    - Independently run hobby project, and the public pages list no paid tier or SLA
   resetPeriod: none
   requiresCard: false
   freeTierType: always-free
   hasHardCap: unknown
   overageRisk: none
 quickstartSteps:
-  - Create a free account with Start or Join on syagent.com.
+  - Create a free account with Sign up on syagent.com, or Join on the register page.
   - 'Add a server in the dashboard to get its server ID.'
   - Follow the signed-release installation instructions in the SyAgent repository on your Linux server. Pass the server token through standard input or a token file.
   - 'Add an uptime monitor for each website or service you want checked.'
   - 'Pick your alert channel (email, Telegram, Pushsafer, Pushover, or webhook) and watch metrics and alarms in the dashboard.'
 whenToUse: >-
   Use SyAgent for free monitoring of a few Linux servers and websites, if you
-  accept that a single developer runs it as a hobby.
+  accept that it is an independently run hobby project.
 whenNotToUse: >-
   Avoid it for monitoring that needs long metric history, a support contract,
-  or more than 25 servers or 25 uptime checks per user.
+  or a fleet larger than your dashboard limits allow.
 bestFor:
   - personal Linux servers
   - hobby projects
   - free alerts to Telegram or Pushover
 avoidIf:
-  - you need metrics kept for longer than 7 days
+  - you need raw metrics kept for longer than 48 hours
   - you need enterprise support
   - you manage a large server fleet
 productionReadiness: side-project
-lastUpdated: 2026-11-15
-lastVerified: 2026-11-23
+lastUpdated: 2026-12-14
+lastVerified: 2026-12-14
 popularityScore: 3
 usefulnessScore: 5
 officialUrl: 'https://syagent.com/'
@@ -63,33 +63,37 @@ sourceUrls:
   - 'https://syagent.com/'
   - 'https://github.com/syagent/agent-2'
 pricingUrl: 'https://syagent.com/'
+status: changed
 changes:
+  - date: 2026-12-14
+    kind: changed
+    note: 'Catalog correction: raw server metrics are kept 48 hours, not 7 days, and the public pages do not state numeric server or monitor limits; beta and one-person claims removed.'
   - date: 2026-10-21
     kind: changed
     note: Aligned limit enforcement flags with the scope and uncertainty of the cited policy evidence.
 answer: >-
-  SyAgent is free for up to 25 servers and 25 uptime checks per user, with no card and no overage, but it is a beta hobby project and limit enforcement is not confirmed.
+  SyAgent is free Linux server and uptime monitoring with no overage, but raw metrics are kept only 48 hours, the monitor limits are shown only in your dashboard, and it is a hobby project.
 
 ---
 You manage servers and uptime checks in the SyAgent web dashboard. On each Linux server you install a small Bash agent that sends data once a minute. It suits hobbyists with a few servers.
 
 ## What the free plan gives you
 
-SyAgent is free, and the FAQ says alarms are free too. The listed limits are 25 servers and 25 uptime monitors per user. Metrics are stored for 7 days, and unread alarms are stored for 2 months.
+SyAgent is free. The FAQ says to check your dashboard for monitor limits and gives no numeric server or uptime monitor limit. Raw server metrics are kept for 48 hours, uptime check results for 7 days, and alarms for about 2 months.
 
-Notifications go out by email, Telegram, Pushsafer, Pushover, and webhook, and the FAQ says more will be added soon. The site is marked beta. It covers Linux servers, processes, disks, network, and uptime, with charts and alarms in the dashboard. The agent runs as an unprivileged user, collects host data every minute, and sends it over HTTPS.
+Notifications go out by email, Telegram, Pushsafer, Pushover, and webhook. It covers Linux servers, processes, disks, network, and uptime, with charts and alarms in the dashboard. The agent runs as an unprivileged user, collects host data every minute, and sends it over HTTPS.
 
 ## When you hit a limit
 
-The FAQ lists the limits as current limitations, but it does not say what happens when you reach 25 servers or 25 uptime monitors. It describes no paid plan, so there is no bill to fear.
+The FAQ says to check your dashboard for monitor limits, but it does not say what happens when you reach them. It describes no paid plan, so there is no bill to fear.
 
-The FAQ explains why the service is free: it is a hobby project run by one person. It answers yes to the question of whether it will stay free. There is no SLA, so keep a second alert path for anything important.
+The FAQ explains why the service is free: it is an independently run hobby project. It answers yes to the question of whether it will stay free. The public pages promise no SLA, so keep a second alert path for anything important.
 
 ## Gotchas
 
-- Metrics are kept for only 7 days, so you cannot look back far.
-- Unread alarms are stored for 2 months, so read important alarms within that time.
-- The service is in beta and one person runs it. The agent installs from a public script, and the GitHub readme says the simple flow trusts GitHub and the main branch; it also describes a signed-release flow.
+- Raw server metrics are kept for only 48 hours, so you cannot look back far.
+- Alarms are kept for about 2 months, and uptime check results for 7 days.
+- SyAgent is an independently run hobby project. The agent installs from a public script, and the GitHub readme says the simple flow trusts GitHub and the main branch; it also describes a signed-release flow.
 
 ## Alternatives in this atlas
 
@@ -101,11 +105,11 @@ The FAQ explains why the service is free: it is a hobby project run by one perso
 
 ### Is SyAgent free?
 
-Yes. The site says it is free because the project is a hobby run by one person, and it says it will stay free. The limits are 25 servers and 25 uptime monitors per user.
+Yes. The site says it is free because the project is an independently run hobby project, and it says it will stay free. Check your dashboard for the current monitor limits.
 
 ### How long does SyAgent keep my metrics?
 
-Metrics are stored for 7 days. Unread alarms are stored for 2 months.
+Raw server metrics are kept for 48 hours and uptime check results for 7 days. Alarms are kept for about 2 months.
 
 ### What does the SyAgent agent need?
 

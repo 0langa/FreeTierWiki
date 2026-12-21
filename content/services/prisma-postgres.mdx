@@ -18,10 +18,10 @@ freeTierDetails:
     The Free plan costs $0, needs no credit card, and has no time limit. It
     includes 200k operations a month, 2 GB of storage, and 50 databases.
   limits:
-    - 200k database operations per month; 1 query counts as 1 operation
+    - 200k database operations per month; 1 SQL statement counts as 1 operation
     - 2 GB of storage shared across the workspace
     - 50 databases
-    - Up to 10 pooled connections; 10 direct connections, with 5 reserved for platform operations
+    - Up to 500 pooled connections and 45 direct connections per database; 5 of each database's 50 Postgres connections are reserved for Prisma admin access
     - Unlimited database data transfer
     - Prisma Compute included, with 1M requests and 10 GB of outbound bandwidth per month
   caveats:
@@ -36,7 +36,7 @@ freeTierDetails:
   overageRisk: none
 quickstartSteps:
   - Run `npx create-db@latest` to get a temporary Postgres database and connection strings, or use the web interface at create-db.prisma.io.
-  - Open the claim URL it prints, sign in to the Prisma Data Platform (or create an account), and click Claim database to keep it. Unclaimed databases are deleted after 24 hours.
+  - Open the claim URL it prints, sign in to the Prisma Data Platform (or create an account), and click Claim database to keep it. Unclaimed databases are deleted after 72 hours by default; use --ttl to set a shorter lifetime.
   - Choose a workspace that has capacity for new projects and click Authorize Prisma Create DB.
   - Use the pooled connection string for app traffic and the direct string for migrations or database tools; keep them in environment variables.
   - Connect with Prisma ORM, or with any Postgres client such as `psql`, pgAdmin, or node-postgres.
@@ -44,7 +44,7 @@ whenToUse: >-
   Use it for small Postgres projects, especially with Prisma ORM, when you want
   a managed database that bills by operation.
 whenNotToUse: >-
-  Avoid the Free plan when you need backups, many connections, or a database
+  Avoid the Free plan when you need backups or a database
   that serves heavy traffic, since the plan is capped by operations.
 bestFor:
   - side projects
@@ -54,8 +54,8 @@ avoidIf:
   - high-traffic apps
   - you need backups on the free plan
 productionReadiness: side-project
-lastUpdated: 2026-11-23
-lastVerified: 2026-11-23
+lastUpdated: 2026-12-14
+lastVerified: 2026-12-14
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://www.prisma.io/postgres'
@@ -67,6 +67,7 @@ sourceUrls:
   - 'https://www.prisma.io/docs/postgres/database/connecting-to-your-database'
   - 'https://www.prisma.io/docs/full-stack-tutorial'
   - 'https://www.prisma.io/docs/postgres/faq'
+  - 'https://www.prisma.io/docs/postgres'
 pricingUrl: 'https://www.prisma.io/pricing'
 changes:
   - date: '2026-10-01'
@@ -86,9 +87,9 @@ You can create a database from the web interface or with the `create-db` CLI, th
 
 ## What the free plan gives you
 
-The Free plan is $0 per month, free forever, with no credit card required. Prisma Postgres on Free includes 200k operations a month, 2 GB of storage, and 50 databases, shared across the workspace. One query counts as one operation. Database data transfer is unlimited and free on every plan.
+The Free plan is $0 per month, free forever, with no credit card required. Prisma Postgres on Free includes 200k operations a month, 2 GB of storage, and 50 databases, shared across the workspace. One SQL statement counts as one operation, as do BEGIN, COMMIT and ROLLBACK. Database data transfer is unlimited and free on every plan.
 
-The Free plan also covers part of Prisma Compute, the hosting side. You get 1M requests, 360 GB-hours of memory, 4 active vCPU-hours, and 10 GB of outbound bandwidth each month. The plan allows 10 pooled connections and 10 direct connections, but 5 direct connections are reserved for platform operations. Pooled queries are terminated after ten minutes and idle pooled connections close after sixty minutes. Direct connections support longer queries and session-dependent tools. Support is community only.
+The Free plan also covers part of Prisma Compute, the hosting side. You get 1M requests, 360 GB-hours of memory, 4 active vCPU-hours, and 10 GB of outbound bandwidth each month. Each database allows up to 500 pooled connections and 45 direct connections, since 5 of its 50 Postgres connections are reserved for Prisma admin access. Pooled queries are terminated after ten minutes and idle pooled connections close after sixty minutes. Direct connections support longer queries and session-dependent tools. Support is community only.
 
 ## When you hit a limit
 
@@ -98,8 +99,8 @@ For paid plans, the Starter plan costs $10 a month. It includes 1M operations an
 
 ## Gotchas
 
-- Databases made with `create-db` are temporary. Prisma deletes them after twenty-four hours by default unless claimed; an explicit shorter TTL can delete them sooner.
-- The pricing page lists Accelerate cache retirement on December 1, 2026. Existing users should follow its migration guidance; the database connection limits above describe Postgres itself. Connection capacity is small: 10 pooled connections and 10 direct connections, with 5 direct connections reserved for platform operations. Pick the connection string for your client carefully.
+- Databases made with `create-db` are temporary. Prisma deletes them after 72 hours by default unless claimed; an explicit shorter TTL can delete them sooner.
+- Accelerate in front of your own database retired on December 1, 2026, but hosted Accelerate connections to Prisma Postgres keep working, with at least 30 days' notice before any new date. Direct and pooled connections share each database's capacity, so pick the connection string for your client carefully.
 - The Free plan has no backups. Daily backups with 7-day retention start on the Starter plan.
 
 ## Alternatives in this atlas

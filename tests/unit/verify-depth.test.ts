@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { checkDepth, countWords, extractFigures, isDeep, splitSections, unsupportedFigures } from "../../scripts/verify/lib/depth.mjs";
+import { checkDepth, countWords, extractFigures, isDeep, missingFigures, sourceFigures, splitSections, unsupportedFigures } from "../../scripts/verify/lib/depth.mjs";
 import { readEntries } from "../../scripts/verify/lib/entries.mjs";
+import { detectNumericLocale } from "../../scripts/verify/lib/numeric-format.mjs";
 
 const words = (n: number, word = "word") => Array.from({ length: n }, () => word).join(" ");
 
@@ -117,6 +118,47 @@ describe("figures", () => {
     expect(unsupportedFigures("1e6 requests", "1 request")).toEqual(["1e6"]);
     expect(extractFigures("1.5e-3 and 2,5e3", { numericLocale: "de-DE" }).map((f) => f.value)).toEqual([0.0015, 2500]);
   });
+
+  it("ends a number at a space after a currency sign, so two prices side by side stay two prices", () => {
+    // Metalama's pricing page shows "$119" and a hidden "105 €" in adjacent elements.
+    expect(extractFigures("$119 105 € / user $295 270 € / user").map((f) => f.value)).toEqual([119, 105, 295, 270]);
+    expect(extractFigures("$ 119 105 €").map((f) => f.value)).toEqual([119, 105]);
+    expect(extractFigures("From $3,950 3 550 € / 10 users").map((f) => f.value)).toEqual([3950, 3550, 10]);
+    expect(extractFigures("1 000 hosted string keys and 300 000 calls").map((f) => f.value)).toEqual([1000, 300000]);
+  });
+});
+
+describe("source figures", () => {
+  it("reads a page's European typography when the page is unambiguous", () => {
+    // zipcodebase.com: dot-grouped thousands next to a dot decimal.
+    expect(detectNumericLocale("60.000 Searches\n1.900.000 zip codes\n99.9% uptime")).toBe("de-DE");
+    // diawi.com: comma decimals next to a dot decimal.
+    expect(detectNumericLocale("0,00€\n2,99€ / month\niOS 1.2")).toBe("de-DE");
+    // cookiefirst.com: dot-grouped thousands and comma decimals.
+    expect(detectNumericLocale("250.000 page views\n€8,25\nTCF 2.2")).toBe("de-DE");
+    expect(detectNumericLocale("1.234,56 total")).toBe("de-DE");
+  });
+
+  it("keeps English notation when a page groups with commas or shows nothing decisive", () => {
+    expect(detectNumericLocale("1,000 requests and $0.25 per GB")).toBeUndefined();
+    expect(detectNumericLocale("1.000 calls and 1,000 calls")).toBeUndefined();
+    expect(detectNumericLocale("1.500 requests and 0.001 per call")).toBeUndefined();
+    expect(detectNumericLocale("Version v1.000 and 192.168.32.5")).toBeUndefined();
+    expect(detectNumericLocale("")).toBeUndefined();
+  });
+
+  it("supports body numbers written in English with the page's own typography", () => {
+    expect(missingFigures("Paid plans start at $45 for 60,000 searches.", sourceFigures("$45\n60.000 Searches\n99.9% uptime"))).toEqual([]);
+    expect(missingFigures("Starter costs €2.99 a month; the account is €0.00.", sourceFigures("0,00€\n2,99€ / month"))).toEqual([]);
+    expect(missingFigures("60,000 searches", sourceFigures("60.000 searches and 1,000 more"))).toEqual(["60,000"]);
+    // An explicit hint still wins over the page's own signs.
+    expect(missingFigures("60 searches", sourceFigures("60.000 searches and 1.900.000 codes", "en-US"))).toEqual([]);
+  });
+
+  it("joins a price split across elements", () => {
+    expect(missingFigures("Starter costs $19.99 a month or $199.90 a year.", sourceFigures("Starter\n$19 .99\n/mo\n$199 .90\n/yr"))).toEqual([]);
+    expect(missingFigures("19.99 requests", sourceFigures("Starter\n19 .99"))).toEqual(["19.99"]);
+  });
 });
 
 describe("shape helpers", () => {
@@ -200,6 +242,13 @@ describe("checkDepth", () => {
   it("does not use a failed or challenged source as numeric evidence", () => {
     expect(run({ evidence: [{ ...evidence[0], status: 403 }] })).toContain("no fetched page for this entry matches 'sourceUrls'");
     expect(run({ evidence: [{ ...evidence[0], status: 200, accessIssue: "maintenance" }] })).toContain("no fetched page for this entry matches 'sourceUrls'");
+  });
+
+  it("reads unhinted evidence in its own unambiguous typography", () => {
+    const content = body({ limit: `${words(80)} Extra requests cost 4.99 euros per 1,000.` });
+    const european = [{ ...evidence[0], text: "Storage 500 MB. 2.000.000 messages per month; 4,99 € per 1.000 requests." }];
+    expect(run({ body: content, evidence: european })).toEqual([]);
+    expect(run({ body: content, evidence: [{ ...european[0], numericLocale: "en-US" as const }] }).join()).toContain("numbers not found on any fetched source page: 4.99, 1,000");
   });
 
   it("interprets numeric locale separately for each cited evidence page", () => {

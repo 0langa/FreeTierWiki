@@ -33,3 +33,8 @@ it("keeps ended plans explicit in search previews", () => {
   expect(entryDescription(entry)).toContain("free tier has ended");
   expect(entryTitle(entry)).toContain("(ended)");
 });
+
+it("keeps a former product name in the search title", () => {
+  const entry = makeEntry({ title: "Grok Build (formerly Cursor)" });
+  expect(entryTitle(entry)).toContain("Grok Build (Cursor) free tier");
+});

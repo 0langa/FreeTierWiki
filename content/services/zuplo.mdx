@@ -15,24 +15,24 @@ tags:
   - gitops
 freeTierDetails:
   summary: >-
-    Self-service Free signups are temporarily paused while Zuplo prepares usage-based pricing.
-    Support can arrange a free account, but current Free quotas and billing rules are unpublished.
+    The Free plan costs $0 per month and includes 100K requests per month, up to 2 developer seats,
+    1 day of analytics and logs, and GitOps with GitHub. No credit card is required.
   limits:
-    - Free accounts available by contacting support while self-service signups are paused
-    - Current request, seat, project, retention and MCP allowances are not published
-    - API Gateway, MCP Gateway, AI Gateway and developer portal listed across plans
+    - 100K requests per month on Free
+    - Up to 2 developer seats and 1 day of analytics, live logs and traces
+    - No custom domains on Free; Builder at $25 per month adds 2
   caveats:
-    - Previous Free quotas and the Builder price are no longer listed as current offers
-    - Free self-service signup is due to return with usage-based pricing; no launch date is given
-    - Card requirements, quota enforcement and overage charges for arranged Free accounts are unconfirmed
+    - Accounts are set up through the Contact us form on the pricing page
+    - The pricing page does not say what happens when Free goes over 100K requests
+    - Builder ($25 per month) caps at 2 custom domains, 2 developer seats and 1M requests per month
     - Enterprise trials are separately arranged through the sales team
-  resetPeriod: none
-  requiresCard: unknown
+  resetPeriod: monthly
+  requiresCard: false
   freeTierType: always-free
   hasHardCap: unknown
   overageRisk: low
 quickstartSteps:
-  - Contact support@zuplo.com to request a free account while self-service signup is paused; confirm its current limits and billing terms.
+  - Sign in to the Zuplo Portal and create a free account, or use Contact us on the pricing page to have one set up.
   - Open Projects, select New Project and API & MCP Gateway, name it, and create a blank project.
   - In the Code tab, open the routes.oas.json file and select Add Route.
   - Set the method and path, and choose the URL Forward Handler to proxy to your origin API.
@@ -41,20 +41,20 @@ whenToUse: >-
   Use Zuplo when you want a managed gateway for auth, rate limits, and a
   developer portal in front of an API, with GitOps deploys from GitHub.
 whenNotToUse: >-
-  Avoid relying on the former self-service Free quotas or Builder pricing while the replacement
-  offer is unpublished. Ask for account-specific terms before production deployment.
+  Avoid the Free plan if you need custom domains or more than 100K requests per month. Builder
+  or Enterprise is the next step.
 bestFor:
   - rapid prototyping
   - small teams
   - indie developers
   - open source projects
 avoidIf:
-  - you need immediate self-service signup
-  - you need a publicly specified Free quota
-  - you need confirmed free custom domains or self-hosting
+  - you need custom domains on a free plan
+  - you need more than 100K requests per month for free
+  - you need confirmed self-hosting
 productionReadiness: production-light
-lastVerified: 2026-11-23
-lastUpdated: 2026-11-23
+lastVerified: 2026-12-14
+lastUpdated: 2026-12-14
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://zuplo.com/'
@@ -66,6 +66,9 @@ sourceUrls:
   - 'https://zuplo.com/docs/articles/step-1-setup-basic-gateway'
 status: changed
 changes:
+  - date: 2026-12-14
+    kind: changed
+    note: "Catalog correction: the pricing page lists a Free plan at $0 with 100K requests per month and no credit card; the earlier paused-signup and forthcoming usage-based pricing claims appear on no official page."
   - date: 2026-11-23
     kind: changed
     note: Observed a temporary self-service Free signup pause and forthcoming usage-based pricing; free accounts are available through support, with replacement quotas not yet published.
@@ -73,32 +76,26 @@ changes:
     kind: changed
     note: "Clarified generic continuity promise does not override explicit Free rate limiting."
 answer: >-
-  Zuplo has temporarily paused self-service Free signups; support can arrange a free account, but replacement quotas, card requirements and overage rules are not yet published.
+  Yes, Zuplo has a free plan at $0 per month with 100K requests per month and no credit card, set up through the Contact us form or the Portal.
 
 ---
-You build routes in the Zuplo Portal or in code and deploy from source control. Zuplo provides a managed gateway for authentication, rate limits and a developer portal in front of your API. The current signup route requires contacting support while Zuplo prepares its next pricing model.
+You build routes in the Zuplo Portal or in code and deploy from source control. Zuplo provides a managed gateway for authentication, rate limits and a developer portal in front of your API.
 
 ## What the free plan gives you
 
-As observed on November 23, 2026, the pricing page says self-service Free signups are temporarily paused. It directs developers to support@zuplo.com to arrange a free account and says self-service signup will return when usage-based pricing launches. No launch date is published.
-
-The replacement pay-as-you-go plan is still described as forthcoming, with a free tier planned and its feature list to be announced. The former request allowance, seat and project counts, retention periods, MCP invocation quota, and Builder plan are no longer presented as current offers. Do not assume those older terms apply to an account arranged now.
-
-The page lists API Gateway, MCP Gateway, AI Gateway, developer portal and API key management across plans. It does not specify the current Free entitlement limits, custom-domain allowance or production MCP eligibility. Confirm these with support before designing an integration around them.
+The pricing page lists a Free plan at $0 per month, described as free forever up to 100K requests per month, with no credit card. It includes up to 2 developer seats, 1 day of analytics, live logs and traces, and GitOps with GitHub. MCP Gateway, AI Gateway and the developer portal are included in every plan. Free has no custom domains on the plan. To get started, use Contact us on the pricing page or create an account in the Portal.
 
 ## When you hit a limit
 
-Current Free request limits, reset cadence, enforcement, card requirements and overage billing are not published. The general FAQ promises continuity and discusses customized limits and flexible overages, but it does not establish a specific Free billing policy. Ask for the terms of the account you are offered.
+Free covers 100K requests per month. The pricing page has an FAQ on exceeding the request limit, but its answer was not readable, so confirm overage handling with Zuplo. Builder costs $25 per month and caps at 2 custom domains, 2 developer seats and 1M requests per month. It is aimed at solo and hobby projects, not teams.
 
-Enterprise remains available through an annual contract and a custom quote. Its base package includes 1 million requests per month, a 99.5% SLA and one observability integration. SSO and role-based access, premium support, custom analytics retention, monetization, secure connectivity and dedicated or self-hosted deployment are individually priced additions.
-
-Separate trials can be arranged with the team to evaluate enterprise features. Their public description does not give a universal duration or card requirement.
+Enterprise is an annual contract with a custom quote. Its base package includes 1 million requests per month, a 99.5% SLA and one observability integration. SSO, premium support, custom analytics retention and dedicated deployment are add-ons or Enterprise features. Zuplo also offers free trials of enterprise features on request.
 
 ## Gotchas
 
-- The setup tutorial still describes creating a free account directly. The newer pricing notice directs new free users to support during the pause.
-- A future free tier is announced, but its quotas and launch date are not. Existing account terms should be checked separately.
-- After support provisions an account, the documented gateway setup still uses a blank API & MCP Gateway project, routes.oas.json, and the URL Forward Handler. Save the route and test it before connecting source control.
+- The pricing page says to contact Zuplo to get started on any plan, while the setup tutorial says to create a free account in the Portal.
+- Free analytics, logs and traces cover 1 day, and Free has no custom domains.
+- After the account exists, the documented gateway setup uses a blank API & MCP Gateway project, routes.oas.json, and the URL Forward Handler. Save the route and test it before connecting source control.
 
 ## Alternatives in this atlas
 
@@ -110,12 +107,12 @@ Separate trials can be arranged with the team to evaluate enterprise features. T
 
 ### Is Zuplo free?
 
-Support can arrange a free account during the temporary self-service signup pause. The forthcoming usage-based plan promises a free tier, but current quotas are not published.
+Yes. The Free plan is $0 per month and includes 100K requests per month with no credit card.
 
 ### What happens when I go over the Zuplo free limit?
 
-The current page does not publish a specific Free cap or overage policy. Confirm the limits and billing terms of the account support offers you.
+The pricing page does not state the Free overage behaviour. Contact Zuplo to confirm, or consider Builder at $25 per month for up to 1M requests.
 
 ### Does the Zuplo free plan support custom domains?
 
-Current Free custom-domain eligibility is not published. The previous Builder offer is no longer listed, so confirm available domain options and their price with support.
+No. Free has no custom domains. Builder includes 2, and more requires Enterprise.

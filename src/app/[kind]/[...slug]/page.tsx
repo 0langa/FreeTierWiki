@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { EntryPage } from "@/components/entry/entry-page";
 import { JsonLd } from "@/components/site/json-ld";
+import { isListed } from "@/lib/availability";
 import { BUILD_NOW } from "@/lib/build-info";
 import { comparisonsFor } from "@/lib/comparison-view";
 import { DOMAIN_LABELS, isContentKind } from "@/lib/content";
@@ -104,7 +105,8 @@ export default async function DynamicEntryPage({ params }: { params: Params }) {
   const entry = await load(params);
   if (!entry) notFound();
   const related = relatedItems(entry, await getCatalogEntries(), BUILD_NOW);
-  const comparisons = comparisonsFor(entry.id, await getComparisons());
+  // Comparison tables leave out an entry that is not listed, so its page does not claim a place in them.
+  const comparisons = isListed(entry, BUILD_NOW) ? comparisonsFor(entry.id, await getComparisons()) : [];
   const provider = providerHref(entry, await getProviderGroups());
   return (
     <>

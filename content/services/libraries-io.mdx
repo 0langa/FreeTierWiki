@@ -1,9 +1,8 @@
 ---
 title: Libraries.io
 description: >-
-  Libraries.io documents an API for open source package metadata. Its main
-  site currently redirects to Sonar, so current search and signup availability
-  need confirmation.
+  Libraries.io provided search and an API for open source package metadata.
+  Its homepage and API documentation now redirect to Sonar.
 provider: Libraries.io
 domain: devops
 tags:
@@ -15,34 +14,27 @@ tags:
   - licenses
 freeTierDetails:
   summary: >-
-    The API docs still advertise free access for registered users at 60
-    requests per minute, but the homepage redirects to Sonar and current
-    signup availability is unconfirmed.
+    Libraries.io previously offered registered users 60 API requests per minute.
+    Its documentation now redirects to Sonar, and current free access is unconfirmed.
   limits:
-    - Current package-search availability is unconfirmed after the homepage redirect
-    - API access is free to registered users
-    - 60 API requests/minute per API key
-    - Dependency insights are limited and not validated for accuracy
+    - Historical limit of 60 API requests per minute per key
+    - Current API access and new registrations are unconfirmed
   caveats:
-    - Data is scraped from the internet and not validated, corrected, or curated
-    - Requests over the rate limit get a 429 response
-    - Homepage and About redirect to Sonar; new-account and current paid upgrade availability are unconfirmed
+    - The homepage, About page and API documentation all redirect to Sonar
+    - Historical package data was collected without accuracy guarantees
   resetPeriod: minute
   requiresCard: unknown
   freeTierType: always-free
-  hasHardCap: true
-  overageRisk: none
+  hasHardCap: unknown
+  overageRisk: low
 quickstartSteps:
-  - Confirm current account and API access before relying on the historical signup flow.
-  - Read the API documentation for the package metadata endpoint you need.
-  - If your account remains available, obtain its API key from the account page.
-  - Use the documented api_key parameter and keep to 60 requests per minute.
+  - Check whether the Libraries.io API documentation has returned before starting an integration.
+  - Confirm that you can obtain an account and API key under current terms.
+  - Verify current rate limits before relying on the historical allowance.
 whenToUse: >-
-  Consider the documented package-metadata API if you already have working
-  account access; current search and new-account availability need confirmation.
+  Consider it only if you already have working API access and can confirm the terms.
 whenNotToUse: >-
-  Avoid it for validated package data, high-volume API use, or a new integration
-  that depends on unconfirmed account availability.
+  Avoid it for a new integration that needs a confirmed free package search API.
 bestFor:
   - open source maintainers
   - developers
@@ -52,7 +44,9 @@ avoidIf:
   - you need more than 60 API requests a minute
   - you need a confirmed current route to commercial dependency insights
 productionReadiness: prototype
-lastUpdated: 2026-11-23
+lastUpdated: 2026-12-19
+unreachableSince: 2026-12-19
+lastCheckAttempt: 2026-12-19
 lastVerified: 2026-11-16
 popularityScore: 6
 usefulnessScore: 7
@@ -64,28 +58,24 @@ sourceUrls:
   - 'https://libraries.io/'
 pricingUrl: 'https://libraries.io/api'
 answer: >-
-  Libraries.io still documents free API access at 60 requests a minute, but its homepage redirects to Sonar and current search and new-account availability are unconfirmed.
+  Libraries.io previously offered registered users 60 free API requests per minute, but its homepage and API documentation now redirect to Sonar and current access is unconfirmed.
 
 ---
-On November 23, 2026, Libraries.io’s homepage and About page redirected to Sonar. Its API documentation remained readable and advertised free registered-user access, but that does not confirm working signup or API access. The full entry comparison remains unresolved. Historically, you could search packages in the browser or call its REST API with a key. It suits developers and researchers who need public package information.
+On December 19, 2026, the Libraries.io homepage, About page and API documentation all redirected to Sonar Advanced Security. That page does not explain whether existing API keys work or whether new users can register.
 
 ## What the free plan gives you
 
-The earlier catalog described free package search across package managers, with license and language filters. The current homepage redirect no longer supports treating that interface or its previous package-manager count as confirmed. Use the still-readable API documentation as a reference, and confirm current account access before depending on the service.
-
-The API documentation says access is free to all registered users. You create a login, take the API key from your account page, and pass it as the `api_key` parameter. The earlier site also offered limited dependency insights without accuracy validation.
+Libraries.io previously let developers search open source packages and request metadata with an API key. The last readable API documentation advertised free registered access. Users could look up package licenses and languages across package managers, then use an account key to query package metadata from a script. The former site also offered limited dependency insights. Those details describe the earlier service. The redirect leaves no public documentation at the cited addresses to confirm what a new account would receive today.
 
 ## When you hit a limit
 
-All API requests share a limit of 60 requests per minute for each API key. Extra requests in that minute get a 429 response. The pages describe no charge for the free API.
-
-For larger scale access to the data, the API page points you to Tidelift. The previously cited homepage description of a paid Tidelift Subscription is no longer available at that URL; current commercial availability and terms need confirmation.
+The historical API limit was 60 requests per minute per key. Excess requests returned HTTP 429. Confirm the current limit before writing a client that depends on this behavior. If you have an existing integration, check that it still receives package metadata before processing its responses. A redirect to a product page can return a successful HTTP status even when there is no usable package data. Check the response format and avoid forwarding your API key to the redirect destination.
 
 ## Gotchas
 
-- The data is scraped and not validated, corrected, or curated for accuracy, so check anything important before you rely on it.
-- Earlier free dependency insights were limited and unvalidated; current availability is unconfirmed.
-- Earlier signup used GitHub, GitLab or Bitbucket with terms/privacy acceptance; current new-account access is unconfirmed.
+- The redirect alone does not establish that the API has shut down.
+- Sonar’s product page does not offer a replacement signup path for the same free API.
+- Libraries.io previously described the data as scraped and unvalidated. Verify important package details independently.
 
 ## Alternatives in this atlas
 
@@ -97,11 +87,11 @@ For larger scale access to the data, the API page points you to Tidelift. The pr
 
 ### Is Libraries.io free?
 
-The API documentation still advertises free registered-user access. Current search and new-account availability are unconfirmed because the homepage redirects to Sonar.
+The former API documentation advertised free access. Current signup and access for existing accounts remain unconfirmed.
 
 ### What is the Libraries.io API rate limit?
 
-All requests are limited to 60 requests per minute for each API key. Going over gets a 429 response.
+The last published limit we could confirm was 60 requests per minute per API key. The documentation now redirects to Sonar.
 
 ### Is Libraries.io data accurate?
 

@@ -13,6 +13,30 @@ export const SOURCE_NUMERIC_LOCALES = Object.freeze({
   "https://squidex.io/pricing": "de-DE",
 });
 
+// A number-like token; a letter or separator in front makes it part of a word, version or larger number.
+const NUMBER_TOKEN = /(?<![\p{L}\d.,])\d[\d.,]*\d/gu;
+// European typography: 1.234,56, 1.234.567, 1.000 or 250.000 (a dot before three zeros), and 9,99 or 0,5.
+const EUROPEAN = /^[1-9]\d{0,2}(?:\.\d{3})+,\d+$|^[1-9]\d{0,2}(?:\.\d{3}){2,}$|^[1-9]\d{0,2}(?:\.000)+$|^\d+,(?:\d{1,2}|\d{4,})$/;
+// English grouping: 1,000, 1,234,567 or 1,234.56.
+const ENGLISH_GROUPED = /^[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?$/;
+
+/**
+ * A page's number typography when it is unambiguous: "de-DE" when the page groups thousands with dots or writes
+ * decimals with a comma and never groups thousands with commas. Otherwise undefined, which keeps en-US.
+ * A dot before three other digits (1.500) decides nothing on its own; dot decimals (99.9) are read as decimals
+ * under both conventions.
+ * @param {string} text
+ * @returns {NumericLocale | undefined}
+ */
+export function detectNumericLocale(text) {
+  let european = false;
+  for (const [token] of text.matchAll(NUMBER_TOKEN)) {
+    if (ENGLISH_GROUPED.test(token)) return undefined;
+    european ||= EUROPEAN.test(token);
+  }
+  return european ? "de-DE" : undefined;
+}
+
 /** @param {unknown} value @returns {NumericLocale | undefined} */
 export function parseNumericLocale(value) {
   if (value === undefined || value === "en-US" || value === "de-DE" || value === "mixed") return value;

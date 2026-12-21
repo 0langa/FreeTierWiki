@@ -1,3 +1,5 @@
+import { isListed } from "@/lib/availability";
+import { BUILD_NOW } from "@/lib/build-info";
 import { compareSafety, type ListItem } from "@/lib/entry-view";
 import type { AtlasEntry, ChangelogKind, Domain, RemovalRecord } from "@/types/content";
 
@@ -23,8 +25,9 @@ export function topCategories(items: ListItem[], limit: number): CategorySummary
 
 export type ChangeRow = { date: string; kind: ChangelogKind; note: string; title: string; url: string };
 
-export function latestChanges(entries: AtlasEntry[], limit?: number, removals: RemovalRecord[] = []): ChangeRow[] {
-  const liveDomains = new Set(entries.filter((entry) => entry.status !== "ended").map((entry) => entry.domain));
+/** Every change and removal, newest first. A removal links to its category while that category still has a page. */
+export function latestChanges(entries: AtlasEntry[], limit?: number, removals: RemovalRecord[] = [], now: Date = BUILD_NOW): ChangeRow[] {
+  const liveDomains = new Set(entries.filter((entry) => isListed(entry, now)).map((entry) => entry.domain));
   const rows: ChangeRow[] = [
     ...entries.flatMap((entry) => entry.changes.map((change) => ({ ...change, title: entry.title, url: entry.url }))),
     ...removals.map((record) => ({

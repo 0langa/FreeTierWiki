@@ -1,5 +1,7 @@
+import { HIDE_UNREACHABLE_AFTER_DAYS, unreachableSince } from "@/lib/availability";
 import { DOMAIN_LABELS } from "@/lib/content";
 import { pricingUrl } from "@/lib/entry-view";
+import { pendingCheck } from "@/lib/freshness";
 import { absoluteUrl, REPO_URL } from "@/lib/links";
 import {
   CONTENT_KINDS,
@@ -52,7 +54,9 @@ export type PublicEntry = {
   billingNotes: string[];
   productionReadiness: ProductionReadiness;
   lastChecked: string | null;
+  lastCheckAttempt: string | null;
   lastUpdated: string;
+  unreachableSince: string | null;
   pricingUrl: string | null;
   officialUrl: string | null;
   docsUrl: string | null;
@@ -94,7 +98,9 @@ export function toPublicEntry(entry: AtlasEntry): PublicEntry {
     billingNotes: details.billingRiskNotes,
     productionReadiness: entry.productionReadiness,
     lastChecked: entry.lastVerified ?? null,
+    lastCheckAttempt: pendingCheck(entry) ?? null,
     lastUpdated: entry.lastUpdated,
+    unreachableSince: unreachableSince(entry) ?? null,
     pricingUrl: pricingUrl(entry) ?? null,
     officialUrl: entry.officialUrl ?? null,
     docsUrl: entry.docsUrl ?? null,
@@ -137,7 +143,12 @@ const ENTRY_PROPERTIES = {
   billingNotes: list("Notes on how billing can start."),
   productionReadiness: oneOf(PRODUCTION_READINESS_LEVELS, "What the free plan is good for."),
   lastChecked: nullable("string", "Day the entry was last compared with official sources (YYYY-MM-DD)."),
+  lastCheckAttempt: nullable("string", "Day of a later inconclusive check (YYYY-MM-DD), or null when none is pending."),
   lastUpdated: text("Day the entry data was last changed (YYYY-MM-DD)."),
+  unreachableSince: nullable(
+    "string",
+    `Day since which the provider's site has been unreachable (YYYY-MM-DD), or null. After ${HIDE_UNREACHABLE_AFTER_DAYS} days the entry is left out until the site is back.`,
+  ),
   pricingUrl: nullable("string", "Official pricing page."),
   officialUrl: nullable("string", "Official website."),
   docsUrl: nullable("string", "Official documentation."),

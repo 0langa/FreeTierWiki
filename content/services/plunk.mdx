@@ -25,7 +25,7 @@ freeTierDetails:
     - Free marketing emails carry Plunk branding, which the paid plan removes
     - Inbound emails count toward the 1,000-email allowance
     - Emails with attachments cost 2 credits each
-    - Paid usage is pay-as-you-go at $0.001 per email, with no base fee
+    - Paid usage is pay-as-you-go at €0.001 per email, with no monthly fee
   resetPeriod: monthly
   requiresCard: false
   freeTierType: always-free
@@ -50,8 +50,8 @@ avoidIf:
   - high-volume sending on a free budget
   - unbranded free email
 productionReadiness: side-project
-lastUpdated: 2026-11-23
-lastVerified: 2026-11-23
+lastUpdated: 2026-12-19
+lastVerified: 2026-12-19
 popularityScore: 5
 usefulnessScore: 6
 officialUrl: 'https://useplunk.com'
@@ -65,6 +65,9 @@ sourceUrls:
   - 'https://raw.githubusercontent.com/useplunk/plunk/main/LICENSE'
 pricingUrl: 'https://useplunk.com/pricing'
 changes:
+  - date: 2026-12-19
+    kind: changed
+    note: Updated documented limit responses, including the 429 send endpoint response.
   - date: '2026-10-21'
     kind: changed
     note: 'Corrected paid activation to one 2.00 card verification charge in the billing currency, credited toward usage.'
@@ -82,9 +85,9 @@ Free projects carry a Plunk-branded footer in marketing emails. Inbound emails c
 
 ## When you hit a limit
 
-The docs say that when you exceed your plan allowance, outbound API calls return a 402 Payment Required error with the code `BILLING_LIMIT_EXCEEDED`. Your app should queue the work or show an error. Inbound emails are dropped silently until the limit resets, and they are not queued or replayed.
+The docs say that when you exceed your plan allowance, the outbound `/v1/send` endpoint returns a 429 Too Many Requests error with the code `BILLING_LIMIT_EXCEEDED`. Your app should queue the work or show an error. Campaigns that would go over the limit are refused with 403, and workflows over the cap are recorded as failed. Inbound emails are dropped silently until the limit resets, and they are not queued or replayed.
 
-Limits reset at the start of each billing period, and you get an email or in-app notice when you near or hit a cap. The paid plan costs $0.001 per email and lets you set a monthly spend cap.
+Limits reset at the start of each billing period, and you get an email or in-app notice when you near or hit a cap. The paid plan costs €0.001 per email and lets you set a monthly spend cap.
 
 ## Gotchas
 
@@ -106,7 +109,7 @@ Yes. The free plan sends up to 1,000 emails per month with unlimited contacts, a
 
 ### What happens when I go over the Plunk free limit?
 
-Outbound API calls return a 402 error with the code `BILLING_LIMIT_EXCEEDED` until the limit resets. Inbound emails are dropped silently.
+The `/v1/send` endpoint returns a 429 error with the code `BILLING_LIMIT_EXCEEDED` until the limit resets. Inbound emails are dropped silently.
 
 ### Can I self-host Plunk?
 

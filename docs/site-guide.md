@@ -25,9 +25,11 @@ The main sections explain what is included, what happens at the limit, gotchas, 
 | Trial | Free access for a limited time. |
 | Time-limited | An offer that changes after a set period from sign-up. |
 
-A checked date means the entry was compared with official sources. Source scans do not advance it automatically. It becomes stale after 180 days. An imported date marks information that has not been re-checked. See the [label guide](https://freetier.wiki/about/) for billing-risk definitions and the catalog's source history.
+A checked date means the entry was compared with official sources. Source scans do not advance it automatically. It becomes stale after 90 days. An imported date marks information that has not been re-checked. See the [label guide](https://freetier.wiki/about/) for billing-risk definitions and the catalog's source history.
 
 Entries can be `active`, `changed`, or `ended`. Changed and ended offers carry change notes. Ended offers keep their original pages and sources in the [Ended offers archive](https://freetier.wiki/ended-offers/), linked in the Browse footer and changelog. Use **Report outdated info** on an entry to open a GitHub issue with its URL pre-filled.
+
+When the weekly review finds a provider's site down, it sets `unreachableSince` on the entry. The entry page then says the site has been unreachable since that day, so the limits cannot be confirmed right now. Ended entries show their ended notice only. Seven days after that date, counted from the build day, the entry leaves the catalog the way an ended entry does: home, Explorer, category, provider and comparison pages, search, the API, and `llms.txt`. Its page stays online and in the sitemap, and the Ended offers archive lists it under **Currently unreachable**. Removing the field brings the entry back.
 
 ## Changelog and RSS
 

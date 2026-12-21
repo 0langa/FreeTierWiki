@@ -18,6 +18,7 @@ freeTierDetails:
     - 'Prepaid credits with prices and balances shown in dollars'
     - Free Pollen earned via Quests and community contribution
     - No credit card required to start
+    - Zero-price models share 20 requests per minute and 2,000 requests per rolling 24 hours across your account's API keys
   caveats:
     - Quest requirements and rewards change; there is no fixed free starting allowance
     - Quest Pollen cannot pay for paid-only models
@@ -28,7 +29,7 @@ freeTierDetails:
   hasHardCap: false
   overageRisk: low
   billingRiskNotes:
-    - Requests use either Quest Pollen or Paid Pollen; regular models fall back to Paid Pollen if Quest Pollen cannot cover the estimate
+    - Requests use either Quest Pollen or Paid Pollen; for most models Quest Pollen pays when it covers the final cost, otherwise Paid Pollen pays the whole charge
     - Final cost can exceed its estimate; the wallet is not a strict zero-balance spending cap
 quickstartSteps:
   - 'Sign up at enter.pollinations.ai and create a secret API key; keys that start with sk_ are for backend use only.'
@@ -50,8 +51,8 @@ avoidIf:
   - 'you need published uptime guarantees'
   - 'you want to ship a secret key in browser code'
 productionReadiness: prototype
-lastUpdated: 2026-11-23
-lastVerified: 2026-11-23
+lastUpdated: 2026-12-14
+lastVerified: 2026-12-14
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://pollinations.ai/'
@@ -67,22 +68,22 @@ changes:
     kind: changed
     note: 'Corrected wallet spend-cap claims, paid-only model eligibility and the announced publishable-key transition.'
 answer: >-
-  Pollinations.AI has no fixed free allowance: it runs on pay-as-you-go Pollen credits you can earn through Quests, with no card to start, and a final cost can exceed the estimate and make the wallet negative.
+  Pollinations.AI has no fixed free credit allowance, though zero-price models share a rate limit: it runs on pay-as-you-go Pollen credits you can earn through Quests, with no card to start, and a final cost can exceed the estimate and make the wallet negative.
 
 ---
 You call a plain HTTP API at gen.pollinations.ai, point an OpenAI SDK at it, or run the `npx @pollinations/cli` command line tool. You create keys on the enter.pollinations.ai site. This page covers how the free Pollen credits work.
 
 ## What the free plan gives you
 
-No fixed free quota is published. Pollinations now shows prepaid prices and balances directly in dollars. You can fund your Quest balance by completing eligible Quests and claiming the rewards. Requests spend according to each model's tokens, images, seconds or other usage unit.
+No fixed free credit allowance is published. Zero-price models share 20 requests per minute and 2,000 requests per rolling 24 hours across your account's API keys, and the Classic API offers free, rate-limited generation without an account. You can fund your Quest balance by completing eligible Quests and claiming the rewards.
 
-The FAQ says no credit card is required to earn Quest Pollen. Check the Quests dashboard for eligibility and reward amounts; there is no fixed free allowance for every account. Paid-only models require Paid Pollen, so earned credits do not unlock every model.
+The FAQ says no credit card is required to earn Quest Pollen. Check the Quests dashboard for eligibility and reward amounts. Paid-only models require Paid Pollen, so earned credits do not unlock every model.
 
-One key can reach image, text, audio, and video models. Keys can restrict model access. Keep personal secret keys (`sk_`) on your backend. For client apps, an App Key identifies the app in Pollinations Pay, and through Pollinations Pay each user authorizes a scoped secret key and budget for their own wallet.
+One key can reach image, text, audio, and video models. Keep personal secret keys (`sk_`) on your backend. For client apps, an App Key identifies the app in Pollinations Pay, and through Pollinations Pay each user authorizes a scoped secret key and budget for their own wallet.
 
 ## When you hit a limit
 
-A 402 error means an account balance or per-key budget cannot fund a request. Each request uses one balance: regular models use Quest Pollen if it covers the estimate, otherwise Paid Pollen. Paid-only models need Paid Pollen. The final cost can exceed the estimate and make the selected balance negative; this is not a strict spending cap.
+A 402 error means an account balance or per-key budget cannot fund a request. Each request uses one balance: for most models Quest Pollen pays when it covers the final cost, otherwise Paid Pollen pays the whole charge. Paid-only models need Paid Pollen. The final cost can exceed the estimate and make the selected balance negative; this is not a strict spending cap.
 
 The API can also return 429 or 503. Slow down for 429 and use backoff for 503; honor a `Retry-After` header when one is provided. The current official repository lists `pk_` App Keys as identifiers for Pollinations Pay that cannot authenticate requests. Use the user-wallet authorization flow for client apps; secret `sk_` keys remain for server-side use.
 

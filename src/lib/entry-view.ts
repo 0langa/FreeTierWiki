@@ -1,3 +1,4 @@
+import { isListed } from "@/lib/availability";
 import { DOMAIN_LABELS } from "@/lib/content";
 import { getFreshness, type Freshness, type FreshnessState } from "@/lib/freshness";
 import type {
@@ -58,7 +59,7 @@ export function pricingUrl(entry: AtlasEntry): string | undefined {
 }
 
 const RISK_POINTS: Record<OverageRisk, number> = { none: 40, low: 30, medium: 15, high: 0 };
-const FRESHNESS_POINTS: Record<FreshnessState, number> = { checked: 30, stale: 10, imported: 5, ended: 0 };
+const FRESHNESS_POINTS: Record<FreshnessState, number> = { checked: 30, stale: 10, imported: 5, unconfirmed: 0, ended: 0 };
 
 export function safetyScore(item: Pick<ListItem, "risk" | "card" | "cap" | "status" | "freshness">): number {
   if (item.status === "ended") return -1000;
@@ -172,10 +173,10 @@ export function fromExplorerData(data: unknown): ListItem[] {
   );
 }
 
-/** Other live entries in the same category, safest first. Ended offers are never suggested. */
+/** Other live entries in the same category, safest first. Ended and hidden unreachable offers are never suggested. */
 export function relatedItems(entry: AtlasEntry, all: AtlasEntry[], now: Date, limit = 4): ListItem[] {
   return all
-    .filter((other) => other.domain === entry.domain && other.id !== entry.id && other.status !== "ended")
+    .filter((other) => other.domain === entry.domain && other.id !== entry.id && isListed(other, now))
     .map((other) => toListItem(other, now))
     .sort(compareSafety)
     .slice(0, limit);

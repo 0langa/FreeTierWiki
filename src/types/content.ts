@@ -105,7 +105,11 @@ export type AtlasEntry = {
 
   status: EntryStatus;
   lastVerified?: string;
+  /** Most recent inconclusive review. Never advances lastVerified. */
+  lastCheckAttempt?: string;
   pricingUrl?: string;
+  /** Day the weekly review first found the provider's site down. Cleared once the site is back. */
+  unreachableSince?: string;
   changes: EntryChange[];
 };
 

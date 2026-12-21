@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { candidateUrls, evidenceUrls, excerpt, htmlToText, isThin } from "../../scripts/verify/lib/pages.mjs";
+import { candidateUrls, evidenceUrls, excerpt, htmlToText, isThin, priceLines } from "../../scripts/verify/lib/pages.mjs";
 
 describe("htmlToText", () => {
   it("drops scripts and styles, keeps block breaks, decodes entities", () => {
@@ -31,6 +31,22 @@ describe("excerpt", () => {
   it("recognizes French and German allowance labels", () => {
     expect(excerpt("Framagit\n42 projets par personne\nHébergement gratuit")).toContain("42 projets");
     expect(excerpt("Angebot\nKostenlos\n100 Anfragen pro Monat")).toContain("100 Anfragen");
+  });
+
+  it("recognizes billing behaviour and pound prices", () => {
+    const text = ["Intro", "Events beyond the allowance are billed at cost", "x", "y", "Overage applies", "z", "w", "Pay as you go", "q", "r", "From £5", "s"].join("\n");
+    expect(excerpt(text).split("\n")).toEqual(["Intro", "Events beyond the allowance are billed at cost", "x", "y", "Overage applies", "z", "w", "Pay as you go", "q", "r", "From £5", "s"]);
+    expect(excerpt("Docs\nPayload format\nDisplay settings")).toBe("");
+  });
+});
+
+describe("priceLines", () => {
+  it("selects the same lines as the excerpt, without its length cap", () => {
+    const text = Array.from({ length: 1000 }, (_, i) => `Plan ${i} costs $${i} per month`).join("\n");
+    expect(priceLines(text)).toHaveLength(1000);
+    expect(priceLines(text).join("\n").startsWith(excerpt(text, 200))).toBe(true);
+    expect(priceLines(["About us", "Team", "Free plan", "500 MB storage", "Careers", "Blog"].join("\n"))).toEqual(["Team", "Free plan", "500 MB storage", "Careers"]);
+    expect(priceLines("")).toEqual([]);
   });
 });
 

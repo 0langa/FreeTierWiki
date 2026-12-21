@@ -23,7 +23,24 @@ export function htmlToText(html) {
     .join("\n");
 }
 
-const KEYWORDS = /free|price|pricing|plan|limit|month|credit|trial|card|\$|€|quota|request|\bprojects?\b|projets?|gratuit|tarif|requêtes?|stockage|kostenlos|preise?|anfragen|kontingent|\bGB\b|\bMB\b/i;
+// Billing words (bill, charge, overage, pay) catch policy lines such as "usage beyond the allowance is billed".
+const KEYWORDS = /free|price|pricing|plan|limit|month|credit|trial|card|\$|€|£|quota|request|bill|charge|overage|\bpay(?:ments?)?\b|\bprojects?\b|projets?|gratuit|tarif|requêtes?|stockage|kostenlos|preise?|anfragen|kontingent|\bGB\b|\bMB\b/i;
+
+/**
+ * The price-related lines of a page: every keyword line plus one line before and after, in page order.
+ * The weekly scan hashes these lines, so changing the selection changes every stored price-line hash.
+ * @param {string} text
+ * @returns {string[]}
+ */
+export function priceLines(text) {
+  if (!text) return [];
+  const lines = text.split("\n");
+  const keep = new Set();
+  lines.forEach((line, i) => {
+    if (KEYWORDS.test(line)) [i - 1, i, i + 1].forEach((j) => j >= 0 && j < lines.length && keep.add(j));
+  });
+  return [...keep].sort((a, b) => a - b).map((i) => lines[i]);
+}
 
 /**
  * Keyword lines plus one line before and after, capped at `max` characters.
@@ -32,15 +49,9 @@ const KEYWORDS = /free|price|pricing|plan|limit|month|credit|trial|card|\$|€|q
  * @returns {string}
  */
 export function excerpt(text, max = 6000) {
-  if (!text) return "";
-  const lines = text.split("\n");
-  const keep = new Set();
-  lines.forEach((line, i) => {
-    if (KEYWORDS.test(line)) [i - 1, i, i + 1].forEach((j) => j >= 0 && j < lines.length && keep.add(j));
-  });
   let out = "";
-  for (const i of [...keep].sort((a, b) => a - b)) {
-    const next = out ? `${out}\n${lines[i]}` : lines[i];
+  for (const line of priceLines(text)) {
+    const next = out ? `${out}\n${line}` : line;
     if (next.length > max) break;
     out = next;
   }

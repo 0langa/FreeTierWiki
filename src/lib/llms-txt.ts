@@ -1,4 +1,5 @@
 import { DOMAIN_LABELS, FREE_TIER_TYPE_LABELS, OVERAGE_RISK_LABELS } from "@/lib/content";
+import { pendingCheck } from "@/lib/freshness";
 import { absoluteUrl } from "@/lib/links";
 import type { NavData } from "@/lib/nav-data";
 import { API_DOCS_URL, ENTRIES_PATH, OPENAPI_PATH } from "@/lib/public-api";
@@ -55,6 +56,7 @@ function policy(value: PolicyConfirmation, yes: string, no: string, what: string
 
 function entryBlock(entry: AtlasEntry): string {
   const details = entry.freeTierDetails;
+  const attempt = pendingCheck(entry);
   const facts = [
     entry.provider,
     FREE_TIER_TYPE_LABELS[details.freeTierType],
@@ -63,6 +65,7 @@ function entryBlock(entry: AtlasEntry): string {
     `billing risk: ${OVERAGE_RISK_LABELS[details.overageRisk].toLowerCase()}`,
     details.resetPeriod && `resets ${details.resetPeriod.toLowerCase()}`,
     entry.lastVerified ? `checked ${entry.lastVerified}` : `data from ${entry.lastUpdated}, not re-checked`,
+    attempt && `unconfirmed on ${attempt}`,
   ].filter(Boolean);
   const status = entry.status === "ended" ? "**The free tier has ended.** " : entry.status === "changed" ? "**The free tier changed recently.** " : "";
   return [

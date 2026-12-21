@@ -1,13 +1,16 @@
-// Weekly pricing check: fetch official pages, fingerprint full pricing text and table/icon markup, and report changes.
+// Weekly pricing check: fetch official pages, fingerprint their price lines, full text and table/icon markup, and
+// queue entries whose price lines or cited sources changed, whose body numbers are missing from their sources, or
+// whose sources are down, blocked or unreadable.
 // Usage: node scripts/verify/check-freshness.mjs [--hashes data/source-hashes.json] [--report freshness-report.md] [--review-json freshness-review.json] [--ids services/neon,...] [--limit N]
 // Scans never edit entry dates or acknowledge source revisions. Actual entry reviews set lastVerified;
 // use acknowledge-freshness.mjs afterwards to record the reviewed fingerprint for the durable queue.
-// Fetched HTML is only parsed and hashed. It is never executed, and it never goes into the report.
+// Fetched HTML is only parsed and hashed. It is never executed and never goes into the report; the complete queue
+// (freshness-review.json) carries the current price lines of changed sources as plain text for the reviewer.
 import fs from "node:fs";
 import path from "node:path";
 
 import { readEntries, selectEntries } from "./lib/entries.mjs";
-import { compareRuns, renderReport, reviewQueue } from "./lib/freshness.mjs";
+import { compareRuns, missingBodyFigures, renderReport, reviewQueue } from "./lib/freshness.mjs";
 import { scanSources, trackedSourceUrls } from "./lib/scan-sources.mjs";
 
 const argv = process.argv.slice(2);
@@ -60,18 +63,14 @@ const entries = readEntries();
 const lastVerifiedById = Object.fromEntries(entries.map((entry) => [entry.id, asDate(entry.data.lastVerified)]));
 const policyFile = path.resolve("docs/reviews/source-review-policy.json");
 const policy = fs.existsSync(policyFile) ? JSON.parse(fs.readFileSync(policyFile, "utf8")) : {};
-const queue = reviewQueue(run, lastVerifiedById, policy);
+// An ended entry describes an offer that is gone, so its numbers need not appear on the current pages.
+const bodies = Object.fromEntries(entries.filter((entry) => entry.data.status !== "ended").map((entry) => [entry.id, entry.body]));
+const missingFigures = missingBodyFigures(results, bodies, policy.browserSources);
+const queue = reviewQueue(run, lastVerifiedById, policy, { missingFigures });
 const titles = Object.fromEntries(entries.map((e) => [e.id, String(e.data.title ?? e.id)]));
-const urls = Object.fromEntries(results.map((r) => [r.id, r.url]));
 fs.mkdirSync(path.dirname(reportFile), { recursive: true });
 fs.mkdirSync(path.dirname(reviewFile), { recursive: true });
-fs.writeFileSync(reportFile, renderReport({ ...run,
-  pending: queue.filter((entry) => entry.reason === "unreviewed-change").map((entry) => entry.id),
-  notFound: queue.filter((entry) => entry.reason === "source-not-found").map((entry) => entry.id),
-  partial: queue.filter((entry) => entry.sourceIssues?.length && run.next[entry.id].state === "ok").map((entry) => entry.id),
-  rendered: queue.filter((entry) => entry.reason === "rendered-source-review").map((entry) => entry.id),
-  overdue: queue.filter((entry) => entry.reason === "overdue-review").map((entry) => entry.id),
-}, { date: now.slice(0, 10), titles, urls, sourceIssues: Object.fromEntries(queue.map(({ id, sourceIssues }) => [id, sourceIssues])) }));
+fs.writeFileSync(reportFile, renderReport(queue, { date: now.slice(0, 10), titles, counts: run.counts }));
 fs.writeFileSync(reviewFile, `${JSON.stringify({ checkedAt: now, entries: queue }, null, 2)}\n`);
 
 fs.mkdirSync(path.dirname(hashesFile), { recursive: true });

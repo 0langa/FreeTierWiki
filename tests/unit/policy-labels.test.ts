@@ -27,6 +27,19 @@ describe("policy labels", () => {
     }
   });
 
+  it("labels an attempt in lists and keeps the previous confirmation in the facts box", () => {
+    const entry = makeEntry({ lastVerified: "2026-12-07", lastCheckAttempt: "2026-12-19" });
+    const item = toListItem(entry, new Date("2026-12-19T12:00:00Z"));
+    const list = renderToStaticMarkup(createElement(EntryList, { items: [item] }));
+    const detail = renderToStaticMarkup(createElement(FactsLabel, { entry, freshness: item.freshness }));
+    for (const html of [list, detail]) {
+      expect(html).toContain("19 Dec 2026");
+      expect(html).toContain("Unconfirmed");
+      expect(html).not.toContain("✓ 19 Dec 2026");
+    }
+    expect(detail).toContain("7 Dec 2026");
+  });
+
   it("shows unknown card and cap policies without claiming yes, no, hard or soft", () => {
     expect(renderToStaticMarkup(createElement(CardLabel, { card: "unknown" }))).toContain(">Not confirmed</span>");
     expect(renderToStaticMarkup(createElement(CapLabel, { cap: "unknown" }))).toContain(">Not confirmed</span>");
