@@ -53,10 +53,10 @@ bestFor:
 avoidIf:
   - need moderation beyond text and images
   - need ongoing on-premises deployment after April 2027
-  - need more than 5 requests per second on the free tier
+  - need a published throughput guarantee on the free tier
 productionReadiness: production-ready
-lastUpdated: 2026-11-23
-lastVerified: 2026-12-08
+lastUpdated: 2026-12-21
+lastVerified: 2026-12-21
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://azure.microsoft.com/en-us/products/ai-services/ai-content-safety'
@@ -84,9 +84,9 @@ You call it through a REST API or an SDK, and you can test it first in the Found
 
 The Free tier is called F0. It includes 5,000 text records per month and 5,000 images per month. The counts reset each month. You need an Azure subscription and a Content Safety resource in a supported region.
 
-The docs also set a query rate for the F0 tier. Most features allow 5 requests per second. The docs table shows groundedness detection as not available on F0, although the pricing page lists it under the Free tier's text features. That suits prototypes, not busy moderation workloads.
+The pricing page lists Prompt Shields, protected-material detection and groundedness detection among the Free tier's text features. The current overview does not publish per-tier query rates. Confirm your resource's throughput allowance before relying on Free for busy moderation workloads.
 
-The paid S0 tier has higher rate limits. The Central US USD table lists $0.38 per 1,000 text records and $0.75 per 1,000 images. On S0, one text record is up to 1,000 Unicode code points, rounded up per input; a 7,500-character input uses eight records.
+The paid S0 tier charges for text records and images. The Central US USD table lists $0.38 per 1,000 text records and $0.75 per 1,000 images. On S0, one text record is up to 1,000 Unicode code points, rounded up per input; a 7,500-character input uses eight records.
 
 ## When you hit a limit
 
@@ -96,7 +96,7 @@ Moving to S0 is a separate step that you take on purpose. You will not be moved 
 
 ## Gotchas
 
-- F0 text and image moderation has a 5-requests-per-second limit, even before you reach the monthly count.
+- The monthly free count does not establish a throughput guarantee; the current overview does not publish per-tier request rates.
 - Groundedness detection works with English only. It retires on April 30, 2027 alongside Analyze Multimodal, custom categories (rapid), connected/disconnected Content Safety containers, and the embedded SDK.
 - The lifecycle policy describes conditional 90-day deprecation after a compatible replacement, rather than promising every old API retires automatically. Watch the What's new page.
 

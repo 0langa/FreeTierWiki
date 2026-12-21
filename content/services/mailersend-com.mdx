@@ -14,10 +14,11 @@ tags:
   - password reset email
 freeTierDetails:
   summary: >-
-    Free plan includes 500 emails per month, 1 domain, and 100 daily API
+    Free plan includes 500 emails per month, at most 100 per day, 1 domain, and 100 daily API
     requests. MailerSend asks for a credit card to prevent abuse.
   limits:
     - '500 emails/month'
+    - 100 emails/day
     - 1 domain
     - 100 API requests/day
     - 1 user (plus 1 accountant)
@@ -33,7 +34,7 @@ freeTierDetails:
   hasHardCap: true
   overageRisk: low
   billingRiskNotes:
-    - Sending above 500 emails/month needs an upgrade to a paid plan
+    - Sending pauses at 500 emails/month until the next period; Free allows no extra usage
 quickstartSteps:
   - Sign up for MailerSend and start with the 14-day Professional trial. You can test with the trial domain before adding your own.
   - Wait for your account to be approved.
@@ -57,14 +58,15 @@ avoidIf:
   - more than 500 emails a month
   - several domains on the free plan
 productionReadiness: production-light
-lastUpdated: 2026-11-23
-lastVerified: 2026-12-08
+lastUpdated: 2026-12-21
+lastVerified: 2026-12-21
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://www.mailersend.com'
 docsUrl: 'https://developers.mailersend.com/'
 sourceUrls:
   - 'https://www.mailersend.com/pricing'
+  - 'https://www.mailersend.com/help/plans-features-and-limits'
   - 'https://developers.mailersend.com/general.html'
   - 'https://developers.mailersend.com/api/v1/email.html'
 pricingUrl: 'https://www.mailersend.com/pricing'
@@ -77,22 +79,22 @@ changes:
     kind: changed
     note: "Distinguished Free email activity retention from API request logs; compared 500-email grant, mandatory card, trial fallback and API quota enforcement."
 answer: >-
-  MailerSend.com Free requires a credit card and account approval, includes 500 emails a month and 1 domain, and blocks API requests after 100 per day until midnight UTC or an upgrade.
+  MailerSend.com Free requires a credit card and account approval, includes 500 emails a month with a 100-email daily cap and 1 domain, and pauses sending at the allowance with no extra usage.
 
 ---
 You send mail through the REST API, an SDK, or the SMTP relay, and you design templates in the dashboard. It suits developers who want app emails to leave from their own domain.
 
 ## What the free plan gives you
 
-The Free plan is for occasional email testing and sending. It includes 500 emails a month, the email API and SMTP relay, and the drag and drop email builder. Per account you get 1 template, 1 domain, 1 user plus 1 accountant, 1 API token, and 1 webhook.
+The Free plan is for occasional email testing and sending. It includes 500 emails a month, at most 100 emails a day, the email API and SMTP relay, and the drag and drop email builder. Per account you get 1 template, 1 domain, 1 user plus 1 accountant, 1 API token, and 1 webhook.
 
 The API quota on Free is 100 requests per day, and the pricing table shows 1 day of email activity retention. Every new account also gets a 14-day trial of the Professional plan. When the trial ends, MailerSend moves you to the Free plan and does not charge you.
 
 ## When you hit a limit
 
-The free plan has hard limits. When you reach the daily API quota, requests fail until the quota resets at midnight UTC. When the account uses up the emails included in its plan, the API docs say to upgrade the plan to send more. The pricing page says the count of emails sent resets every 30 days.
+The free plan has hard limits. When you reach the daily API quota, requests fail until midnight UTC. The help center separately limits sending to 100 emails daily. At 500 emails, sending pauses until the next 30-day usage period; Free allows no extra usage. Upgrade to send more.
 
-To raise the limits, you upgrade to the Hobby, Starter, or Professional plan. Hobby starts at $7.00 per month. The rendered pricing calculator lists $6.30 per month when billed yearly ($75.60 a year), although the static page text still contains $5.60. MailerSend says it never charges you unless you choose to upgrade.
+To raise the limits, upgrade to Hobby, Starter, or Professional. Hobby costs $7.00 monthly or $6.30 per month billed yearly ($75.60 a year), confirmed by the help center despite $5.60 in static pricing text. MailerSend says it never charges you unless you choose to upgrade.
 
 ## Gotchas
 
@@ -110,7 +112,7 @@ To raise the limits, you upgrade to the Hobby, Starter, or Professional plan. Ho
 
 ### Is MailerSend free?
 
-Yes, within limits. The Free plan includes 500 emails a month and one domain, and it is meant for occasional testing and sending.
+Yes, within limits. The Free plan includes 500 emails a month, at most 100 daily, and one domain, and it is meant for occasional testing and sending.
 
 ### Does MailerSend need a credit card for the free plan?
 
@@ -118,4 +120,4 @@ Yes. MailerSend asks for card details on the Free plan to prevent abuse, and say
 
 ### What happens if I go over the MailerSend free limit?
 
-Requests fail once you pass the daily API quota, which resets at midnight UTC. You upgrade to a paid plan to get higher limits.
+Requests fail at the daily API quota until midnight UTC. Sending is separately limited to 100 emails daily and pauses at 500 emails until the next usage period. Free allows no extra usage.
