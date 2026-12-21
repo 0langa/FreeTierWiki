@@ -66,7 +66,15 @@ test.describe("without JavaScript", () => {
         linkedEntries.add(match[1]);
       }
     }
-    expect(paths.filter((url) => /^\/(services|tools)\//.test(url) && !linkedEntries.has(url))).toEqual([]);
+    // Hidden providers keep their sitemap URLs. Only the "Currently unreachable" list
+    // should account for entry pages that cannot be reached through a category.
+    await page.goto("/ended-offers/");
+    await expect(page.getByRole("heading", { level: 1, name: "Ended offers" })).toBeVisible();
+    const unreachable = await page.getByRole("list", { name: "Currently unreachable" }).getByRole("link").evaluateAll(
+      (links) => links.map((link) => link.getAttribute("href")),
+    );
+    const missing = paths.filter((url) => /^\/(services|tools)\//.test(url) && !linkedEntries.has(url));
+    expect(missing.sort()).toEqual(unreachable.sort());
   });
 });
 
