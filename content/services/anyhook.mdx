@@ -48,8 +48,8 @@ avoidIf:
   - large webhook payloads
   - high-volume event delivery
 productionReadiness: side-project
-lastVerified: 2026-12-08
-lastUpdated: 2026-11-23
+lastVerified: 2026-12-21
+lastUpdated: 2026-12-21
 popularityScore: 3
 usefulnessScore: 7
 officialUrl: 'https://anyhook.net/'
@@ -73,7 +73,7 @@ AnyHook sits between a webhook sender and your own receiver. For example, you ca
 
 ## What the free plan gives you
 
-The plan covers one app with up to three destinations and keeps events for three days. The monthly delivery allowance is 10,000 events. Monthly usage counts each destination and each started 64 KB of body and headers. The daily cap counts accepted inbound requests once, regardless of fan-out. You can leave a destination blank to inspect incoming events before connecting a receiver.
+The plan covers one app with up to three destinations and keeps events for three days. The monthly delivery allowance is 10,000 events. Monthly usage counts each destination and each started 64 KB of body and headers. The daily cap counts accepted inbound requests once, regardless of fan-out. You can leave the app's server URL blank so it logs incoming events without forwarding them, then add destinations later.
 
 The event log records delivery outcome, response status, and attempts. The free payload limit is 512 KB. The service can check sender signatures when you configure a supported source and provide its signing secret. Keep the event history window in mind when deciding how quickly someone needs to investigate a failed delivery.
 
@@ -87,7 +87,7 @@ Free permits 3 delivery attempts, 100 daily replays, 300 API/MCP units per UTC d
 
 - Fan-out spends event quota per destination, so adding a second receiver can use the allowance twice as fast.
 - The daily cap can reject events even if most of the monthly allowance is still available. A rejected event needs the sender to try again. Free events expire from the log after three days. Replay them while they are still retained.
-- Retries preserve the sender's original timestamp, so timestamp-sensitive sender signatures may expire; the docs recommend verifying AnyHook-Signature for these deliveries.
+- Retries and replays keep the sender's original timestamp unless the app holds that sender's signing secret. Without the secret, check AnyHook-Signature, because timestamp-sensitive sender signatures may be refused.
 
 ## Alternatives in this atlas
 

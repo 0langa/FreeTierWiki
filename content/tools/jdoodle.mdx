@@ -31,7 +31,7 @@ freeTierDetails:
   resetPeriod: daily
   requiresCard: false
   freeTierType: always-free
-  hasHardCap: unknown
+  hasHardCap: true
   overageRisk: none
   billingRiskNotes:
     - The pricing page says the free plan is not a trial, does not expire, and does not need a card
@@ -52,8 +52,8 @@ avoidIf:
   - you need more than 20 API runs a day for free
   - your code needs internet access through the API
 productionReadiness: side-project
-lastUpdated: 2026-12-14
-lastVerified: 2026-12-08
+lastUpdated: 2026-12-21
+lastVerified: 2026-12-21
 popularityScore: 5
 usefulnessScore: 7
 officialUrl: 'https://www.jdoodle.com'
@@ -61,8 +61,12 @@ docsUrl: 'https://www.jdoodle.com/docs'
 sourceUrls:
   - 'https://www.jdoodle.com/pricing'
   - 'https://www.jdoodle.com/pricing?tab=api'
+  - 'https://www.jdoodle.com/docs/api/credits'
 pricingUrl: 'https://www.jdoodle.com/pricing'
 changes:
+  - date: 2026-12-21
+    kind: changed
+    note: Added the documented HTTP 429 cutoff and qualified the reset-time discrepancy between pricing and the API credit guide.
   - date: 2026-11-23
     kind: changed
     note: Added project retention and save restrictions after downgrading.
@@ -73,7 +77,7 @@ changes:
     kind: new
     note: Added to the atlas.
 answer: >-
-  JDoodle's free IDE needs no card and includes 1,000 executions a day and 15 daily AI credits up to 30 a month, while the separate Compiler API gives 20 credits a day with no published cutoff response.
+  JDoodle's free IDE needs no card and includes 1,000 executions a day and 15 daily AI credits up to 30 a month, while the separate Compiler API gives 20 credits a day with a hard cap.
 
 ---
 
@@ -87,7 +91,7 @@ The Compiler API is a separate subscription. Its Free tier gives 20 credits a da
 
 ## When you hit a limit
 
-API credit counts reset at midnight UTC. A WebSocket connection, uploading a multi-file project, and giving code internet access each add one credit, though the free tier has no internet access. The pricing page does not say exactly what an API call returns once the day's credits are gone.
+Daily reset times conflict: pricing says midnight UTC, while the API credit guide specifies 23:55 UTC. WebSocket connections, project uploads, and internet access each add one credit; Free excludes internet access. The API credit guide says further calls return HTTP 429 when credits run out, with nothing charged or queued.
 
 If you need more API runs, the Starter tier is $10 a month for 1,000 credits a day. Without signing in, the IDE allows a limited number of runs per session; signing up lifts that to 1,000 a day. After a downgrade, projects are not deleted, but an account above the lower plan limit keeps read access and must return below the limit to save new work.
 
@@ -110,7 +114,7 @@ Yes. The free plan gives 1,000 code executions per day in the IDE, and the Compi
 
 ### How many free JDoodle API calls do I get?
 
-20 credits a day on the free tier. Each code run costs one credit, and counts reset at midnight UTC.
+20 credits a day on the free tier. Each code run costs one credit. Pricing says midnight UTC for the daily reset, while the credit guide specifies 23:55 UTC.
 
 ### Do I need a credit card for JDoodle?
 

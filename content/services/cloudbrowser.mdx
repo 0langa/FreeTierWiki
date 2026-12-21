@@ -11,9 +11,10 @@ tags:
   - playwright
   - chrome devtools protocol
 freeTierDetails:
-  summary: The no-card Free plan provides 1 browser-hour per UTC month and 1 running browser at a time. The browser pauses when the allowance is used.
+  summary: The no-card Free plan provides 1 browser-hour per UTC month, capped at 10 minutes per UTC day (20 on your first day), and 1 running browser at a time. The browser pauses when an allowance is used.
   limits:
     - 1 browser-hour per UTC calendar month
+    - Daily cap of 20 minutes on your first UTC day, then 10 minutes per UTC day
     - 1 running browser at a time
     - Persistent Chrome profile, CDP access, and live view
   caveats:
@@ -38,7 +39,7 @@ whenToUse: >-
   a remote Chrome profile or you want to watch the session.
 whenNotToUse: >-
   Use another plan if tasks routinely need more than one browser-hour a
-  month, several concurrent browsers, or guaranteed in-memory state across
+  month or ten minutes a day, several concurrent browsers, or guaranteed in-memory state across
   restarts.
 bestFor:
   - short automation runs
@@ -49,8 +50,8 @@ avoidIf:
   - long unattended runs
   - browser time bundled with model usage
 productionReadiness: prototype
-lastVerified: 2026-12-07
-lastUpdated: 2026-11-30
+lastVerified: 2026-12-21
+lastUpdated: 2026-12-21
 popularityScore: 3
 usefulnessScore: 7
 officialUrl: 'https://cloudbrowser.tv/'
@@ -60,28 +61,31 @@ sourceUrls:
   - "https://cloudbrowser.tv/pricing"
   - "https://cloudbrowser.tv/docs"
   - "https://cloudbrowser.tv/docs/billing"
-status: active
+status: changed
 changes:
+  - date: 2026-12-21
+    kind: changed
+    note: "Catalog correction: Free also has a daily time cap of 20 minutes on the first UTC day, then 10 minutes per UTC day."
   - date: 2026-11-16
     kind: new
     note: Added the persistent Chrome service at cloudbrowser.tv with a monthly runtime hard cap.
 answer: >-
-  Cloudbrowser gives a verified account one free Chrome browser-hour per
-  UTC month, with no card, and automatically pauses the browser at the
-  limit without charging overage.
+  Cloudbrowser offers one free browser-hour per UTC month without a card,
+  with a daily cap of 20 minutes on the first UTC day and 10 minutes thereafter,
+  pausing sessions at either limit without overage charges.
 
 ---
 Cloudbrowser runs Chrome remotely and gives you a live view or a Chrome DevTools Protocol connection. A tool such as Playwright can attach to the browser to run a task. The profile can keep cookies and other saved state between runs so you can return to a site without setting everything up again.
 
 ## What the free plan gives you
 
-Free covers one browser-hour per UTC calendar month and allows one running browser at a time. It includes a persistent Chrome profile, CDP access, and the live viewer. You can create a browser after verifying your email and use the console to issue connection links for your automation tool or live view.
+Free covers one browser-hour per UTC calendar month, capped at 20 minutes on your first UTC day and 10 minutes per UTC day after that, and allows one running browser at a time. It includes a persistent Chrome profile, CDP access, and the live viewer. You can create a browser after verifying your email and use the console to issue connection links for your automation tool or live view.
 
 Running time counts while Chrome is active, even if you close the viewer. Pausing stops the runtime meter and retains the profile. By default, the service also auto-pauses after five minutes without connected agents or live-view streams; this setting is configurable. An ordinary resume starts Chrome again, so do not count on an unsaved form or other in-memory state surviving.
 
 ## When you hit a limit
 
-The service automatically pauses running browsers once the free hour is gone. You can wait until the next UTC calendar month or choose a paid plan. The Free plan has no overage charge. Under a paid plan, extra running time can be billed after the included hours. Look at Usage in the console to see how much free time a task used.
+The service automatically pauses running browsers once the free hour or the daily cap is used. The daily cap resets at 00:00 UTC each day and the monthly hour resets at the start of each UTC month. You can wait for the reset or choose a paid plan. The Free plan has no overage charge. Under a paid plan, extra running time can be billed after the included hours. Look at Usage in the console to see how much free time a task used.
 
 ## Gotchas
 
@@ -98,11 +102,11 @@ The service automatically pauses running browsers once the free hour is gone. Yo
 
 ### Is Cloudbrowser free without a card?
 
-Yes. Free includes one hour per UTC month without a payment card.
+Yes. Free includes one hour per UTC month, with a daily cap, without a payment card.
 
 ### What happens when the free browser-hour runs out?
 
-The running browser pauses automatically. Wait for the monthly reset or upgrade to resume.
+The running browser pauses automatically. Wait for the daily or monthly reset or upgrade to resume.
 
 ### Does closing the browser viewer preserve my free minutes?
 

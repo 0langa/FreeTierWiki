@@ -21,7 +21,8 @@ freeTierDetails:
     - Shared multi-tenant broker with a single virtual host
     - 'Little Lemur (RabbitMQ): 20 connections, 100 queues, 10,000 queued messages, 1,000,000 messages/month'
     - 'Loyal Lemming (LavinMQ): 40 connections, 200 queues, 20,000 queued messages, 2,000,000 messages/month'
-    - 200 channels and 200 consumers per channel on shared plans
+    - 200 channels per connection and 200 consumers per channel on shared plans
+    - Up to 49 free instances; accounts with a paid instance may have up to 650
   caveats:
     - Free instances with no message published or consumed for two months are deleted after a warning email
     - Little Lemur removes queues that stay idle for 28 days
@@ -63,17 +64,18 @@ changes:
   - date: 2026-10-09
     kind: changed
     note: The plans page now lists a second free shared plan, Loyal Lemming on LavinMQ, and says unused free instances are deleted after two months.
-lastUpdated: 2026-11-30
-lastVerified: 2026-12-08
+lastUpdated: 2026-12-21
+lastVerified: 2026-12-21
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://www.cloudamqp.com/'
 docsUrl: 'https://www.cloudamqp.com/docs/index.html'
-pricingUrl: 'https://www.cloudamqp.com/plans.html'
+pricingUrl: 'https://www.cloudamqp.com/plans/'
 sourceUrls:
   - 'https://www.cloudamqp.com/legal/terms-of-service/#fees-and-payment'
-  - 'https://www.cloudamqp.com/plans.html'
+  - 'https://www.cloudamqp.com/plans/'
   - 'https://www.cloudamqp.com/docs/index.html'
+  - 'https://www.cloudamqp.com/docs/faq/'
 answer: >-
   CloudAMQP's free tier is two shared plans, Little Lemur at 1,000,000 messages a month and Loyal Lemming at 2,000,000, with no card, and instances idle for two months are deleted.
 
@@ -84,13 +86,13 @@ You manage instances in the CloudAMQP console. Your apps connect over AMQP, MQTT
 
 CloudAMQP has two free shared plans, and you can use them for as long as you like without a credit card. Little Lemur runs a shared RabbitMQ broker. It allows 20 connections, 100 queues, 10,000 queued messages, and 1 M messages per month.
 
-Loyal Lemming runs a shared LavinMQ broker. It allows 40 connections, 200 queues, 20,000 queued messages, and 2 M messages per month. Both give you a single virtual host. Shared plans have a channel limit of 200 and at most 200 consumers per channel.
+Loyal Lemming runs a shared LavinMQ broker. It allows 40 connections, 200 queues, 20,000 queued messages, and 2 M messages per month. Both give you a single virtual host. Shared plans allow 200 channels per connection and 200 consumers per channel. You can have up to 49 free instances, or 650 with a paid instance.
 
 ## When you hit a limit
 
-Monthly-message and connection exhaustion are undocumented; queue counts and queued messages are listed as maximums. Free requires no billing details, but general transfer fair use is tied to 30% of team spend and possible charges after a 30-day remedy period. Its application to zero-spend accounts is unclear. Terms require purchasing resources for over-limit use, so no-card signup does not guarantee every charge is excluded.
+Published and consumed messages each count toward the monthly quota, which resets on the first. The FAQ describes accounts blocked by the message limit; at maximum connections, new connections are refused while existing ones remain. Warnings arrive at 70% and 100% usage.
 
-Little Lemur queues idle for 28 days may be removed. Free instances without a published or consumed message for two months are deleted after an email warning. Growth requires a paid shared plan or dedicated broker.
+Free needs no billing details, but transfer fair use permits charges after a 30-day remedy period, based on 30% of team spend; application to zero-spend accounts is unclear. Terms require buying resources for over-limit use. Little Lemur queues idle 28 days may disappear; free instances idle two months are deleted after email warning. Upgrade for more capacity.
 
 ## Gotchas
 
