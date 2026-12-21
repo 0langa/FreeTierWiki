@@ -16,19 +16,17 @@ tags:
   - document intelligence
 freeTierDetails:
   summary: >-
-    Free (F0) tier includes 500 pages per month across Read, Layout, prebuilt models, and custom
-    classification/extraction.
+    Free (F0) tier lets you test all Document Intelligence features. Microsoft's free-services list also
+    shows 500 pages on the S0 tier for 12 months for new customers. No current page states a monthly F0 page allowance.
   limits:
     - >-
-      500 pages/month, shared across Read, Layout, and prebuilt models (invoice, receipt, ID, tax
-      forms, contract, and more)
-    - Custom document classification and extraction included
+      Free (F0) tier to test all features; no monthly page allowance is stated on the pricing or quota pages
+    - 500 pages on the S0 tier, free for 12 months for new Azure customers (Microsoft free-services list)
     - Analyze response limited to the first 2 pages of a request
     - Max document size 4 MB; 1 analyze request per second
   caveats:
-    - "Enforcement of the listed free allowance is not confirmed in the cited public sources"
-    - Premium features and the Query Meter are not included on the F0 tier
-    - Moving past 500 pages/month requires the paid S0 tier
+    - "A monthly F0 page allowance is not stated in the cited public sources"
+    - Moving past the F0 limits requires the paid S0 tier
     - 'Training a custom template model is free; neural model training includes 10 free hours per month'
   resetPeriod: monthly
   requiresCard: true
@@ -45,7 +43,7 @@ quickstartSteps:
   - Send a PDF or image to the prebuilt Layout or Read model and read the extracted result.
 whenToUse: >-
   Use when you need to extract text and fields from invoices, receipts, or forms, and your test
-  volume stays under 500 pages a month.
+  volume is small.
 whenNotToUse: >-
   Avoid if you need offline processing, files larger than 4 MB, or full multi-page results on
   the free tier. The free tier returns only the first 2 pages per request.
@@ -59,8 +57,8 @@ avoidIf:
   - need results for every page of long files on the free tier
   - handle sensitive documents with strict residency rules
 productionReadiness: production-ready
-lastUpdated: 2026-11-23
-lastVerified: 2026-12-08
+lastUpdated: 2026-12-21
+lastVerified: 2026-12-21
 popularityScore: 7
 usefulnessScore: 8
 officialUrl: 'https://azure.microsoft.com/en-us/pricing/details/document-intelligence/'
@@ -73,7 +71,12 @@ sourceUrls:
   - >-
     https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/quickstarts/get-started-sdks-rest-api
   - 'https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account'
+  - 'https://azure.microsoft.com/en-in/pricing/free-services/'
+status: changed
 changes:
+  - date: 2026-12-21
+    kind: changed
+    note: "Catalog correction: no official page states a monthly 500-page F0 allowance; the free-services list shows 500 pages on S0 for 12 months."
   - date: 2026-10-21
     kind: changed
     note: "Scoped F0 provisioning to Document Intelligence and clarified the monthly neural-training allowance."
@@ -81,20 +84,20 @@ changes:
     kind: changed
     note: Aligned limit enforcement flags with the scope and uncertainty of the cited policy evidence.
 answer: >-
-  Azure AI Document Intelligence needs a card for the Azure subscription, and its F0 tier covers 500 pages a month with analysis limited to the first two pages of each request.
+  Azure AI Document Intelligence needs a card for the Azure subscription, and its F0 tier is for testing and limits analysis to the first two pages of each request, with no monthly page allowance stated.
 
 ---
 You call it through the REST API, a client SDK, or Document Intelligence Studio. It suits developers who automate invoices, receipts, and forms.
 
 ## What the free plan gives you
 
-F0 pools 500 monthly pages across Read, Layout, prebuilt invoice/receipt/ID/tax/insurance/contract models and custom models. Template training is free; v4.0 neural training includes 10 hours monthly, then $3/hour. Although general documentation calls all custom training free, its version-specific table and pricing FAQ distinguish neural training.
+Document Intelligence has a free tier (F0) for testing all its features. No pricing or quota page states a monthly page allowance for F0. Microsoft's free-services list shows 500 pages on the S0 tier, free for 12 months for new Azure customers. Template training is free; v4.0 neural training includes 10 hours monthly, then $3/hour. Although general documentation calls all custom training free, its version-specific table and pricing FAQ distinguish neural training.
 
 F0 allows 1 analyze request/second, 4 MB documents, and analysis of only the first 2 pages per request. You can create 500 template and 100 neural models. PDF pages and TIFF images count individually; each Excel worksheet or PowerPoint slide counts as one page. Word and HTML instead count rounded-up blocks of 3,000 characters, irrespective of visual layout.
 
 ## When you hit a limit
 
-The pricing page does not say what happens after 500 pages. The footnote says the free tier does not support premium features and does not include the Query Meter. The paid S0 tier raises the limits, for example to 2,000 pages per analysis and 500 MB per document. In USD for West US 2, the pricing page lists S0 Read at $1.50 per 1,000 pages for the first 1 million pages and the prebuilt models at $10 per 1,000 pages.
+The pricing page does not say what happens when you pass the free amount. The paid S0 tier raises the limits, for example to 2,000 pages per analysis and 500 MB per document. In USD for West US 2, the pricing page lists S0 Read at $1.50 per 1,000 pages for the first 1 million pages and the prebuilt models at $10 per 1,000 pages.
 
 Free usage and paid usage are separate tiers, so you must pick S0 on purpose. Nothing on the pages says F0 moves up on its own.
 
@@ -114,7 +117,7 @@ Free usage and paid usage are separate tiers, so you must pick S0 on purpose. No
 
 ### Is Azure AI Document Intelligence free?
 
-Partly. The F0 tier gives you 500 pages per month across Read, Layout, prebuilt, and custom models. Training a custom template model is free, and neural model training includes 10 free hours per month.
+Partly. The F0 tier lets you test all features, but no current page states a monthly page allowance, and new Azure customers get 500 pages on the S0 tier free for 12 months. Training a custom template model is free, and neural model training includes 10 free hours per month.
 
 ### What is the page limit per document on the free tier?
 

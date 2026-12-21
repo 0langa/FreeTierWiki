@@ -24,7 +24,7 @@ freeTierDetails:
     - No-card sandbox storage is a lifetime 10 GiB grant, not restored by deletion
     - Sandbox tables, views and partitions expire after 60 days; no streaming, DML or Data Transfer Service
     - Each query is billed for at least 10 MB per table it references
-    - Pricing applies per account, not per project
+    - Pricing applies per billing account, not per project
   resetPeriod: monthly
   requiresCard: false
   freeTierType: always-free
@@ -50,8 +50,8 @@ avoidIf:
   - transactional app databases
   - frequent full scans of large tables
 productionReadiness: production-ready
-lastUpdated: 2026-11-23
-lastVerified: 2026-12-14
+lastUpdated: 2026-12-21
+lastVerified: 2026-12-21
 popularityScore: 8
 usefulnessScore: 8
 officialUrl: 'https://cloud.google.com/bigquery'
@@ -69,7 +69,7 @@ changes:
     kind: new
     note: Added to the atlas.
 answer: >-
-  BigQuery's no-card sandbox gives a lifetime 10 GiB of storage and 1 TiB of queries a month with 60-day table expiry, and with billing attached queries past 1 TiB are billed without an automatic spending cap.
+  BigQuery's no-card sandbox gives a lifetime 10 GiB of storage and 1 TiB of queries a month with 60-day table expiry, and with billing attached queries past 1 TiB are billed per TiB scanned unless you set cost controls.
 
 ---
 
@@ -85,7 +85,7 @@ Batch loading through the shared slot pool has no processing charge, although qu
 
 The no-card sandbox has fixed limits and excludes streaming, DML and Data Transfer Service. Enabling billing removes those restrictions and bills excess: for example, $6.25/TiB of on-demand queries after the first monthly 1 TiB.
 
-Processing rounds up to MB, with a 10 MB minimum per referenced table and per query. Cancelling a running query may still incur its full cost. Pricing applies across accounts, so projects share free allowances.
+Processing rounds up to MB, with a 10 MB minimum per referenced table and per query. Cancelling a running query may still incur its full cost. Pricing applies per billing account, not per project.
 
 User/project custom cost controls and maximum bytes billed can cap query costs. Explicitly review default expiration settings when upgrading; enabling billing does not replace that review.
 

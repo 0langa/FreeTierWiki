@@ -22,7 +22,7 @@ freeTierDetails:
     - 1 GB of RAM
     - 4 GB of disk
     - About 1 M vectors of 768 dimensions
-    - Free cloud inference on all Qdrant-hosted models
+    - Free cloud inference on selected Qdrant-hosted models
   caveats:
     - Qdrant suspends an unused free cluster after 1 week and deletes it after 4 weeks of inactivity
     - No high availability and no dedicated resources
@@ -30,12 +30,13 @@ freeTierDetails:
     - Version upgrades happen with downtime
     - Limited choice of cloud providers and regions
   resetPeriod: none
-  requiresCard: unknown
+  requiresCard: true
   freeTierType: always-free
   hasHardCap: true
-  overageRisk: none
+  overageRisk: low
 quickstartSteps:
   - Register for a Qdrant Cloud account with your email, Google, or GitHub.
+  - On the Billing Details screen, add a credit card to create a free cluster. You will not be charged.
   - Under Create a Free Cluster, enter a name, pick a cloud provider and region, and click Create Free Cluster.
   - Copy the API key when asked. Qdrant does not show it again.
   - Install a client, for example `pip install qdrant-client` or `npm install @qdrant/js-client-rest`.
@@ -55,8 +56,8 @@ avoidIf:
   - projects left idle for weeks
   - need SQL queries
 productionReadiness: prototype
-lastUpdated: 2026-12-14
-lastVerified: 2026-12-14
+lastUpdated: 2026-12-21
+lastVerified: 2026-12-21
 popularityScore: 7
 usefulnessScore: 8
 officialUrl: 'https://qdrant.tech/'
@@ -66,15 +67,20 @@ sourceUrls:
   - 'https://qdrant.tech/documentation/cloud/create-cluster/'
   - 'https://qdrant.tech/documentation/quickstart-cloud/'
 pricingUrl: 'https://qdrant.tech/pricing/'
+status: changed
+changes:
+  - date: 2026-12-21
+    kind: changed
+    note: "Catalog correction: the free cluster requires a credit card on file (no charge), and free cloud inference covers selected models, not all."
 answer: >-
-  Qdrant's free cluster is 0.5 vCPU, 1 GB of RAM, and 4 GB of disk, the card rule is not stated, and Qdrant suspends it after 1 idle week, then deletes it after 4 weeks.
+  Qdrant's free cluster is 0.5 vCPU, 1 GB of RAM, and 4 GB of disk, it needs a credit card on file without charge, and Qdrant suspends it after 1 idle week, then deletes it after 4 weeks.
 
 ---
 You create the cluster in the Qdrant Cloud Console and talk to it through official clients for Python, Rust, Node.js, Java, .NET, and Go, or the REST and gRPC APIs. It suits developers who want a hosted vector store for an AI feature.
 
 ## What the free plan gives you
 
-The free tier is a single node with 0.5 vCPU, 1 GB of RAM, and 4 GB of disk. Qdrant does not state a card rule for the free tier, but its create-cluster page lists providing billing information as a prerequisite before creating a cluster. Qdrant says this setup serves about 1 M vectors of 768 dimensions. Cloud inference on all Qdrant-hosted models is free, so you can embed text without a separate embedding service.
+The free tier is a single node with 0.5 vCPU, 1 GB of RAM, and 4 GB of disk. Qdrant asks for a credit card on the Billing Details screen before you create a free cluster, and says you will not be charged. Qdrant says this setup serves about 1 M vectors of 768 dimensions. Cloud inference on selected Qdrant-hosted models is free, including the sentence-transformers/all-MiniLM-L6-v2 model on every cluster, so you can embed text without a separate embedding service. All models are free on Standard.
 
 Basic monitoring, basic log access, and basic alerting come with it. The pricing table lists Community support for the free tier, while the create-cluster page says Standard Support. The choice of cloud providers and regions is limited. The cluster has no dedicated resources.
 
@@ -100,7 +106,7 @@ Idle time is the limit you can hit sooner. Qdrant suspends an unused free cluste
 
 ### Is Qdrant free?
 
-Yes. Qdrant Cloud has a free tier with a single-node cluster of 0.5 vCPU, 1 GB of RAM, and 4 GB of disk. Qdrant does not state a card rule, and the create-cluster page asks for billing information first.
+Yes. Qdrant Cloud has a free tier with a single-node cluster of 0.5 vCPU, 1 GB of RAM, and 4 GB of disk. Qdrant asks for a credit card before you create a free cluster, and says you will not be charged.
 
 ### What happens when I outgrow the Qdrant free tier?
 

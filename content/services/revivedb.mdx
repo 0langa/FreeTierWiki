@@ -12,15 +12,15 @@ tags:
   - postgresql
   - disaster recovery
 freeTierDetails:
-  summary: Get weekly backups for one personal Supabase project, with 1 GB of combined database and Supabase Storage data and the latest 3 recovery points kept. No credit card is required.
+  summary: Get weekly backups for one personal Supabase project, with 1 GB of combined database and Supabase Storage data and the latest 7 backups kept. No credit card is required.
   limits:
     - 1 personal Supabase project and 1 person
     - 1 GB combined database and Supabase Storage, measured at the latest backup
     - Retained recovery points do not count toward the data limit
-    - Weekly backups and the latest 3 recovery points
+    - Weekly backups and the latest 7 backups retained
   caveats:
-    - Supabase may count backup reads toward your project's outbound traffic
-    - Free is for personal projects; a business project serving customers needs Pro or Team
+    - ReviveDB adds no Supabase charges of its own; check your Supabase plan for outbound traffic
+    - Free is for personal use
     - The free backup schedule is weekly
     - Verify supported project components before relying on a restore
   resetPeriod: none
@@ -30,7 +30,7 @@ freeTierDetails:
   overageRisk: low
   billingRiskNotes:
     - ReviveDB skips backups that would exceed the plan limit and sends a notification. It does not charge overage.
-    - Supabase may meter egress separately under your Supabase plan.
+    - ReviveDB adds no Supabase charges of its own; check your Supabase plan for outbound traffic.
 quickstartSteps:
   - Create a free ReviveDB account.
   - Authorize the Supabase connection and select one project you control.
@@ -51,8 +51,8 @@ avoidIf:
   - large Supabase Storage buckets
   - backing up unrelated Postgres hosts
 productionReadiness: side-project
-lastVerified: 2026-12-19
-lastUpdated: 2026-12-19
+lastVerified: 2026-12-21
+lastUpdated: 2026-12-21
 popularityScore: 3
 usefulnessScore: 7
 officialUrl: 'https://revivedb.dev/'
@@ -78,21 +78,20 @@ changes:
     note: Added the weekly Supabase backup plan and its separate source egress caveat.
 answer: >-
   ReviveDB backs up one personal Supabase project weekly without a card, keeps the
-  latest three recovery points for up to 1 GB of combined data, and skips backups over quota while
-  Supabase may meter the traffic.
+  latest seven backups for up to 1 GB of combined data, and skips backups over quota without charging overage.
 
 ---
 ReviveDB stores recovery points outside Supabase. It captures the database and Auth data as well as Storage files and supported Edge Functions, then restores the database dump into an isolated instance so it can compare the result against the source inventory. This gives you a backup to inspect before you need to recover from it.
 
 ## What the free plan gives you
 
-The free plan covers one personal Supabase project and one person, with 1 GB of combined database and Supabase Storage data. The schedule is weekly and the latest three recovery points are retained. Storage defaults to the EU with a US option per project; backups and restore tests run in Europe. A business project serving customers requires Pro or Team.
+The free plan covers one personal Supabase project and one person, with 1 GB of combined database and Supabase Storage data. The schedule is weekly and the latest seven backups are retained. Storage defaults to the EU with a US option per project; backups and restore tests run in Europe. Free is for personal use.
 
 The data allowance is calculated from the source database and Storage file sizes measured at the latest backup. The retained recovery points themselves do not count toward this allowance. Pricing no longer lists a monthly processing meter. Every backup includes verification.
 
 ## When you hit a limit
 
-ReviveDB says it skips backups that would exceed the plan limits and sends a notification. There is no automatic overage on its side. Check when the most recent successful recovery point was created, especially after importing a large dataset or adding a Storage bucket. Supabase can count the data read by the backup as outbound traffic on the source project. Any cost for that traffic follows your Supabase plan.
+ReviveDB says it skips backups that would exceed the plan limits and sends a notification. There is no automatic overage on its side. Check when the most recent successful recovery point was created, especially after importing a large dataset or adding a Storage bucket. ReviveDB says it adds no Supabase charges of its own; check your Supabase plan for outbound traffic.
 
 ## Gotchas
 
@@ -110,7 +109,7 @@ ReviveDB says it skips backups that would exceed the plan limits and sends a not
 
 ### Is ReviveDB free?
 
-Yes. One eligible personal project gets weekly backups and three retained recovery points without a card.
+Yes. One eligible personal project gets weekly backups and seven retained backups without a card.
 
 ### What happens if my project outgrows the free plan?
 

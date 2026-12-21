@@ -15,17 +15,18 @@ tags:
   - rest api
   - stock research
 freeTierDetails:
-  summary: Free tier gives 15 requests/minute and 5,000 requests per month, with no credit card required.
+  summary: Free tier gives 10 requests/minute and 50 requests per month, with no credit card required.
   limits:
-    - 15 requests per minute
-    - 5,000 requests per UTC calendar month
+    - 10 requests per minute
+    - 50 requests per UTC calendar month
     - Every endpoint, including filings, insider trades, and 13F holdings
   caveats:
     - Company-system API use requires Business; showing data in your own product needs a data licence
     - Monthly limits are hard caps
     - The monthly quota is shared across API keys, interactive docs, and MCP
     - Interactive docs tokens are fixed at 10 requests per minute
-    - Pro ($49/month billed annually) raises limits to 60 requests per minute and 250,000 per month
+    - Pro ($15 a month, or $144 a year) raises limits to 60 requests per minute and 10,000 per month
+    - Free accounts made before December 21, 2026 keep their earlier limits until the provider gives 30 days' notice
   resetPeriod: monthly
   requiresCard: false
   freeTierType: always-free
@@ -44,7 +45,7 @@ whenToUse: >-
   Use it when you need SEC filing, insider trade, or 13F data for a prototype or a light finance
   tool.
 whenNotToUse: >-
-  Avoid it if you need more than 5,000 requests a month, a fast burst rate, or bulk historical
+  Avoid it if you need more than 50 requests a month, a fast burst rate, or bulk historical
   downloads for production trading systems.
 bestFor:
   - prototyping
@@ -57,8 +58,8 @@ avoidIf:
   - bulk historical data needs
   - need investment advice
 productionReadiness: prototype
-lastUpdated: 2026-11-23
-lastVerified: 2026-12-14
+lastUpdated: 2026-12-21
+lastVerified: 2026-12-21
 popularityScore: 5
 usefulnessScore: 6
 officialUrl: 'https://earningsfeed.com/api'
@@ -73,15 +74,18 @@ changes:
   - date: 2026-11-23
     kind: changed
     note: "Observed Pro at $49/month billed annually or $59 monthly, with existing subscribers grandfathered; provider does not state an effective date."
+  - date: 2026-12-21
+    kind: changed
+    note: "Catalog correction: Free is 10 requests per minute and 50 per month; Pro is $15 a month with 10,000 per month; Business is $49 a month."
 answer: >-
-  Earnings Feed's free tier allows 5,000 requests a month and 15 a minute with no credit card, a hard cap, and no overage, and the monthly quota is shared across API keys and docs.
+  Earnings Feed's free tier allows 50 requests a month and 10 a minute with no credit card, a hard cap, and no overage, and the monthly quota is shared across API keys and docs.
 
 ---
 You call Earnings Feed over HTTPS with a Bearer API key and get JSON back. No SDK is required. It suits developers and researchers who want SEC data without parsing EDGAR themselves.
 
 ## What the free plan gives you
 
-The Free plan allows 15 requests per minute and 5,000 requests per UTC calendar month. It costs $0 and needs no credit card or trial period. Every plan includes every endpoint, so Free can read filings, single filing details, insider transactions, 13F holdings, and company profiles.
+The Free plan allows 10 requests per minute and 50 requests per UTC calendar month. It costs $0 and needs no credit card or trial period. Every plan includes every endpoint, so Free can read filings, single filing details, insider transactions, 13F holdings, and company profiles.
 
 The data covers 10-K and 10-Q reports, 8-K events, Form 3, 4, and 5 insider trades, 13F holdings, and 13D and 13G ownership stakes. The site checks EDGAR every minute and says most filings arrive within minutes of SEC acceptance; it no longer publishes the earlier percentile timings.
 
@@ -91,12 +95,12 @@ The quota is shared across API keys, interactive docs, and MCP. Interactive docs
 
 Monthly limits are hard caps on every plan, and they reset at the start of each UTC calendar month. When you reach the monthly cap, the docs say not to retry in a loop. Wait for the UTC reset, upgrade, or contact support.
 
-The per-minute limit works differently. A minute-scoped 429 response includes a Retry-After header. Wait that long, add some jitter, and cap your retries. Responses include headers that show your minute and monthly usage, so you can track it in code. Pro is $49 per month billed annually and allows 60 requests per minute and 250,000 per month.
+The per-minute limit works differently. A minute-scoped 429 response includes a Retry-After header. Wait that long, add some jitter, and cap your retries. Responses include headers that show your minute and monthly usage, so you can track it in code. Pro is $15 a month, or $144 a year, and allows 60 requests per minute and 10,000 per month.
 
 ## Gotchas
 
-- The monthly cap is account-wide. Testing in the interactive docs or through MCP uses the same 5,000 requests as your app. Paid plans offer a separate 5-day card-required trial; the Free account needs no card.
-- Pro costs $59 per month or $49 per month billed annually ($588 a year). Existing subscribers keep their prior price while subscribed. API use inside company systems requires Business, at $199 per month billed annually ($2,388 a year). Displaying data in your product requires a separate data licence.
+- The monthly cap is account-wide. Testing in the interactive docs or through MCP uses the same 50 requests as your app. Paid plans offer a separate 7-day trial that requires a card; the Free account needs no card.
+- Pro costs $15 a month, or $144 a year. Free accounts made before December 21, 2026 keep their earlier limits until the provider gives 30 days' notice. API use inside company systems requires Business, at $49 a month, or $468 a year. Displaying data in your product requires a separate data licence.
 - The site says it is not affiliated with the SEC, and nothing there is investment advice.
 
 ## Alternatives in this atlas
@@ -109,7 +113,7 @@ The per-minute limit works differently. A minute-scoped 429 response includes a 
 
 ### Is the Earnings Feed API free?
 
-Yes. The Free plan gives full endpoint access at 15 requests per minute and 5,000 requests per UTC month. It needs no credit card or trial.
+Yes. The Free plan gives full endpoint access at 10 requests per minute and 50 requests per UTC month. It needs no credit card or trial.
 
 ### What happens when I hit the Earnings Feed monthly limit?
 
