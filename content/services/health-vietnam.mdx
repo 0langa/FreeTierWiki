@@ -1,0 +1,121 @@
+---
+title: Health Vietnam MCP & Clinical APIs
+description: >-
+  Health Vietnam provides a zero-auth Streamable HTTP Model Context Protocol server, stateless
+  clinical calculator and quiz methodology APIs, and an open multilingual health reference directory.
+provider: Health Vietnam
+domain: apis
+tags:
+  - mcp-server
+  - healthcare-api
+  - clinical-calculators
+  - open-data
+  - multilingual
+freeTierDetails:
+  summary: >-
+    The public Streamable HTTP MCP endpoint and JSON calculator APIs require no API key, sign-up,
+    or credit card for interactive and noncommercial use, subject to daily IP rate limits and a
+    standard non-default User-Agent header.
+  limits:
+    - 100 requests/day per residential IP across public MCP and JSON API endpoints
+    - 20 requests/day per datacenter, VPN, or proxy IP and 300 requests/day per /24 subnet
+    - 12 read-only MCP tools covering 60 clinical calculators and 52 health quiz methodologies across 8 live API languages (vi, en, zh, lo, km, my, th, id)
+    - Verified bots are exempted from standard IP caps; clients must send a descriptive non-default User-Agent
+  caveats:
+    - Default scripting user agents (such as plain curl, python-httpx, or Go-http-client) may receive HTTP 403 (blocked_scraper_ua) unless a descriptive User-Agent header is sent
+    - Hosted API access is for fair-use research and interactive use, with noncommercial redistribution only and mandatory citation of canonical HTML URLs
+    - Commercial redistribution or high-volume access requires a commercial agreement. The GitHub directory has a separate CC BY 4.0 license with attribution.
+    - Informational and educational reference only, not medical diagnosis or treatment; do not transmit personally identifiable health information (PHI)
+  resetPeriod: daily
+  requiresCard: false
+  freeTierType: always-free
+  hasHardCap: true
+  overageRisk: none
+  billingRiskNotes:
+    - There is no user account, billing portal, or payment card attached to the public free tier
+    - Exceeding daily IP limits returns HTTP throttle or 403/429 responses rather than usage charges
+quickstartSteps:
+  - >-
+    Register https://healthvietnam.com/mcp in Claude Code, Cursor, or another Streamable HTTP MCP client with no API key (for example: claude mcp add --transport http health-vietnam https://healthvietnam.com/mcp).
+  - >-
+    For direct CLI testing, send a descriptive User-Agent header (for example: curl -sS -X POST https://healthvietnam.com/mcp -A "MyHealthClient/1.0" -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}').
+  - Call calculate_health_metric or search_medical_guides with synthetic or anonymized inputs and cite the returned canonical HTML URLs.
+whenToUse: >-
+  Use Health Vietnam when building AI assistants, clinical education workflows, or multilingual
+  Southeast Asia health references that need keyless access to standardized calculators and guides.
+whenNotToUse: >-
+  Avoid using Health Vietnam for medical diagnosis, transmitting identifiable patient records,
+  commercial redistribution without a commercial agreement, or unthrottled bulk scraping.
+bestFor:
+  - AI assistants using Model Context Protocol (MCP)
+  - Multilingual Asia-Pacific health and nutrition reference workflows
+avoidIf:
+  - Medical diagnosis, emergency triage, or transmitting PHI
+  - Commercial bulk redistribution without a commercial license or unthrottled datacenter scraping
+productionReadiness: side-project
+lastUpdated: 2026-12-22
+lastVerified: 2026-12-22
+popularityScore: 4
+usefulnessScore: 7
+officialUrl: 'https://healthvietnam.com/en/ai-agent'
+docsUrl: 'https://github.com/healthvietnam/healthvietnam.com/blob/main/mcp/README.md'
+sourceUrls:
+  - 'https://healthvietnam.com/en/ai-agent'
+  - 'https://healthvietnam.com/.well-known/mcp.json'
+  - 'https://github.com/healthvietnam/healthvietnam.com/blob/main/mcp/README.md'
+  - 'https://github.com/healthvietnam/healthvietnam.com/blob/main/LICENSE'
+pricingUrl: 'https://healthvietnam.com/en/ai-agent'
+changes:
+  - date: '2026-12-22'
+    kind: new
+    note: Added Health Vietnam Remote MCP and stateless clinical calculator APIs to the atlas, including fair-use quotas and hosted data licensing.
+answer: >-
+  Health Vietnam provides free keyless MCP and calculator API access for fair-use research and noncommercial redistribution, subject to daily IP caps and canonical HTML citations, with no card or overage charges.
+---
+
+Health Vietnam provides a zero-authentication Streamable HTTP Model Context Protocol (MCP) server (`https://healthvietnam.com/mcp`), stateless clinical calculator and quiz methodology APIs, and an open multilingual health reference directory. Individual developers and AI coding assistants can call its read-only tools immediately without creating an account, issuing an API key, or entering a credit card.
+
+## What the free plan gives you
+
+The public endpoint requires no API key, account or card. Connect a supported Streamable HTTP MCP client using a descriptive User-Agent.
+
+- **Live MCP & JSON API:** 12 read-only tools across 8 languages, including 60 clinical calculators, methodology for 52 health quizzes, guide search, 134,700+ Vietnam medical facilities and healthcare career data. Some tools have additional verified-client restrictions.
+- **Browser web tools:** The 60 interactive clinical calculators and 52 health quizzes on `healthvietnam.com` also run locally in the browser without requiring a login.
+- **Open GitHub directory & Agent Skills (`15` locales):** The GitHub repository (`healthvietnam/healthvietnam.com`) publishes 5 installable `SKILL.md` workflows and a 15-language taxonomy/reference directory (8 full live site editions plus 7 reference gateways).
+
+## When you hit a limit
+
+The portal documents daily shared quotas across `/mcp` and JSON API endpoints.
+
+- **100 requests/day** per residential IP
+- **20 requests/day** per datacenter, VPN, or proxy IP
+- **300 requests/day** per `/24` subnet
+- **Verified bots** (e.g., recognized search and AI crawlers) are exempted from standard anonymous IP caps
+
+No account or card is attached to Free. Excess requests are throttled or blocked without a charge. Default scripting user agents can also receive HTTP `403` (`blocked_scraper_ua`). Supply a descriptive application `User-Agent` and stay within the quotas.
+
+## Gotchas
+
+- **Custom `User-Agent` required for CLI/scripts:** Automated scripts using bare library defaults trigger `HTTP 403 (blocked_scraper_ua)`; set an explicit application `User-Agent` header when calling `https://healthvietnam.com/mcp` or `/openapi.json`.
+- **Two licensing/reuse layers:** The GitHub repository's open markdown directory and `SKILL.md` files are published under **CC BY 4.0** (attribution required). The hosted portal and API offer free interactive and educational access, with noncommercial redistribution only. Cite the returned, canonical HTML URL in the appropriate language whenever using the hosted data. Commercial redistribution, high-volume embedding or higher datacenter rate limits require a separate commercial license.
+- **Educational reference only & no PHI:** Remote MCP calls send tool arguments over HTTPS to `healthvietnam.com`. Never submit personally identifiable patient health information (PHI), CVs, or personal salary figures, and never treat outputs as medical diagnosis or clinical advice.
+
+## Alternatives in this atlas
+
+- [Open-Meteo](/services/open-meteo/): another zero-key public REST API with a noncommercial free tier and paid commercial licensing option.
+- [Azure Open Datasets](/services/azure-open-datasets/): when you need bulk downloadable open public datasets for offline machine learning and analytics.
+- [Nominatim](/services/nominatim/): another keyless public API that enforces a descriptive `User-Agent` header and strict interactive usage limits.
+
+## Questions people ask
+
+### Does Health Vietnam require an API key or credit card?
+
+No. Both the Streamable HTTP MCP endpoint and the browser clinical calculators work without registration, tokens, or payment methods, within the documented daily IP quotas.
+
+### Why did my automated MCP request return HTTP 403?
+
+Edge protection blocks default scraper/script user agents (`blocked_scraper_ua`) and limits datacenter/VPN IPs to 20 requests/day. Use a descriptive application `User-Agent` header and stay within interactive rate limits.
+
+### When do I need a commercial license?
+
+The GitHub reference directory is licensed under CC BY 4.0 with attribution, and the hosted API offers free fair-use research access with noncommercial redistribution and mandatory canonical HTML citation. App developers redistributing hosted API outputs commercially or needing high-volume datacenter throughput need a commercial agreement.
