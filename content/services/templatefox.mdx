@@ -22,7 +22,7 @@ freeTierDetails:
     - 50 pages and 2 MB per PDF
     - 10 requests/minute
     - PDF and image (PNG/JPEG/WebP) generation
-    - No-code integrations (Zapier, Make, n8n, Airtable)
+    - No-code integrations (Zapier, Make, n8n; Airtable is listed as coming soon)
   caveats:
     - Paid plans scale with volume beyond the free tier
     - S3-compatible upload is included in the Free delivery comparison.
@@ -36,10 +36,10 @@ quickstartSteps:
   - Design a template in the visual editor, or start from a ready-made invoice, receipt,
     or certificate template.
   - Create an API key and copy your template ID.
-  - Run npm install @templatefox/sdk, create a TemplateFox client with your API key,
-    and call pdf.generate with the template ID and your data.
-  - Use the returned pdfUrl, or download the file directly; the REST endpoint is POST
-    /v1/pdf/generate.
+  - Run npm install @templatefox/sdk, create a PDFApi client with your API key,
+    and call api.createPdf with templateId and data.
+  - Use the returned url, or download the file directly; the REST endpoint is POST
+    https://api.templatefox.com/v1/pdf/create with an x-api-key header.
 whenToUse: Use it when you want one visual template to produce both PDFs and images,
   from code or from Zapier, Make, or n8n.
 whenNotToUse: Avoid it for more than 60 PDFs or images a month, for PDFs over 50 pages
@@ -53,8 +53,8 @@ avoidIf:
   - you need PDFs longer than 50 pages
   - you need more than 10 requests a minute
 productionReadiness: prototype
-lastUpdated: 2026-11-15
-lastVerified: 2026-12-21
+lastUpdated: 2026-12-28
+lastVerified: 2026-12-28
 popularityScore: 5
 usefulnessScore: 7
 officialUrl: 'https://pdftemplateapi.com'
@@ -64,6 +64,7 @@ sourceUrls:
   - https://templatefox.com/
   - https://templatefox.com/pdf-generation-api
   - https://templatefox.com/docs
+  - https://templatefox.com/privacy
 pricingUrl: https://templatefox.com/pricing
 changes:
   - date: '2026-10-21'
@@ -79,9 +80,9 @@ You design a template in a visual editor, then send its ID and your JSON data to
 
 ## What the free plan gives you
 
-The free plan costs $0 and needs no credit card. It gives you 60 PDFs and images per month and 3 templates. One PDF is 1 credit no matter how many pages it has, and images cost the same. The limits per file are 50 pages and 2 MB. The rate limit is 10 requests per minute. The free plan has 1 team member and 1 API key, and keeps usage analytics for 7 days. Support is community support.
+The free plan costs $0, needs no card and gives you 60 PDFs and images per month and 3 templates. Each PDF or image is 1 credit, whatever its page count. The limits per file are 50 pages and 2 MB. The rate limit is 10 requests per minute. The free plan has 1 team member and 1 API key, and keeps usage analytics for 7 days, with community support.
 
-Delivery options include downloads, signed URLs, and S3-compatible upload. The Free column in the comparison includes S3 upload. Starter has 1,000 PDFs per month and 10 templates. Pro has 3,000 PDFs and 25 templates. TemplateFox does not store the data you send. It uses the data to render the file and then discards it.
+Delivery options include downloads, signed URLs, and, per the Free comparison column, S3-compatible upload. Starter has 1,000 PDFs per month and 10 templates; Pro has 3,000 and 25. TemplateFox does not store the data you send. It uses the data to render the file and then discards it. A queued PDF is an exception: the privacy page says its job record keeps the encrypted data.
 
 ## When you hit a limit
 
@@ -91,7 +92,7 @@ PDF generation simply stops until your credits reset or you upgrade. There is no
 
 - The free plan stops at 50 pages and 2 MB per PDF, so long reports need a paid plan.
 - Unused credits do not roll over to the next month.
-- Free support is community support. Live support starts on Starter.
+- Free support is community support. Email support starts on Starter; priority support starts on Pro.
 
 ## Alternatives in this atlas
 

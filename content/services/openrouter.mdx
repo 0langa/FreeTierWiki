@@ -31,7 +31,7 @@ quickstartSteps:
   - 'Create an API key and store it as OPENROUTER_API_KEY.'
   - 'Pick a model from the models page; search for free to find IDs that end in :free.'
   - 'Send a request to https://openrouter.ai/api/v1/responses with the header Authorization: Bearer and your key, or use one of the SDKs.'
-  - 'For free-model quota errors, read X-RateLimit-Reset and retry later; provider or per-IP errors may lack those headers.'
+  - 'For free-model quota errors, read X-RateLimit-Reset and retry later; upstream provider errors may lack those headers.'
 whenToUse: 'Use OpenRouter when you want one API for many models and a free way to try some of them.'
 whenNotToUse: 'Avoid it when you need steady production traffic on free models. Free models normally allow 50 requests per day until sufficient lifetime credits are purchased, then 1,000. The FAQ says they are usually not suitable for production use.'
 bestFor:
@@ -44,8 +44,8 @@ avoidIf:
   - 'more than 1,000 free requests per day'
   - 'a guarantee of access to one specific model'
 productionReadiness: prototype
-lastUpdated: 2026-11-23
-lastVerified: 2026-12-21
+lastUpdated: 2026-12-28
+lastVerified: 2026-12-28
 popularityScore: 7
 usefulnessScore: 8
 officialUrl: 'https://openrouter.ai/models?q=free'
@@ -78,7 +78,7 @@ New users also get a small free allowance to test the service. OpenRouter also o
 
 ## When you hit a limit
 
-OpenRouter rejects the request with a 429 error and the message "Rate limit exceeded". Free-model and key-management quota errors carry quota/reset headers; provider-side and per-IP burst errors can differ, and successful inference responses do not include these headers. Wait and retry, or switch to the paid version of the same model.
+OpenRouter rejects the request with a 429 error and the message "Rate limit exceeded". Free-model, key-management and per-IP limit errors carry X-RateLimit headers; upstream provider errors can differ, and platform limits send no headers on successful responses. Wait and retry, or switch to the paid version of the same model.
 
 The limits page lists no charge for hitting a cap. But a negative credit balance can cause 402 errors, even on free models. Add credits to bring the balance above zero.
 
@@ -92,7 +92,7 @@ The limits page lists no charge for hitting a cap. But a negative credit balance
 
 - [Groq](/services/groq/): when you want fast inference with limits set per model and no card.
 - [Cloudflare Workers AI](/services/cloudflare-workers-ai/): when you want a daily free allowance that sits next to your other Cloudflare apps.
-- [Mistral API](/services/mistral-api/): when you want a free plan from one model maker with monthly credits.
+- [Mistral API](/services/mistral-api/): when you want one model maker's models and OCR, paid through pay-as-you-go or a paid plan.
 
 ## Questions people ask
 

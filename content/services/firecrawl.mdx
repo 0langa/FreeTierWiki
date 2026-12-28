@@ -25,7 +25,7 @@ freeTierDetails:
   caveats:
     - 'Pages that return a 404 or 500 error status still cost 1 credit; 401, 403 and 429 are not charged'
     - Unused credits do not roll over
-    - Pay-as-you-go top-ups need a paid plan
+    - Pay-as-you-go top-ups work on paid plans, and on Free for a single-team account that adds a card
     - The Agent feature gets 5 free daily runs
   resetPeriod: monthly
   requiresCard: false
@@ -59,8 +59,8 @@ avoidIf:
   - you need more than 2 concurrent browsers for free
   - you need unused credits to roll over
 productionReadiness: side-project
-lastUpdated: 2026-12-21
-lastVerified: 2026-12-21
+lastUpdated: 2026-12-28
+lastVerified: 2026-12-28
 popularityScore: 7
 usefulnessScore: 8
 officialUrl: 'https://www.firecrawl.dev'
@@ -69,6 +69,8 @@ sourceUrls:
   - 'https://docs.firecrawl.dev/features/map'
   - 'https://docs.firecrawl.dev/features/search'
   - 'https://docs.firecrawl.dev/rate-limits'
+  - 'https://docs.firecrawl.dev/features/agent'
+  - 'https://docs.firecrawl.dev/billing'
   - 'https://www.firecrawl.dev/pricing'
   - 'https://docs.firecrawl.dev'
   - 'https://www.firecrawl.dev'
@@ -98,13 +100,13 @@ Free permits 2 concurrent browsers, 10 scrape/map/search requests per minute and
 
 ## When you hit a limit
 
-The Free plan needs no card, and the pricing page restricts automatic pay-as-you-go top-ups to paid plans. Credits refresh monthly, and unused ones do not roll over. When the 1,000 credits are gone, you wait for the refresh or move to a paid plan. Pay-as-you-go top-ups, which add credits in 5 USD increments, are for paid plans only. The Hobby plan costs $16 per month billed yearly, or $19 billed monthly, and includes 5,000 credits.
+The Free plan needs no card. Credits refresh monthly, and unused ones do not roll over. Without a card on file, requests return HTTP 402 once the 1,000 credits are gone. You can then wait for the refresh, move to a paid plan, or, on an account with a single team, add a card and use pay-as-you-go, at 2,500 credits per 5 USD. The Hobby plan costs $16 per month billed yearly, or $19 billed monthly, and includes 15,000 credits.
 
 ## Gotchas
 
 - A page that returns an error such as 404 or 500 is still returned and still costs 1 credit, but 401, 403 and 429 responses are not charged. A scrape that returns no result is not charged. Heavier formats cost more. JSON, Question, and Highlight add 4 credits per page, so your 1,000 credits cover fewer pages. Interact sessions cost 2 credits per browser minute for code-only sessions and 7 when the session uses a prompt, which uses up a small balance fast.
 - Browser jobs beyond concurrency wait in a queue, limited to 50,000 jobs and 48 hours. Queue time counts toward a request timeout.
-- On paid plans you set a monthly limit on pay-as-you-go top-ups, or turn pay-as-you-go off. You can also buy credits yourself at any time. Purchased credits do not expire while subscribed, but expire on subscription cancellation.
+- With pay-as-you-go you can set a monthly limit on top-ups, or turn it off. You can also buy credits yourself at any time. Purchased credits stay on your account, but expire if you cancel a subscription.
 
 ## Alternatives in this atlas
 
@@ -123,4 +125,4 @@ No. The pricing page says the Free tier needs no credit card.
 
 ### What happens when I run out of Firecrawl credits?
 
-The pricing page describes no overage charge on Free. You wait for the monthly refresh or move to a paid plan. Pay-as-you-go top-ups need a paid plan.
+Without a card, requests stop with HTTP 402 until the monthly refresh. You can also move to a paid plan, or add a card for pay-as-you-go if your account has a single team.
