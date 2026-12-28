@@ -13,8 +13,8 @@ tags:
   - web-search-api
 freeTierDetails:
   summary: >-
-    Free for basic use without a key (20 requests per minute per IP). Each new API key comes
-    with 10M free tokens and a higher rate limit.
+    Free for basic use without a key (20 requests per minute per IP). A key you create on the site comes
+    with 10M free tokens, for non-commercial use only, and a higher rate limit.
   limits:
     - 'Reader (r.jina.ai) without a key: 20 requests per minute'
     - 'With a free API key: 500 requests per minute, and 10M free tokens'
@@ -23,7 +23,8 @@ freeTierDetails:
   caveats:
     - 'With a key, tokens are charged by content length; each search request costs at least 10,000 tokens'
     - Failed requests do not deduct tokens
-    - The official pages do not restrict commercial use of the free 10M-token key; the CC-BY-NC 4.0 license applies to the downloadable model weights
+    - The pricing section marks the free 10M tokens as non-commercial use only (CC-BY-NC)
+    - Keys created in the dashboard or by bots and agents get no free tokens, and free keys have a daily limit
     - Downloaded ReaderLM and jina-vlm weights are non-commercial; on-prem commercial licensing is separate from hosted API tokens
   resetPeriod: none
   requiresCard: false
@@ -32,13 +33,14 @@ freeTierDetails:
   overageRisk: low
 quickstartSteps:
   - Try it with no sign-up. Run `curl "https://r.jina.ai/https://www.example.com"` or paste that address into a browser.
-  - For a higher rate limit, get a free API key on the Jina site. Every new key comes with 10M free tokens.
+  - For a higher rate limit, get a free API key on the Jina site. A key you create yourself on the site comes with 10M free tokens, for non-commercial use only.
   - Send the key in the request header with your call.
   - To search the web, call `s.jina.ai`. It needs an API key.
   - Use headers such as `X-Token-Budget` to cap tokens per request.
 whenToUse: 'Use when you need a fast, zero-setup way to read web pages into an LLM.'
 whenNotToUse: >-
   Avoid it for heavy crawling. Without a key you get 20 requests per minute,
+  the free tokens are for non-commercial use only,
   and commercial self-hosting of the model weights needs separate licensing.
 bestFor:
   - scripts
@@ -46,11 +48,12 @@ bestFor:
   - prototypes
 avoidIf:
   - bulk crawling
+  - you need free tokens for commercial use
   - you need pages behind an interactive login
   - you need free commercial self-hosting of the Reader model weights
 productionReadiness: side-project
-lastUpdated: 2026-12-07
-lastVerified: 2026-12-19
+lastUpdated: 2026-12-28
+lastVerified: 2026-12-28
 popularityScore: 6
 usefulnessScore: 8
 officialUrl: 'https://jina.ai/reader'
@@ -59,7 +62,11 @@ sourceUrls:
   - 'https://jina.ai/reader'
   - 'https://jina.ai/api-dashboard/rate-limit'
 pricingUrl: 'https://jina.ai/reader'
+status: changed
 changes:
+  - date: '2026-12-28'
+    kind: changed
+    note: 'Catalog correction: the pricing section marks the free 10M tokens as non-commercial use only (CC-BY-NC); the entry had said commercial use was not restricted.'
   - date: '2026-10-21'
     kind: changed
     note: Separated hosted API use from model-weight licensing and disclosed optional automatic token top-ups.
@@ -67,14 +74,14 @@ changes:
     kind: new
     note: Added to the atlas.
 answer: >-
-  Jina Reader allows 20 requests a minute without a key, a free key adds 10 million tokens and 500 requests a minute, and optional automatic token top-ups can charge you.
+  Jina Reader allows 20 requests a minute without a key, a free key adds 500 requests a minute and 10 million tokens for non-commercial use only, and optional automatic token top-ups can charge you.
 
 ---
 You use Jina Reader by adding `https://r.jina.ai/` in front of a web address, with curl, a script, or a browser. An API key is optional and raises the limits. It suits developers who need page text for LLMs, agents, and RAG systems.
 
 ## What the free plan gives you
 
-Reader is free for basic use. Without an API key, you can call `r.jina.ai` at 20 requests per minute, counted per IP address. A free API key raises that to 500 requests per minute, and every new key comes with 10M free tokens. With a key, the limit follows the key instead of the IP.
+Reader is free for basic use. Without an API key, you can call `r.jina.ai` at 20 requests per minute, counted per IP address. A free API key raises that to 500 requests per minute, and a key you create yourself on the site comes with 10M free tokens. The pricing section marks those tokens for non-commercial use only (CC-BY-NC). Keys created in the dashboard or by bots get none, and free keys have a daily limit. With a key, the limit follows the key instead of the IP.
 
 The search endpoint, `s.jina.ai`, is blocked without a key. A free key gets 100 requests per minute there. Each search request costs a fixed number of tokens, starting from 10,000. Reader uses tokens based on the length of the output. Tokens are not deducted for failed requests.
 
@@ -85,7 +92,7 @@ You hit a rate limit when either the requests per minute or the tokens per minut
 ## Gotchas
 
 - Pages that need an interactive login, MFA, or a token the page fetches itself are out of scope. You can forward session cookies, but those requests are not cached.
-- Downloaded ReaderLM-v2 and jina-vlm weights use CC-BY-NC 4.0, so they are free for non-commercial use only. Commercial on-prem licensing is separate from buying tokens for the hosted API.
+- The free 10M tokens, like the downloadable ReaderLM-v2 and jina-vlm weights under CC-BY-NC 4.0, are for non-commercial use only. Commercial on-prem licensing is separate from buying tokens for the hosted API.
 - If a website blocks the request, Reader respects that outcome and does not work around it.
 
 ## Alternatives in this atlas
@@ -97,7 +104,7 @@ You hit a rate limit when either the requests per minute or the tokens per minut
 
 ### Is Jina Reader free?
 
-Yes. Reader is free for basic use with no key at 20 requests per minute. A free API key adds 10M tokens and a limit of 500 requests per minute.
+Yes. Reader is free for basic use with no key at 20 requests per minute. A free API key adds a limit of 500 requests per minute and 10M tokens for non-commercial use only.
 
 ### Does Jina Reader need an API key?
 

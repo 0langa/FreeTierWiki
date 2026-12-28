@@ -2,8 +2,8 @@
 title: Bytebase
 description: >-
   Bytebase manages database schema changes, reviews, and SQL access for teams.
-  The free Community plan covers up to 20 users and 10 database instances, on
-  Bytebase Cloud or self-hosted.
+  Its free offer covers 10 database instances, with up to 20 seats self-hosted or
+  10 seats on Bytebase Cloud.
 provider: Bytebase
 domain: database
 tags:
@@ -15,25 +15,26 @@ tags:
   - sql editor
 freeTierDetails:
   summary: >-
-    The Community plan is free for up to 20 users and 10 database
-    instances, with database change management and GitHub Issues support.
-    Bytebase Cloud offers it for databases reachable over the public internet.
+    Self-hosted Free covers up to 20 seats and 10 database instances.
+    Bytebase Cloud includes 10 seats and 10 database instances at no charge,
+    for databases reachable over the public internet.
   limits:
-    - Up to 20 users
+    - Self-hosted Free has up to 20 seats
+    - Bytebase Cloud includes 10 seats at no charge
     - 10 database instances
-    - GitHub Issues support
+    - Audit history on Cloud covers the last seven days; self-hosted Free has none
   caveats:
-    - "Enforcement of the listed free allowance is not confirmed in the cited public sources"
+    - Extra Cloud seats are paid, and the 10-instance Cloud limit is fixed
     - Bytebase Cloud can only reach publicly reachable databases
-    - SSO through OIDC or LDAP, and SCIM, are listed under the Enterprise plan
+    - Custom SSO through OIDC or LDAP, and SCIM, need self-hosted Enterprise
     - Bytebase Cloud runs on Google Cloud in the US
   resetPeriod: none
-  requiresCard: unknown
+  requiresCard: false
   freeTierType: always-free
   hasHardCap: unknown
   overageRisk: low
   billingRiskNotes:
-    - Bytebase Cloud subscriptions are paid by credit card; the Community plan has no usage charges on the pricing page
+    - No card is needed to start, and Bytebase says it will not charge you automatically at a Cloud limit; paid Cloud subscriptions use a credit card
 quickstartSteps:
   - Sign up at cloud.bytebase.com, or run the self-hosted version with Docker.
   - Connect a database that Bytebase can reach, such as a Neon, Supabase, or RDS instance with a public IP.
@@ -50,8 +51,8 @@ bestFor:
 avoidIf:
   - your databases are only reachable inside a private network and you will not self-host
 productionReadiness: production-light
-lastUpdated: 2026-12-14
-lastVerified: 2026-12-21
+lastUpdated: 2026-12-28
+lastVerified: 2026-12-28
 popularityScore: 5
 usefulnessScore: 7
 officialUrl: 'https://www.bytebase.com'
@@ -60,7 +61,11 @@ sourceUrls:
   - 'https://www.bytebase.com/pricing/'
   - 'https://docs.bytebase.com/get-started/self-host-vs-cloud'
 pricingUrl: 'https://www.bytebase.com/pricing/'
+status: changed
 changes:
+  - date: 2026-12-28
+    kind: changed
+    note: "Catalog correction: Bytebase Cloud includes 10 seats at no charge, not 20; the 20-seat allowance is for self-hosted Free. No card is needed, and the Pro plan and 14-day trial claims were removed."
   - date: 2026-10-21
     kind: changed
     note: "Separated Free database change history from Enterprise approval workflows and paid audit logs; card requirements remain unknown."
@@ -71,29 +76,29 @@ changes:
     kind: new
     note: Added to the atlas.
 answer: >-
-  Bytebase's Community plan is free for up to 20 users and 10 instances, though Cloud reaches only public databases, and enforcement of those limits and the card rule are not confirmed.
+  Bytebase is free with no card for up to 10 database instances, with 20 seats self-hosted or 10 seats on Bytebase Cloud, which reaches only publicly accessible databases.
 
 ---
 
-Bytebase is a tool for database change management. Developers submit schema changes, and Bytebase applies them and records database change history. The pricing comparison reserves approval workflows for Enterprise and does not include dedicated audit logs on Free. It also has a SQL editor with access control, so people can query databases without sharing passwords. You can use it as Bytebase Cloud or run it yourself.
+Bytebase is a tool for database change management. Developers submit schema changes, and Bytebase applies them and records database change history. It also has a SQL editor with access control, so people can query databases without sharing passwords. You can use it as Bytebase Cloud or run it yourself.
 
 ## What the free plan gives you
 
-The Community plan is free and aimed at individuals and small teams. It covers up to 20 users and 10 database instances, with database change management and GitHub Issues support. The docs page comparing self-host and Cloud says Bytebase Cloud offers the Community and Pro plans, so the free plan is available hosted as well as self-hosted.
+Self-hosted Free covers up to 20 seats and 10 database instances, with database change management, SQL review and GitHub Issues support. Approval workflows, data masking and just-in-time access need Enterprise there, and it has no audit history.
 
-Bytebase Cloud is for databases reachable over the public internet, such as Neon, Supabase, or RDS with a public IP. It sets up instantly, updates automatically, and runs on Google Cloud in the US.
+Bytebase Cloud includes 10 seats and 10 database instances at no charge. It includes approvals, data masking and just-in-time access from the first seat, and keeps audit history for the last seven days. It is for databases reachable over the public internet, such as Neon, Supabase, or RDS with a public IP. It sets up instantly, updates automatically, and runs on Google Cloud in the US.
 
 ## When you hit a limit
 
-The Community plan's limits are counts of users and database instances, not usage. An explicit Free signup card requirement is not published. The pricing page does not say what happens when you need more users or instances than the plan allows; it points to upgrading. Pro is a Bytebase Cloud-only plan, and the pricing page does not publish its price or features, so check them in Bytebase before you buy.
+The free limits are counts of seats and database instances. Bytebase says neither self-hosted Free nor Bytebase Cloud needs a card to get started. It counts workspace users and active VCS users separately, and you need enough seats for the larger count.
 
-Enterprise is quoted by sales and adds custom instance counts, approval flows, data masking, and SSO through OIDC or LDAP. Self-hosted Community instances can start a 14-day Enterprise trial. Pro is cloud-only.
+At a Cloud limit, Bytebase will not charge you automatically. You free up a seat or buy more in Settings, then Subscription. The 10-instance Cloud limit stays fixed, so for more instances you contact sales about self-hosted Enterprise. Enterprise is priced annually with flexible seat and instance limits, and adds custom SSO through OIDC or LDAP and directory sync.
 
 ## Gotchas
 
 - Bytebase Cloud cannot reach a database that only exists inside a private network or VPC; that needs self-hosting.
-- Enterprise is the plan with custom user and database instance counts.
-- Pro is cloud-only. The deployment guide lists Enterprise as coming soon on Cloud; self-hosted deployments use Community or Enterprise.
+- Cloud includes half as many free seats as self-hosted Free: 10 rather than 20.
+- Cloud does not offer custom SSO or SCIM, and task run log retention there is fixed at 90 days.
 
 ## Alternatives in this atlas
 
@@ -104,12 +109,12 @@ Enterprise is quoted by sales and adds custom instance counts, approval flows, d
 
 ### Is Bytebase free?
 
-Yes. The Community plan is free for up to 20 users and 10 database instances.
+Yes. Self-hosted Free covers up to 20 seats and 10 database instances, and Bytebase Cloud includes 10 seats and 10 instances at no charge.
 
 ### Is there a free hosted version of Bytebase?
 
-Yes. The docs say Bytebase Cloud offers the Community plan as well as Pro, for databases reachable over the public internet.
+Yes. Bytebase Cloud starts free without a credit card, for databases reachable over the public internet.
 
-### Is there a free trial of Bytebase Enterprise?
+### What happens if I reach a Bytebase Cloud limit?
 
-Yes, for self-hosted installs. The pricing FAQ says you can try the Enterprise plan for free for 14 days.
+Bytebase says it will not charge you automatically. You can free up a seat or buy more, but the 10-instance limit stays fixed.

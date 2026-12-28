@@ -14,46 +14,42 @@ tags:
   - frontend
 freeTierDetails:
   summary: >-
-    Free (Starter) plan offers 500 requests per day across 1 project, no
-    credit card required, with up to 4 endpoints.
+    Mockfly lists no free plan. Creating your own hosted mock APIs requires an
+    active Pro, Team or Company subscription, and Pro is 15€ per month.
   limits:
-    - 500 requests/day
-    - 1 project
-    - 4 endpoints
-    - 2 responses per endpoint
+    - No free plan for your own mock APIs
+    - No trial version
+    - Pro costs 15€ per month with unlimited requests, projects, endpoints and responses
+    - Team costs 49€ per month for 5 seats, plus 9€ per extra seat
   caveats:
-    - Daily request rejection and exact reset timezone are not published; oversized imports are rejected
-    - No credit card required
-    - Pro (15 EUR/month) removes the request, project, endpoint, and response limits
-    - Custom hostnames and teammate invites are on paid plans only
-  resetPeriod: daily
-  requiresCard: false
+    - The free public mock APIs in the API Hub are ready-made and are not your own hosted mocks
+    - A custom domain stops serving when the project admin's subscription ends
+  requiresCard: unknown
   freeTierType: always-free
   hasHardCap: unknown
   overageRisk: none
 quickstartSteps:
-  - Choose Start free on mockfly.dev and create an account; the free plan needs no credit card.
+  - Check mockfly.dev/pricing first; your own mock APIs need a paid Pro, Team or Company subscription.
+  - Create an account with Get started and subscribe to a plan.
   - Create a project. Its namespace forms your base URL, `https://api.mockfly.dev/mocks/` followed by the namespace.
   - Open the project, go to Endpoints, and add an endpoint with a method, path, and response body.
   - Test a GET endpoint with the Try it icon, or copy the project base URL and add the endpoint path.
-  - Optional - run `npx mockfly-cli login`, then `npx mockfly-cli pull` and `npx mockfly-cli serve` to serve mocks offline.
 whenToUse: >-
-  Use it for a small mock API with a few endpoints, when 500 requests a day is
-  enough for one project.
+  Consider Mockfly when a paid hosted mock API fits your budget and you want
+  to import OpenAPI, Postman or HAR files.
 whenNotToUse: >-
-  Avoid it for more than one project on the free plan, for heavy request
-  volume, or when you need your own hostname without paying.
+  Avoid it when you need a free plan or a trial for your own mock APIs.
 bestFor:
-  - front-end developers
+  - front-end developers with a paid tools budget
   - QA engineers
-  - one-project prototypes
+  - teams sharing hosted mocks
 avoidIf:
-  - several projects on a free plan
-  - more than 500 requests a day
-  - your own hostname without a paid plan
+  - needing a free plan
+  - needing a trial before paying
 productionReadiness: prototype
-lastUpdated: 2026-11-15
-lastVerified: 2026-11-15
+status: ended
+lastUpdated: 2026-12-28
+lastVerified: 2026-12-28
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://www.mockfly.dev/'
@@ -63,8 +59,15 @@ sourceUrls:
   - 'https://www.mockfly.dev/'
   - 'https://www.mockfly.dev/pricing'
   - 'https://www.mockfly.dev/docs'
+  - 'https://www.mockfly.dev/faq/'
+  - 'https://www.mockfly.dev/compare/alternative-to-beeceptor/'
+  - 'https://www.mockfly.dev/compare/alternative-to-mockapi/'
+  - 'https://www.mockfly.dev/docs/custom-domains/'
 pricingUrl: 'https://www.mockfly.dev/pricing'
 changes:
+  - date: 2026-12-28
+    kind: ended
+    note: "Catalog correction: Mockfly's site says it offers no free plan or trial; your own mock APIs require a paid Pro, Team or Company subscription."
   - date: 2026-10-21
     kind: changed
     note: "Added the four-endpoint Free limit, restricted namespace editing to paid plans and documented import rejection when structure exceeds Free limits."
@@ -72,30 +75,31 @@ changes:
     kind: changed
     note: Aligned limit enforcement flags with the scope and uncertainty of the cited policy evidence.
 answer: >-
-  Mockfly's Starter plan includes 500 requests a day, one project, and four endpoints without a card, with no published response at the daily limit or reset timezone.
-
+  Mockfly no longer offers a free plan or trial: creating your own hosted mock APIs requires a paid Pro, Team or Company subscription, with Pro at 15€ a month.
 ---
-You build endpoints in the Mockfly dashboard, or import them, and your app calls the hosted HTTPS URL. A command line tool can also serve the same mocks offline. It suits front-end developers and QA engineers.
+You build endpoints in the Mockfly dashboard, or import them, and your app calls the hosted HTTPS URL. A command line tool can also serve pulled mocks offline. It suits front-end developers and QA engineers who can pay for it.
 
 ## What the free plan gives you
 
-The Starter plan costs nothing and needs no credit card. It includes 500 requests per day, 1 project, 4 endpoints, and 2 responses per endpoint. Each project gets a namespace, and your mock API answers at `https://api.mockfly.dev/mocks/` followed by that namespace.
+There is no free plan. Mockfly's comparison pages say it does not offer one, and its FAQ says there is no trial version. Using Mockfly for your own mock APIs requires an active Pro, Team or Company subscription.
 
-The paid plans remove these limits. Pro costs 15 EUR per month and has unlimited requests, projects, endpoints, and responses. It adds callbacks, invites for other Pro users, and AI-generated mock JSON. Team costs 49 EUR monthly for 5 seats, plus 9 EUR per extra seat, and can invite free accounts. The docs also say Pro and Team can serve a project on your own hostname.
+The one free offer is the API Hub, a set of public mock APIs that anyone can call without signing up. They are ready-made sample data, useful for demos and tutorials, and are not a place to host your own endpoints.
+
+Pro costs 15€ per month, with unlimited requests, projects, endpoints and responses. It also lets you edit the project namespace, use a custom domain and send callbacks. Team costs 49€ per month for 5 seats, plus 9€ a month per extra seat. Company starts at 199€ per month and includes setup done for you.
 
 ## When you hit a limit
 
-The pricing page does not say what happens after the 500th request of the day. It lists the allowance and says Starter needs no credit card. Free permits 1 project, 4 endpoints and 2 responses per endpoint. An import exceeding endpoint or response limits fails before creating the project. Upgrade to Pro for more. If you only need a short test, the offline command line tool can serve mocks you pulled earlier, but it needs a Mockfly account to pull them.
+No free allowance exists to run out of. The paid plans list unlimited requests, projects, endpoints and responses, so the practical limit is the subscription itself. If the project admin's subscription ends, a custom domain stops serving, while the classic Mockfly URL keeps working according to the custom domain docs. The public API also returns an error for an inactive subscription. If you only need sample data for a demo, use the API Hub instead of creating an account.
 
 ## Gotchas
 
-- The free limit counts requests per day, so a busy test suite can use it up quickly.
-- Two responses per endpoint limit how many conditional cases you can mock on the free plan.
-- A project namespace starts as a random ID. Editing it to a readable name such as users is a paid Pro feature.
+- Do not plan around a free tier; your own mock APIs need a paid subscription.
+- There is no trial version, so read the docs before you pay.
+- A custom domain depends on the project admin's subscription staying active.
 
 ## Alternatives in this atlas
 
-- [MockAPI](/tools/mockapi/): when you want a free mock API limited by resources instead of requests.
+- [MockAPI](/tools/mockapi/): when you want a free mock API limited by resources.
 - [Mocko.dev](/tools/mocko-dev/): when you also want an open-source version that runs on your machine.
 - [Mockerito](/tools/mockerito/): when you want free sample APIs or a short trial of custom mocks.
 
@@ -103,12 +107,12 @@ The pricing page does not say what happens after the 500th request of the day. I
 
 ### Is Mockfly free?
 
-Yes. Starter is free, with 500 requests per day, 1 project, 4 endpoints, and 2 responses per endpoint.
+Not for your own mock APIs. Those need a paid Pro, Team or Company subscription, although the public API Hub is free to call.
 
-### Does Mockfly need a credit card?
+### Does Mockfly have a free trial?
 
-No. The pricing page says Starter is free and needs no credit card.
+No. The Mockfly FAQ says there is no trial version.
 
-### What happens when I go over the Mockfly free limit?
+### How much does Mockfly cost?
 
-The pricing page does not say. Pro at 15 EUR per month removes the request, project, and response limits.
+Pro is 15€ per month, Team is 49€ per month for 5 seats, and Company starts at 199€ per month.

@@ -3,7 +3,7 @@ title: Mistral API
 description: >-
   The Mistral API gives developers access to Mistral's language, coding, OCR, and
   speech models through Mistral Studio. Free mode covers Vibe and Studio, but API
-  use needs billing activation and pay-as-you-go.
+  calls need pay-as-you-go or a paid plan.
 provider: Mistral AI
 domain: ai
 tags:
@@ -14,16 +14,16 @@ tags:
   - open-weight-models
 freeTierDetails:
   summary: >-
-    Free mode includes a monthly usage budget for trying Vibe and Studio, but the
-    usage docs say it does not include API access. API keys and API calls need
-    billing activation and pay-as-you-go.
+    Free mode includes a monthly allowance for trying Vibe and Studio, but no
+    API usage. You can create API keys, but model requests fail until you enable
+    pay-as-you-go or move to a plan with API usage.
   limits:
     - Monthly usage budget for trying Vibe and Studio; amounts shown in the Admin Panel
     - Limited chat messages, web searches, and coding sessions in Vibe
-    - API use needs billing activation and pay-as-you-go, which draws on prepaid credits
+    - API calls need pay-as-you-go, which draws on prepaid credits, or a Pro, Max, or Team plan
     - 'API rate limits per model: tokens per minute and requests per second'
   caveats:
-    - Usage docs say Free mode does not include API access; creating API keys and using the API require billing activation and pay-as-you-go
+    - Usage docs say Free mode includes no API usage; you can create keys, but model requests fail with HTTP 402 until pay-as-you-go is enabled or a paid plan includes API usage
     - The quickstart asks for an account on a plan with API access and points to billing setup to add a payment method
     - The API rate-limit help article still describes Free mode API limits, so official pages conflict on this point
     - Pay-as-you-go is prepaid and needs credits, which you buy or redeem from a gift code
@@ -38,14 +38,14 @@ freeTierDetails:
     - Optional auto recharge can buy more credits from your payment method
 quickstartSteps:
   - Create a Mistral account. Free mode is the default state for new accounts.
-  - Add a payment method in the Admin Panel under Subscription and Billing, buy credits, and enable pay-as-you-go. The usage docs say the API requires this.
+  - Before calling the API, buy or redeem prepaid credits and enable pay-as-you-go in the Admin Panel, or move to Pro, Max, or Team.
   - Open API Keys in the Studio console and select New key. Name it, set an expiration date, and choose a connector access scope.
   - Copy the key right away. The full key appears only once.
   - Set it as the `MISTRAL_API_KEY` environment variable.
   - Test it with a request to `https://api.mistral.ai/v1/chat/completions` using the `mistral-small-latest` model.
 whenToUse: >-
   Use the Mistral API to build with Mistral's models, OCR, and speech models when
-  you are ready to activate billing and pay from prepaid credits.
+  you are ready to pay, from prepaid credits or through a paid plan.
 whenNotToUse: >-
   Avoid it if you want API access with no payment method. The usage docs say Free
   mode covers Vibe and Studio, not the API.
@@ -57,8 +57,8 @@ avoidIf:
   - you need free API access with no payment method
   - you need to know the exact free allowance up front
 productionReadiness: prototype
-lastUpdated: 2026-12-21
-lastVerified: 2026-12-21
+lastUpdated: 2026-12-28
+lastVerified: 2026-12-28
 popularityScore: 7
 usefulnessScore: 7
 officialUrl: 'https://mistral.ai/'
@@ -91,16 +91,16 @@ changes:
     note: Official pages no longer show a $10 monthly API credit; Free mode lists included monthly usage and low rate limits without a dollar amount.
 status: changed
 answer: >-
-  Mistral API has a Free mode for Vibe and Studio, but its usage docs say the API is not included: API keys need billing activation, a payment method, and prepaid pay-as-you-go credits, and small overages can land on the next invoice.
+  Mistral API has a Free mode for Vibe and Studio, but no API usage: you can create a key, yet calls fail until you enable prepaid pay-as-you-go or move to a paid plan, and small overages can land on the next invoice.
 
 ---
-You use the Mistral API from the Studio console, where you create an API key, then call it with curl, an SDK, or the playground. It suits developers who want Mistral's models, document OCR, and speech models and are ready to turn on billing.
+You use the Mistral API from the Studio console, where you create an API key, then call it with curl, an SDK, or the playground. It suits developers who want Mistral's models, document OCR, and speech models and are ready to pay.
 
 ## What the free plan gives you
 
-The Free plan includes limited access to Vibe and access to Mistral Studio. The usage docs say Free mode includes a monthly usage budget for trying Vibe and Studio and does not include API access. Creating API keys and using the API require billing activation and pay-as-you-go. The quickstart points you to billing setup to add a payment method. The pricing page states no dollar amount for Free usage.
+The usage docs say Free mode includes a monthly allowance for trying Vibe and Studio, but no API usage. You can create API keys, but model requests fail with HTTP 402 until you enable pay-as-you-go with prepaid credits or move to a plan that includes API usage. The pricing page states no dollar amount for Free usage.
 
-Pro and Team plans have separate Vibe and API monthly allowances, and usage consumes those allowances first. Once API access is active, rate limits are listed per model in the Admin Panel under API, then Rate limits. The API rate-limit help article still describes Free mode as having the lowest API limits, so plan on the stricter reading in the usage docs.
+Pro, Max, and Team plans have separate Vibe and API monthly allowances, and usage consumes those allowances first. Once API access is active, rate limits are listed per model in the Admin Panel under API, then Rate limits. The API rate-limit help article still describes Free mode as having the lowest API limits, so plan on the stricter reading in the usage docs.
 
 ## When you hit a limit
 
@@ -110,7 +110,7 @@ Paid continuation requires pay-as-you-go enabled and positive prepaid credits. E
 
 ## Gotchas
 
-- The usage docs say Free mode alone does not include API access, so plan on adding a payment method before you can create a key.
+- You can create a key on Free mode, but calls with it fail until you enable pay-as-you-go or move to a paid plan.
 - The full API key shows only once when you create it, so copy it right away.
 - Leave automatic recharge off if you want spending to stop at your prepaid balance; a small overage can still reach the next invoice.
 
@@ -124,11 +124,11 @@ Paid continuation requires pay-as-you-go enabled and positive prepaid credits. E
 
 ### Is the Mistral API free?
 
-Not on its own. The Free plan covers limited Vibe and Studio use, and the usage docs say API access requires billing activation and pay-as-you-go.
+Not on its own. The Free plan covers limited Vibe and Studio use with no API usage, so API calls need pay-as-you-go or a paid plan.
 
 ### Does the Mistral API need a credit card?
 
-You need a payment method; the docs do not name cards specifically. They say to add a payment method to activate API access beyond Free mode. Pay-as-you-go is prepaid, and credits can also come from a gift code.
+Expect to add a payment method; the docs do not name cards specifically. The quickstart points to billing setup to add one. Pay-as-you-go is prepaid, and credits can also come from a gift code.
 
 ### Where do I find my Mistral API rate limits?
 

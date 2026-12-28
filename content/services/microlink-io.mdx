@@ -13,9 +13,9 @@ tags:
   - url to pdf
   - url to markdown
 freeTierDetails:
-  summary: Free forever, no card required. 25 requests per day with a free API key.
+  summary: Free forever, no card required. 5 requests per day, with a free API key available.
   limits:
-    - 25 requests per day (daily quota only, no monthly quota)
+    - 5 requests per day (daily quota only, no monthly quota)
     - Screenshot, PDF, and SDK included
     - 30-second request timeout
     - Up to 2 concurrent requests
@@ -40,7 +40,7 @@ whenToUse: >-
   Use Microlink when you need link previews, screenshots, or page metadata and
   do not want to run your own browser.
 whenNotToUse: >-
-  Avoid the free plan for anything with real traffic: 25 requests a day is a
+  Avoid the free plan for anything with real traffic: 5 requests a day is a
   hard cap, and requests pause when it is reached.
 bestFor:
   - link preview cards
@@ -48,12 +48,12 @@ bestFor:
   - website screenshots
   - prototypes and side projects
 avoidIf:
-  - you need more than 25 requests a day
+  - you need more than 5 requests a day
   - you need an uptime guarantee
   - you need a dedicated endpoint
 productionReadiness: prototype
-lastUpdated: 2026-11-23
-lastVerified: 2026-12-21
+lastUpdated: 2026-12-28
+lastVerified: 2026-12-28
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://microlink.io/'
@@ -67,6 +67,9 @@ sourceUrls:
   - 'https://microlink.io/'
 status: changed
 changes:
+  - date: 2026-12-28
+    kind: changed
+    note: 'Catalog correction: the pricing page and rate-limit docs list 5 requests per day on the free plan, not 25; no effective date is stated.'
   - date: 2026-11-23
     kind: changed
     note: Observed Free request timeout reduced from 60 to 30 seconds, with paid plans now listing 90 seconds; the effective date was not stated.
@@ -77,14 +80,14 @@ changes:
     kind: changed
     note: The catalog listed 25 requests per day; the pricing page now lists 100 requests per month on the free plan, used with a free API key.
 answer: >-
-  Microlink.io's free plan needs no card and allows 25 requests a day with no monthly quota, pausing at the limit with no overage fees.
+  Microlink.io's free plan needs no card and allows 5 requests a day with no monthly quota, pausing at the limit with no overage fees.
 
 ---
 You call the API with one HTTP GET request, so it works from a browser, cURL, or any language. A JavaScript SDK and a command line tool wrap the same API, and developers who need previews or screenshots will find it quick to try.
 
 ## What the free plan gives you
 
-The free plan costs $0 a month and needs no card. You sign up at dashboard.microlink.io and get a free API key with 25 requests per day. The pricing table shows the daily quota only, with no monthly quota. You get the same toolbox as Pro for screenshots, PDFs, metadata, markdown, search, insights, and the SDK. The Free request timeout is 30 seconds; paid plans list 90 seconds.
+The free plan costs $0 a month and needs no card. You sign up at dashboard.microlink.io and get a free API key with 5 requests per day. The pricing table shows the daily quota only, with no monthly quota. You get the same toolbox as paid plans for screenshots, PDFs, metadata, markdown, search, insights, and the SDK. The Free request timeout is 30 seconds; paid plans range from 30 to 90 seconds.
 
 One request is one API call to any Microlink endpoint. Responses served from the cache do not count against your quota. The free plan runs up to 2 concurrent requests, and support comes from the community.
 
@@ -92,13 +95,13 @@ One request is one API call to any Microlink endpoint. Responses served from the
 
 Microlink says you are never billed by surprise. It notifies you at 80% of usage. At 100%, requests pause until the next billing cycle or until you upgrade. There are no overage fees. The rate-limit docs clarify that Free API keys reset daily and exhausted quotas return HTTP 429; the `x-rate-limit-reset` header gives the reset time. Requests above two concurrent calls also return 429 with `ECONCURRENCY`, which calls for a short retry rather than waiting for the daily reset.
 
-Pro costs $49 a month for 46,000 requests a month, and it has no daily quota. Upgrades take effect immediately and are pro-rated. The published no-overage policy means exceeding the Free quota pauses requests instead of creating a usage bill.
+Hobby, the first paid plan, costs $19 a month for 2,000 requests a month. Upgrades take effect immediately and are pro-rated. The published no-overage policy means exceeding the Free quota pauses requests instead of creating a usage bill.
 
 ## Gotchas
 
-- 25 requests a day is small. Every call to any endpoint counts, so lean on the cache, since cached responses do not count.
+- 5 requests a day is very small. Every call to any endpoint counts, so lean on the cache, since cached responses do not count.
 - The free plan has a best-effort SLA, and the 99.9% SLA applies to paid plans.
-- Free uses the shared global edge cache. The rendered comparison includes custom cache keys on Free, although the Pro card still promotes that feature; the earlier claim that it is Pro-only is not supported by the current table.
+- Free uses the shared global edge cache, and the pricing comparison lists custom cache keys and a configurable TTL on Free, with a maximum TTL of 7 days.
 
 ## Alternatives in this atlas
 
@@ -110,7 +113,7 @@ Pro costs $49 a month for 46,000 requests a month, and it has no daily quota. Up
 
 ### Is Microlink free?
 
-Yes. The free plan is free forever and needs no credit card. You get 25 requests per day with screenshot, PDF, metadata, and SDK access.
+Yes. The free plan is free forever and needs no credit card. You get 5 requests per day with screenshot, PDF, metadata, and SDK access.
 
 ### What happens when I exceed the Microlink free quota?
 
@@ -118,4 +121,4 @@ Free requests return HTTP 429 until the daily reset or until you upgrade. Microl
 
 ### Does Microlink need an API key or credit card for the free plan?
 
-An API key unlocks 25 requests per day; unauthenticated access allows 5. Get a free key at dashboard.microlink.io. No credit card is needed.
+The free quota is 5 requests per day with or without a key. A free key from dashboard.microlink.io unlocks parameters such as ttl, headers and proxy. No credit card is needed.

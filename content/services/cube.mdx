@@ -16,26 +16,25 @@ tags:
   - mcp
 freeTierDetails:
   summary: >-
-    Free forever plan for Cube Cloud includes up to 5 workbooks and 1,000 requests per day, with no
-    dedicated deployment.
+    Free forever plan for Cube Cloud includes up to 5 workbooks, 2 Single-instance deployments, and
+    1,000 queries per day, with no credit card required.
   limits:
     - Up to 5 workbooks
-    - '1,000 requests per day'
-    - No dedicated deployment
+    - '1,000 queries per day across the account'
+    - 2 Single-instance deployments
+    - No Cluster deployment
     - Limited agent use; premium LLMs need a paid plan
   caveats:
-    - "The card requirement for the free offer is not confirmed in the cited public sources"
-    - "Enforcement of the listed free allowance is not confirmed in the cited public sources"
+    - Every deployment in the account pauses at the daily query limit until it resets at midnight UTC
+    - Single-instance deployments are for development and testing, with no high availability
     - SSO, workspace access controls and bring-your-own LLM are Enterprise features
     - Community support only; query history retained for one day
     - The Free plan is meant for hobbyists finishing small projects
   resetPeriod: daily
-  requiresCard: unknown
+  requiresCard: false
   freeTierType: always-free
-  hasHardCap: unknown
-  overageRisk: low
-  billingRiskNotes:
-    - 'The free offer is listed, but a strict stop and complete billing policy are not established in the cited public sources.'
+  hasHardCap: true
+  overageRisk: none
 quickstartSteps:
   - Select Get started on cube.dev and create your free account.
   - 'Connect your data source, or use the demo deployment to try it first.'
@@ -51,8 +50,8 @@ whenToUse: >-
   Use Cube when you want one governed set of metrics for dashboards, chat, and APIs on top of your
   data warehouse.
 whenNotToUse: >-
-  Avoid Cube if you need more than 5 workbooks or 1,000 requests a day without paying, or if you
-  need a dedicated deployment on the free plan.
+  Avoid Cube if you need more than 5 workbooks or 1,000 queries a day without paying, or if you
+  need a Cluster deployment on the free plan.
 bestFor:
   - developers
   - data engineers
@@ -61,11 +60,11 @@ bestFor:
 avoidIf:
   - need unlimited workbooks for free
   - need enterprise SSO
-  - need a dedicated deployment
+  - need a Cluster deployment
   - want a no-modeling dashboard tool
 productionReadiness: production-light
-lastUpdated: 2026-12-14
-lastVerified: 2026-12-21
+lastUpdated: 2026-12-28
+lastVerified: 2026-12-28
 popularityScore: 7
 usefulnessScore: 8
 officialUrl: 'https://cube.dev/'
@@ -74,6 +73,8 @@ sourceUrls:
   - 'https://cube.dev/pricing'
   - 'https://cube.dev/docs'
   - 'https://docs.cube.dev/docs/getting-started'
+  - 'https://docs.cube.dev/admin/deployment/deployment-types'
+  - 'https://docs.cube.dev/admin/deployment/limits'
 pricingUrl: 'https://cube.dev/pricing'
 changes:
   - date: '2026-10-21'
@@ -83,29 +84,29 @@ changes:
     kind: changed
     note: Aligned card requirement and limit enforcement flags with the scope and uncertainty of the cited policy evidence.
 answer: >-
-  Cube Cloud's free limits are five workbooks and 1,000 requests a day with no dedicated deployment, and the card rule and enforcement are not confirmed.
+  Cube Cloud's free plan needs no card, allows five workbooks, two Single-instance deployments and 1,000 queries a day, and pauses deployments at the daily limit.
 
 ---
 You work in the Cube web app, and you can reach the same metrics through SQL, REST, and GraphQL APIs or an MCP server. It suits data teams and developers who want governed metrics for dashboards, chat, and customer-facing analytics.
 
 ## What the free plan gives you
 
-The Free plan is called free forever on the pricing page. It is meant for hobbyists finishing small projects. You get up to 5 workbooks, and the daily request limit is 1,000. The Starter plan lifts the limit to 10K on shared compute or 50K on dedicated compute. Premium and Enterprise have no request limit.
+The Free plan is called free forever on the pricing page. It is for hobbyists finishing small projects. You need no credit card. You get up to 5 workbooks and 2 Single-instance deployments, which share 1,000 queries per day. On Starter, each Single-instance deployment gets 10,000 queries per day and each Cluster deployment 50,000. Premium and Enterprise have no daily query limit.
 
-Workbooks are where you explore data and then publish dashboards. The pricing page also lists a semantic model agent, a workbooks and dashboards agent, analytics chat, and an MCP server for AI agents. Free has limited agent use, and premium language models need a paid plan.
+The pricing page also lists a semantic model agent, a workbooks and dashboards agent, analytics chat, and an MCP server for AI agents. Free has limited agent use, and premium language models need a paid plan.
 
-The Free plan has no dedicated deployment listed. Support is by community channels. Starter costs $40 per developer per month. Premium costs $80 per developer per month.
+The Free plan has no Cluster deployment, the type Cube recommends for production. Support is by community channels. Starter costs $40 per developer per month. Premium costs $80 per developer per month.
 
 ## When you hit a limit
 
-The pricing page gives the limits but does not say what happens when you pass 1,000 requests in a day or add a sixth workbook. The page also does not state a card requirement for Free.
+When the account reaches 1,000 queries in a day, Cube pauses every deployment until the count resets at midnight UTC. Cube checks usage about once an hour, so a few queries over the limit can run first. Only data queries count. You cannot create a third deployment without upgrading. The pricing page does not say what happens when you add a sixth workbook.
 
 Paid plans are billed monthly by credit card through Stripe. If a payment keeps failing, Cube says the account may be restricted or suspended until the balance is paid.
 
 ## Gotchas
 
-- The daily request limit is 1,000 on Free and 10K on Starter with shared compute.
-- Dedicated deployment is not on the Free plan. It is priced by the hour on paid plans, separately from developer seats. Free query history lasts one day.
+- The 1,000 daily queries are shared by every deployment in the account, and all of them pause at the limit.
+- Cluster deployments are not on the Free plan. They are priced by the hour on paid plans, separately from developer seats. Free query history lasts one day.
 - Publishing a workbook as a dashboard is included; embedded dashboards and embedded analytics chat require Premium or Enterprise. SSO with SAML 2.0, workspace access control, and bring-your-own LLM are listed under Enterprise, not Free.
 
 ## Alternatives in this atlas
@@ -118,11 +119,11 @@ Paid plans are billed monthly by credit card through Stripe. If a payment keeps 
 
 ### Is Cube free?
 
-Yes. Cube Cloud has a free forever plan with up to 5 workbooks and 1,000 requests per day. Paid plans start at $40 per developer per month.
+Yes. Cube Cloud has a free forever plan with up to 5 workbooks and 1,000 queries per day, and no credit card is required. Paid plans start at $40 per developer per month.
 
-### How many requests does the Cube free plan allow?
+### How many queries does the Cube free plan allow?
 
-The Free plan has a daily request limit of 1,000. Starter raises it to 10K on shared compute or 50K on dedicated compute.
+The Free plan allows 1,000 queries per day across the account. Starter allows 10,000 per Single-instance deployment or 50,000 per Cluster deployment.
 
 ### Is Cube open source?
 
