@@ -1,0 +1,100 @@
+---
+title: Agent Parts
+description: >-
+  Agent Parts is a read-only directory API for finding AI developer tools and checking
+  their documented setup, authentication and access options.
+provider: Agent Parts
+domain: apis
+tags:
+  - developer-tools
+  - mcp-server
+  - api-discovery
+  - documentation
+freeTierDetails:
+  summary: >-
+    Public REST queries and the hosted MCP server are free, with no account,
+    API key, card, subscription or trial activation.
+  limits:
+    - 120 requests per minute per IP address shared across REST and MCP
+  caveats:
+    - Clients sharing a public IP draw from the same allowance
+    - Only public directory records are available, with no execution of listed products
+    - Third-party products may require separate credentials or charge for use
+  resetPeriod: per minute
+  requiresCard: false
+  freeTierType: always-free
+  hasHardCap: true
+  overageRisk: none
+  billingRiskNotes:
+    - 'Excess requests return HTTP 429 with Retry-After: 60 and incur no overage fees'
+quickstartSteps:
+  - 'Request https://agentparts.dev/api/v1/tools?category=mcp&auth=oauth&permission=optional&pairing=same without credentials.'
+  - Read a result's slug and append it to https://agentparts.dev/api/v1/tools/ to check its profile and documentation.
+  - Alternatively, connect a Streamable HTTP client to https://agentparts.dev/api/mcp and call search_tools followed by get_tool.
+whenToUse: >-
+  Use it to narrow a shortlist of integrations by documented capabilities before testing a vendor account.
+whenNotToUse: >-
+  Skip it when you need the selected service to execute a task or need a live permission check on a particular account.
+bestFor:
+  - Comparing MCP server access options
+  - Looking up setup references from a script or an agent
+avoidIf:
+  - You need to route calls to a third-party API
+  - You require a separate request budget for each user behind a shared IP
+productionReadiness: side-project
+lastUpdated: 2026-12-28
+lastVerified: 2026-12-28
+popularityScore: 2
+usefulnessScore: 4
+officialUrl: 'https://agentparts.dev/'
+docsUrl: 'https://agentparts.dev/data/mcp/'
+pricingUrl: 'https://agentparts.dev/data/#free-access'
+sourceUrls:
+  - 'https://agentparts.dev/data/'
+  - 'https://agentparts.dev/data/mcp/'
+changes:
+  - date: '2026-12-28'
+    kind: new
+    note: Added the public Agent Parts directory API and its shared REST and MCP request limit.
+answer: >-
+  Agent Parts offers free REST and MCP directory lookups with no card and no overage fees, sharing a hard cap of 120 requests per minute per IP address.
+---
+
+Suppose you want a coding assistant to inspect issues without changing them. An integration may support OAuth in one deployment and read-only access in another. Agent Parts lets you narrow the list before you create an account with a provider.
+
+## What the free plan gives you
+
+Use the public JSON API to look up tools by task, category or interface. For the issue reader, filter for MCP servers with OAuth and an optional read-only mode. Add the `pairing=same` filter to keep entries that document those options on the same connection. Pick a slug from the results and read the corresponding profile for the setup instructions, review date and links to the publisher's documentation.
+
+An assistant can make the same lookup through the hosted Model Context Protocol server. The `search_tools` and `get_tool` calls read public records. Neither path requires an account, API key, card or trial activation.
+
+## When you hit a limit
+
+The REST API and the MCP service share a limit of 120 requests per minute per IP address. A background script and an editor on the same office network can draw from the same allowance. Switching clients may leave you with exactly the same problem.
+
+An excess request returns HTTP 429 with a `Retry-After` value of 60 seconds. Pause the queue for that minute before retrying. Agent Parts does not charge for the excess requests.
+
+## Gotchas
+
+- A read-only option may require a configuration step. Check the linked instructions before granting an assistant access to a repository.
+- Keep tokens and private issue text out of search terms. REST queries appear in URLs and can end up in logs.
+- The free lookup covers the directory. A listed provider can require its own account, subscription or usage fees.
+
+## Alternatives in this atlas
+
+- [Context7](/services/context7/) retrieves library documentation for a coding assistant once you know which library you need.
+- [Exa](/services/exa/) can search the wider web when the tool you want is missing from a directory.
+
+## Questions people ask
+
+### Can I test a lookup without installing an MCP client?
+
+Yes. Send a plain GET request to the public search endpoint and follow the returned documentation link. A browser can also make the request with credentials omitted.
+
+### Does switching from REST to MCP double my quota?
+
+No. Both interfaces count against the same IP limit. If several jobs use the same public address, coordinate retries across them.
+
+### Can the server check my actual account permissions?
+
+No. The returned profile describes documented behavior. The server cannot access your account, install the listed product or perform a test operation on your behalf.
