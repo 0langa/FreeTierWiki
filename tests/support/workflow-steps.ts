@@ -41,6 +41,12 @@ export function runStep(script: string, { cwd, env }: { cwd: string; env: Record
   }
 }
 
+/**
+ * GitHub's runners ship `jq`; a contributor's PC, above all on Windows, often does not. Tests of steps that call it
+ * use `it.skipIf(jqMissing)`: they are skipped on such a PC, while in CI a missing `jq` still fails them.
+ */
+export const jqMissing = !process.env.CI && spawnSync("bash", ["-c", "command -v jq"]).status !== 0;
+
 /** Writes an executable script into `dir`, for fake commands placed first on PATH. */
 export function writeExecutable(dir: string, name: string, body: string) {
   fs.mkdirSync(dir, { recursive: true });

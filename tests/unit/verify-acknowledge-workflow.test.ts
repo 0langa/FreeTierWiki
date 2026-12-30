@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { HASH_VERSION } from "../../scripts/verify/lib/source-snapshot.mjs";
-import { readWorkflow, runStep, stepScript, workflowStep, writeExecutable } from "../support/workflow-steps";
+import { jqMissing, readWorkflow, runStep, stepScript, workflowStep, writeExecutable } from "../support/workflow-steps";
 
 const workflow = readWorkflow("acknowledge-review.yml");
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -88,14 +88,14 @@ describe("Find the review records", () => {
     return { ...result, output: read(env.GITHUB_OUTPUT), summary: read(env.GITHUB_STEP_SUMMARY), records: read(path.join(env.RUNNER_TEMP, "records.txt")) };
   };
 
-  it("lists the records files the merged PR adds or changes", () => {
+  it.skipIf(jqMissing)("lists the records files the merged PR adds or changes", () => {
     const result = run("95");
     expect(result.status, result.stderr).toBe(0);
     expect(result.records).toBe("docs/reviews/2026-12-08-pricing-94.json\ndocs/reviews/2026-11-23-pricing-review.json\n");
     expect(result.output).toBe(`commit=${commit}\nrecords=2\n`);
   });
 
-  it("ends quietly without a records file and fails for an unmerged PR or a bad number", () => {
+  it.skipIf(jqMissing)("ends quietly without a records file and fails for an unmerged PR or a bad number", () => {
     const none = run("97");
     expect(none.status, none.stderr).toBe(0);
     expect(none.output).toBe(`commit=${commit}\nrecords=0\n`);
@@ -110,7 +110,7 @@ describe("Find the review records", () => {
   });
 });
 
-it("lists every reviewed entry except unresolved ones, once each", () => {
+it.skipIf(jqMissing)("lists every reviewed entry except unresolved ones, once each", () => {
   const checkout = path.join(dir, "checkout");
   fs.mkdirSync(path.join(checkout, "docs/reviews"), { recursive: true });
   const files: Record<string, unknown> = {
@@ -131,7 +131,8 @@ it("lists every reviewed entry except unresolved ones, once each", () => {
   expect(fs.readFileSync(env.GITHUB_OUTPUT, "utf8")).toBe("count=3\n");
 });
 
-describe("Acknowledge on freshness-data", () => {
+// Each test starts dozens of git processes, which takes seconds on Windows.
+describe("Acknowledge on freshness-data", { timeout: 60_000 }, () => {
   const script = stepScript(workflowStep(workflow, "Acknowledge on freshness-data"));
   const source = { state: "ok", hash: "h1", hashVersion: HASH_VERSION, markupHash: "m1", url: "https://a.test/pricing", checkedAt: "2026-12-07T20:00:00Z", changedAt: "2026-12-07T20:00:00Z", failures: 0, flaps: 0 };
   // services/b changed after its review date, so the acknowledgement refuses it.
