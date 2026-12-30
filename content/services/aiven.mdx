@@ -16,18 +16,20 @@ tags:
   - open-source
 freeTierDetails:
   summary: >-
-    Always-free plans for PostgreSQL, OpenSearch, Kafka, and Valkey with
-    no credit card. The PostgreSQL plan has 1 CPU, 1 GB RAM, and 1 GB storage.
-    A separate 30-day trial with credits covers paid plans.
+    Always-free plans for PostgreSQL, OpenSearch, and Valkey with no credit
+    card. The PostgreSQL plan has 1 CPU, 1 GB RAM, and 1 GB storage. The free
+    Kafka plan ends on 16 January 2027. A separate 30-day trial with credits
+    covers paid plans.
   limits:
     - '1 CPU, 1 GB RAM per VM (PostgreSQL Free plan)'
     - '1 GB total storage (PostgreSQL Free plan)'
-    - 'Kafka Free plan: up to 250 KiB/s throughput, retention up to 3 days'
+    - 'Kafka Free plan, until 16 January 2027: up to 250 KiB/s throughput, retention up to 3 days'
     - 'OpenSearch Free plan: 20 GB storage, 4 GB RAM, up to 20 shards'
     - One free service per service type per account
     - Cannot choose cloud or region on PostgreSQL Free
   caveats:
-    - The Aiven free-tier page says the Kafka free tier is being retired on 16 January 2027, though the pricing pages still list Kafka as free
+    - On 16 January 2027 Aiven powers off the remaining free Kafka services and deletes their data for good; the pricing pages still list Kafka as free
+    - A free Kafka service powers off after 24 hours without traffic, and its topic data is lost; only the configuration is kept
     - The MySQL Free tier is retired; new MySQL services start on the Developer plan at $5 a month
     - Aiven can power off free services with no initial usage in their first few hours, or after a notice when activity stops; you can power them back on
     - Free services are a single node, with capped throughput and connection limits, and no high availability
@@ -45,12 +47,13 @@ whenToUse: >-
   high availability, or more room.
 whenNotToUse: >-
   Skip it for production apps or anything that must stay up, since Aiven can
-  power off idle free services. PostgreSQL Free does not let you pick a cloud
-  or region, and accounts can run only one free service of each type.
+  power off idle free services, and for a new Kafka project, since that free
+  plan is ending. PostgreSQL Free does not let you pick a cloud or region, and
+  accounts can run only one free service of each type.
 bestFor:
   - Learning and tutorials
   - Prototypes and side projects
-  - Trying managed Kafka or OpenSearch
+  - Trying managed OpenSearch or Valkey
 avoidIf:
   - You need production uptime on a free plan
   - You need to choose the cloud or region for PostgreSQL Free
@@ -58,27 +61,35 @@ avoidIf:
 quickstartSteps:
   - 'Sign up for a free Aiven account at aiven.io. No payment details are needed.'
   - 'Open the Aiven Console and choose to create a new service.'
-  - 'Pick a service type such as PostgreSQL, Kafka, OpenSearch, or Valkey, then select the Free plan. For PostgreSQL Free, you cannot choose a cloud or region.'
+  - 'Pick PostgreSQL, OpenSearch, or Valkey, then select the Free plan. For PostgreSQL Free, you cannot choose a cloud or region.'
   - 'Wait for the service to start, then open its overview page to find the connection details.'
   - 'Connect with the standard client for that service, for example `psql` with the service URI for PostgreSQL.'
 productionReadiness: prototype
-lastUpdated: 2026-12-21
-lastVerified: 2026-12-28
+lastUpdated: 2026-12-30
+lastVerified: 2026-12-30
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://aiven.io/'
 docsUrl: 'https://docs.aiven.io/docs/'
 pricingUrl: 'https://aiven.io/pricing'
 sourceUrls:
-  - 'https://aiven.io/pricing/kafka'
-  - 'https://aiven.io/pricing/opensearch'
   - 'https://aiven.io/pricing'
   - 'https://aiven.io/free-tier'
   - 'https://aiven.io/docs/platform/concepts/free-plan'
+  - 'https://aiven.io/changelog/80a60d9c-3222-4c8c-9d36-3fd64fd116b3'
+  - 'https://aiven.io/docs/products/kafka/free-tier/kafka-free-tier'
+  - 'https://aiven.io/pricing/kafka'
+  - 'https://aiven.io/pricing/opensearch'
   - 'https://aiven.io/docs/products/postgresql/get-started'
   - 'https://aiven.io/free-mysql-database'
+  - 'https://aiven.io/docs/products/kafka/free-tier/create-free-tier-kafka-service'
+  - 'https://aiven.io/free-kafka'
+  - 'https://aiven.io/docs/platform/concepts/service-power-cycle'
 status: changed
 changes:
+  - date: 2026-12-17
+    kind: changed
+    note: "Aiven announced that its free Kafka tier ends on 16 January 2027. Remaining free Kafka services are powered off that day and their data is deleted. PostgreSQL, OpenSearch, and Valkey remain free."
   - date: 2026-11-10
     kind: changed
     note: "Aiven has retired the MySQL Free tier, so new MySQL services start on the Developer plan at $5 a month. PostgreSQL, Kafka, OpenSearch, and Valkey remain free."
@@ -86,28 +97,30 @@ changes:
     kind: changed
     note: "Updated the Upstash alternative to its current Redis and HTTP queue offerings."
 answer: >-
-  Aiven's always-free plans for PostgreSQL, OpenSearch, Kafka, and Valkey need no card, though Aiven says Kafka's is being retired on 16 January 2027, and idle free services can be powered off.
+  Aiven's always-free plans for PostgreSQL, OpenSearch, and Valkey need no card but can be powered off when idle, and its free Kafka plan ends on 16 January 2027, when Aiven deletes the data of services still on it.
 
 ---
 You create and manage services in the Aiven Console, and you can also use the CLI, API, or Terraform provider. It suits learners and small projects that want a real managed database.
 
 ## What the free plan gives you
 
-The Free plan costs $0 per month and has no time limit. You get a free service for PostgreSQL, Kafka, OpenSearch, or Valkey. You can run one free service per type on each account. The MySQL Free tier is retired, so new MySQL services start on the Developer plan at $5 a month.
+The Free plan costs $0 per month and has no time limit for PostgreSQL, OpenSearch, and Valkey. The free Kafka plan ends on 16 January 2027. Each account gets one free service per type. The MySQL Free tier is retired, so new MySQL services start on the Developer plan at $5 a month.
 
-The PostgreSQL Free plan has 1 CPU, 1 GB of RAM, and 1 GB of total storage. Kafka allows up to 250 KiB/s of throughput, with retention up to 3 days and up to 5 topics with 2 partitions each. OpenSearch gets 20 GB of storage, 4 GB of RAM, and up to 20 shards. For PostgreSQL Free, you cannot pick the cloud or region, and the pricing table lists a single backup for disaster recovery. The 30-day trial is separate and uses credits for paid plans.
+The PostgreSQL Free plan has 1 CPU, 1 GB of RAM, and 1 GB of total storage. OpenSearch gets 20 GB of storage, 4 GB of RAM, and up to 20 shards. Until it ends, Kafka allows up to 250 KiB/s of throughput, retention up to 3 days, and 5 topics with 2 partitions each. For PostgreSQL Free, you cannot pick the cloud or region, and the pricing table lists a single backup for disaster recovery. The 30-day trial is separate and uses credits for paid plans.
 
 ## When you hit a limit
 
-Free services run on a fixed setup, so you cannot scale them in place. Throughput and connections are capped. To get more, you add a payment method to the billing group and upgrade to a paid plan. The upgrade keeps your data and connection details.
+Free services have a fixed setup with capped throughput and connections. To get more, you add a payment method and upgrade to a paid plan, which keeps your data and connection details.
 
-The bigger risk is idle services. Aiven can power off a free service that shows no initial usage in its first few hours, or one whose activity stops, after a notice. You can power it back on at any time. Aiven's free-tier page says the Kafka free tier is being retired on 16 January 2027, though pricing pages still list it. Aiven can also shut services down if they break its acceptable use policy.
+The bigger risk is idle services. Aiven can power off a free service that shows no initial usage in its first few hours, or one whose activity stops, after a notice. Powering it back on restores the latest backup. Kafka is the exception: its topic data is lost at shutdown.
+
+On 16 January 2027 Aiven powers off every remaining free Kafka service and deletes its data for good. Upgrade to the paid Developer tier or copy your data out before then.
 
 ## Gotchas
 
 - Free services are single node and have no high availability, so treat them as learning and prototype tools.
 - PostgreSQL Free does not let you choose the cloud or region, and has no integrations or connection pooling; check the product-specific plan before assuming those restrictions apply to another engine. OpenSearch Free cannot select a cloud or region and excludes role-based access control and imports from custom repositories.
-- Deleting a free service removes its data, though you can create a new free service later.
+- A free Kafka service powers off after 24 hours without traffic. You can bring it back with the same configuration, but the topic data is gone.
 
 ## Alternatives in this atlas
 
@@ -119,7 +132,7 @@ The bigger risk is idle services. Aiven can power off a free service that shows 
 
 ### Is Aiven free?
 
-Yes. Aiven has always-free plans for PostgreSQL, Kafka, OpenSearch, and Valkey, with no trial period and no expiry date. The MySQL Free tier is retired, and Aiven says the Kafka free tier is being retired on 16 January 2027.
+Yes. Aiven has always-free plans for PostgreSQL, OpenSearch, and Valkey, with no trial period and no expiry date. The MySQL Free tier is retired, and the free Kafka tier ends on 16 January 2027.
 
 ### Does the Aiven free tier need a credit card?
 
@@ -127,4 +140,4 @@ No. You can sign up and create a free service with no payment details. You are n
 
 ### Will Aiven shut down my free database?
 
-It can. Aiven reserves the right to power off free services with no initial usage in their first few hours, and services with no continued activity after a notification. You can power the service back on at any time.
+It can. Aiven reserves the right to power off free services with no initial usage in their first few hours, and services with no continued activity after a notification. You can power the service back on, but Aiven deletes services that stay off for more than 180 days.
