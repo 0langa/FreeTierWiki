@@ -2,7 +2,7 @@
 title: Libraries.io
 description: >-
   Libraries.io provided search and an API for open source package metadata.
-  Its homepage and API documentation now redirect to Sonar.
+  It announced the shutdown of its site and API for 30 November 2026.
 provider: Libraries.io
 domain: devops
 tags:
@@ -14,84 +14,91 @@ tags:
   - licenses
 freeTierDetails:
   summary: >-
-    Libraries.io previously offered registered users 60 API requests per minute.
-    Its documentation now redirects to Sonar, and current free access is unconfirmed.
+    Libraries.io announced the shutdown of its site and API for 30 November 2026.
+    Registered users previously had 60 free API requests per minute.
   limits:
-    - Historical limit of 60 API requests per minute per key
-    - Current API access and new registrations are unconfirmed
+    - No free access for new users; the homepage redirects to Sonar
+    - Former limit of 60 API requests per minute per key
   caveats:
+    - The notice to API users said requests would fail and API keys would stop working after 30 November 2026
     - The homepage and API documentation redirect to a Sonar product page
-    - No Libraries.io page is available to confirm current terms
   resetPeriod: minute
   requiresCard: unknown
   freeTierType: always-free
   hasHardCap: unknown
-  overageRisk: low
+  overageRisk: none
 quickstartSteps:
-  - Check whether the Libraries.io API documentation has returned before starting an integration.
-  - Confirm that you can obtain an account and API key under current terms.
-  - Verify current rate limits before relying on the historical allowance.
+  - Find the scripts, badges, and dashboards that still call Libraries.io.
+  - Choose a replacement for the package data you use. The shutdown notice suggests deps.dev.
+  - Remove the old API key and treat redirects from libraries.io as errors.
 whenToUse: >-
-  Consider it only if you already have working API access and can confirm the terms.
+  Read this entry to understand an old integration. There is no free access to
+  sign up for.
 whenNotToUse: >-
-  Avoid it for a new integration that needs a confirmed free package search API.
+  Avoid it for any new integration, and move existing ones to another source of
+  package metadata.
 bestFor:
-  - open source maintainers
-  - developers
-  - researchers
+  - maintainers who are replacing an old integration
 avoidIf:
-  - you need a confirmed free package search API
-  - you need more than 60 API requests a minute
-  - you need a confirmed current route to commercial dependency insights
+  - you need a working package search API
+  - you need a new API key
 productionReadiness: prototype
-lastUpdated: 2026-12-21
-lastCheckAttempt: 2026-12-28
-lastVerified: 2026-11-16
+status: ended
+lastUpdated: 2026-12-30
+lastVerified: 2026-12-30
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://libraries.io/'
 docsUrl: 'https://libraries.io/api'
 sourceUrls:
-  - 'https://libraries.io/about'
   - 'https://libraries.io/api'
   - 'https://libraries.io/'
+  - 'https://github.com/badges/shields/issues/12320'
+  - 'https://github.com/librariesio/libraries.io/issues/3625'
 pricingUrl: 'https://libraries.io/api'
+changes:
+  - date: 2026-11-30
+    kind: ended
+    note: "Libraries.io told API users that it would shut down its site and API on 30 November 2026. The homepage now redirects to Sonar."
 answer: >-
-  Libraries.io previously offered registered users 60 free API requests per minute, but its homepage and API documentation now redirect to Sonar and current access is unconfirmed.
+  Libraries.io told its API users that the site and API would be shut down on 30 November 2026, and its homepage now redirects to Sonar, so the former free API allowance is gone.
 
 ---
-At the latest check the Libraries.io homepage and API documentation redirected to the SonarQube Advanced Security page. That page does not explain whether existing API keys work or whether new users can register.
+Libraries.io was a search engine and API for open source packages from many package managers. It announced its shutdown for 30 November 2026, and its homepage and API documentation now redirect to a Sonar product page.
 
 ## What the free plan gives you
 
-Libraries.io previously let developers search open source packages and request metadata with an API key. The last readable API documentation advertised free registered access. Users could look up package licenses and languages across package managers, then use an account key to query package metadata from a script. The former site also offered limited dependency insights. Those details describe the earlier service. The redirect leaves no public documentation at the cited addresses to confirm what a new account would receive today.
+Nothing for new users. The notice that Libraries.io sent to API users said that the site and the API would shut down on 30 November 2026, that API requests would fail after that date, and that existing keys would stop working. A Shields.io maintainer [quoted the notice](https://github.com/badges/shields/issues/12320) when the project planned to retire its Libraries.io badges.
+
+Before that, a registered account came with an API key and 60 requests per minute. Developers used it to look up the licenses, versions, and languages of packages, or to query package metadata from a script. The [source code of the site](https://github.com/librariesio/libraries.io) is still public on GitHub.
 
 ## When you hit a limit
 
-The historical API limit was 60 requests per minute per key, which no current page confirms. Confirm the current limit before writing a client that depends on this behavior. If you have an existing integration, check that it still receives package metadata before processing its responses. A redirect to a product page can return a successful HTTP status even when there is no usable package data. Check the response format and avoid forwarding your API key to the redirect destination.
+There is no allowance left to plan around. The API address still answers, but a request without a key gets an error, and there is no page left where you could register for one. In the project's [issue tracker](https://github.com/librariesio/libraries.io/issues/3625), a user with a key reports that requests are refused.
+
+An old integration may not fail in an obvious way. A redirect to a product page can return a successful status with no package data in it. Check the response format, and do not forward your API key to the redirect destination.
 
 ## Gotchas
 
-- The redirect alone does not establish that the API has shut down.
+- Badges, bots, and dashboards that relied on Libraries.io may show stale or missing data, so check where your project still calls it.
 - Sonar’s product page does not offer a replacement signup path for the same free API.
-- The historical figures here come from earlier documentation that is no longer published, so confirm them before relying on them.
+- The shutdown notice was sent by email. The Libraries.io site itself redirects without an explanation.
 
 ## Alternatives in this atlas
 
+- [NewReleases.io](/services/newreleases/): when you want to know about new versions of the packages you use.
 - [Aikido](/services/aikido/): when you want security scanning of your own repositories and dependencies.
-- [Gemfury](/services/gemfury/): when you want to host your own packages, not search public ones.
-- [JitPack](/services/jitpack-io/): when you want to build and serve JVM libraries from Git.
 
 ## Questions people ask
 
-### Is Libraries.io free?
+### Is Libraries.io still free?
 
-The former API documentation advertised free access. Current signup and access for existing accounts remain unconfirmed.
-
-### What is the Libraries.io API rate limit?
-
-The last published limit we could confirm was 60 requests per minute per API key. The documentation now redirects to Sonar.
+No. Libraries.io announced that its site and API would shut down on 30 November 2026, and new users can no longer register.
 
 ### Does the Libraries.io API still work?
 
-No current page confirms it. The homepage and API documentation redirect to Sonar, so test your key before relying on it.
+Do not rely on it. The notice said API keys would stop working after 30 November 2026, and a user reports that requests with a key are refused.
+
+### What can I use instead of Libraries.io?
+
+The shutdown notice suggests [deps.dev](https://deps.dev/), which has a free API for package metadata, dependency graphs, and security advisories. For alerts about new versions, NewReleases.io tracks several package registries.
