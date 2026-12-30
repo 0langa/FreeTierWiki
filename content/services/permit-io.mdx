@@ -14,24 +14,23 @@ tags:
   - access-control
 freeTierDetails:
   summary: >-
-    Community tier is free forever with up to 1,000 monthly active users, 20
-    tenants, unlimited authorization queries, and unlimited PDP instances.
+    Community tier is free with no time limit for up to 1,000 monthly active
+    identities and 20 tenants, with unlimited authorization queries, and unlimited PDP instances.
   limits:
-    - '1,000 monthly active users (MAU)'
+    - '1,000 monthly active identities (MAI), counting people, services and agents that get a decision'
     - 20 tenants, 25 roles, 3 environments
     - Unlimited authorization queries, projects, and PDP instances
     - 14-day audit/decision log retention
     - 2,000 role assignments, 2,000 resource instances, 2,000 relationship tuples
   caveats:
     - Cloud uptime and the support SLA are listed as best effort, with community Slack as the support channel
-    - Compliance support (SOC 2 report, HIPAA BAA) and multi-cloud or on-prem deployment options are listed under Enterprise
-    - Only a single deployment region is listed for the Community tier
+    - No SOC 2 report or data processing agreement on Community; SSO, SCIM, a HIPAA BAA and hosted, dedicated or on-prem deployment are Enterprise items
     - Cloud PDP has per-IP rate limits despite unlimited authorization volume
-    - Free card requirement and MAU/object over-limit behavior are not confirmed
+    - Past the Community limit decisions keep working, and after 30 days' notice policy changes pause until you upgrade
   resetPeriod: monthly
-  requiresCard: unknown
+  requiresCard: false
   freeTierType: always-free
-  hasHardCap: unknown
+  hasHardCap: false
   overageRisk: low
 quickstartSteps:
   - Sign up at app.permit.io with a Google, GitHub, or Microsoft account.
@@ -44,18 +43,18 @@ whenToUse: >-
   dashboard and enforced by a small SDK call, and your app fits within the
   Community limits.
 whenNotToUse: >-
-  Avoid the Community tier if you have more than 1,000 monthly active users,
+  Avoid the Community tier if you have more than 1,000 monthly active identities,
   more than 20 tenants, or need compliance reports or a support SLA.
 bestFor:
   - SaaS products
   - multi-tenant apps
   - proofs of concept for access control
 avoidIf:
-  - you expect more than 1,000 monthly active users on the free tier
+  - you expect more than 1,000 monthly active identities on the free tier
   - you need a support SLA or compliance reports
   - you need on-premises deployment without a paid plan
 productionReadiness: production-light
-lastUpdated: 2026-11-02
+lastUpdated: 2026-12-30
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://permit.io'
@@ -65,33 +64,35 @@ sourceUrls:
   - 'https://permit.io/pricing'
   - 'https://docs.permit.io'
   - 'https://docs.permit.io/quickstart/'
-lastVerified: 2026-12-28
+lastVerified: 2026-12-30
 pricingUrl: 'https://permit.io/pricing'
 changes:
   - date: 2026-10-21
     kind: changed
     note: "Qualified Community card and object enforcement, and separated unlimited query volume from managed-PDP rate and policy-model limits."
 answer: >-
-  Permit.io's Community tier is free up to 1,000 monthly active users and 20 tenants, with best-effort support, and both the card rule and over-limit behavior are not confirmed.
+  Permit.io's Community tier is free with no card for up to 1,000 monthly active identities and 20 tenants, with best-effort support, and past the limit decisions keep working while policy changes pause after 30 days' notice.
 
 ---
 You set up roles, resources, and users in the Permit dashboard, or through the API and Terraform. Your backend then calls an SDK function such as `permit.check()` to ask if a user may do an action. It suits developers who want to stop hand-writing permission code.
 
 ## What the free plan gives you
 
-The Community plan is labeled free forever. It allows 1,000 monthly active users and 20 tenants. You can define 25 roles, 50 resource types, and 5 condition sets, with 2,000 role assignments, 2,000 resource instances, and 2,000 relationship tuples. You also get 20 groups and 3 environments.
+The Community plan is free with no card and no time limit. It allows 1,000 monthly active identities and 20 tenants. An identity is a person, service, or agent that gets at least one decision in the month. You can define 25 roles, 50 resource types, and 5 condition sets, with 2,000 role assignments, 2,000 resource instances, and 2,000 relationship tuples. You also get 20 groups and 3 environments.
 
 Authorization queries, projects, and PDP instances have no limit. The PDP is the service that answers permission checks, and you can run it yourself. The plan supports RBAC, ABAC, ReBAC, and PBAC through the UI, API, SDK, or infrastructure-as-code. Audit logs are kept for 14 days.
 
 ## When you hit a limit
 
-The pricing page does not say what happens when you pass a Community limit, such as 1,000 monthly active users. It lists the Enterprise plan as the step above, with no limits on active users and tenants. Pricing for that plan is by contact. Community is free forever, but the reviewed sources do not explicitly confirm its card policy or MAU/object enforcement. Cloud PDP returns HTTP 429 above per-IP rate limits, including 1,000 checks/minute on `/allowed`. Self-hosted Edge PDP has no built-in rate limit.
+The pricing page says decisions keep working on every plan when you go over. On Community you get 30 days' notice, and then policy changes pause until you upgrade, while your PDPs keep deciding on the last policy.
+
+The next step up is Pro, from $600 a month billed annually, for up to 12,000 identities. It is for companies under 500 people that pay by card. Enterprise is priced by contract, for larger companies, the public sector, or buyers who need a contract or SSO. Cloud PDP returns HTTP 429 above per-IP rate limits, including 1,000 checks/minute on `/allowed`. Self-hosted Edge PDP has no built-in rate limit.
 
 ## Gotchas
 
-- Role assignments, resource instances, and relationship tuples each have a listed allowance of 2,000. The pricing page does not specify enforcement at these object limits.
+- Role assignments, resource instances, and relationship tuples each have a listed allowance of 2,000, so data-heavy permission models can reach those before the identity limit.
 - Unlimited authorization queries describe volume. Cloud PDP is rate-limited and supports RBAC/ReBAC; ABAC requires running an Edge PDP.
-- Compliance support, such as the SOC 2 report and HIPAA BAA, and on-prem or multi-cloud deployment are listed under Enterprise. The page does not say which plans include SSO.
+- Community includes no SOC 2 report or data processing agreement. Pro adds both, while SSO, SCIM, a HIPAA BAA, and on-prem deployment are Enterprise items.
 
 ## Alternatives in this atlas
 
@@ -103,12 +104,12 @@ The pricing page does not say what happens when you pass a Community limit, such
 
 ### Is Permit.io free?
 
-Yes. The Community plan is free forever and covers up to 1,000 monthly active users and 20 tenants.
+Yes. The Community plan is free with no time limit for up to 1,000 monthly active identities and 20 tenants.
 
 ### Does Permit.io need a credit card?
 
-The reviewed pricing and setup pages do not explicitly confirm whether a card is required for Community. A missing payment step in the guide is not a no-card guarantee.
+No. The pricing page says the Community plan needs no card and has no time limit.
 
 ### What happens if I go over the Permit.io free limits?
 
-The pricing page does not say. It lists Enterprise as the plan with no limits on monthly active users and tenants.
+Your decisions keep working. On Community you get 30 days' notice, and then policy changes pause until you upgrade.

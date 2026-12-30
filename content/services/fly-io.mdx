@@ -30,6 +30,7 @@ freeTierDetails:
     - Exceeding $5 removes the allowance and bills all usage for that month, not just the excess
     - A voluntary upgrade also bills the whole month from the first cent
     - Adding a card alone keeps the Free plan and its limits
+    - Without a card, each Machine is stopped after 5 minutes of continuous runtime
     - Dedicated IPv4, static egress IPs, extensions and linked organizations are excluded
   resetPeriod: monthly
   requiresCard: true
@@ -61,8 +62,8 @@ avoidIf:
   - you cannot add a card for ongoing usage
   - you need team members on Free
 productionReadiness: production-light
-lastUpdated: 2026-12-28
-lastVerified: 2026-12-28
+lastUpdated: 2026-12-30
+lastVerified: 2026-12-30
 popularityScore: 8
 usefulnessScore: 8
 officialUrl: 'https://fly.io/'
@@ -76,6 +77,9 @@ sourceUrls:
 status: changed
 pricingUrl: 'https://docs.fly.io/about/pricing'
 changes:
+  - date: 2026-12-30
+    kind: changed
+    note: 'Catalog correction: while using the no-card $1 credit, each Machine is stopped after 5 minutes of continuous runtime.'
   - date: '2026-11-23'
     kind: changed
     note: >-
@@ -100,7 +104,7 @@ Fly.io runs apps from container images as Machines. You use the flyctl command l
 
 ## What the free plan gives you
 
-New accounts start on Free: one-time $1 without a card, expiring after 7 days. A card enables $5 monthly, fully available immediately and renewed on the 1st; remaining $1 is spent first.
+New accounts start on Free: one-time $1 without a card, expiring after 7 days. A card enables $5 monthly, fully available immediately and renewed on the 1st; remaining $1 is spent first. While you use the $1 credit without a card, each Machine stops after 5 minutes of continuous runtime.
 
 Allowances cover Machines, volumes/snapshots, transfer, Sprites and one $4/month Developer Managed Postgres cluster. Limits: 3 Machines, 5 GB/volume, 3 Sprites, one Free organization/card. Performance Machines, other Postgres plans, Tigris/Upstash extensions, dedicated IPv4, static egress and linked organizations are excluded.
 
@@ -110,7 +114,7 @@ All plans separately include first 10 GB monthly snapshots, first 10 single-host
 
 The $5 is not a spending cap. At $1 remaining, Fly emails; exhaustion automatically moves the organization to the Developer plan and bills the entire month's usage from the first cent. Voluntary upgrades have the same effect.
 
-Without a card, $1 exhaustion or seven-day expiry blocks new resources and triggers email. Existing-resource behavior is unspecified; former trial stop/deletion rules should not be assumed.
+Without a card, $1 exhaustion or seven-day expiry blocks new resources and triggers email. What happens to existing resources then is unspecified; former trial deletion rules should not be assumed.
 
 The smallest continuously running Machine costs $2.19/30 days in Ashburn/Secaucus, plus transfer; regions differ. Stopped root filesystems cost $0.15/GB/month. Volumes cost $0.15/provisioned GB/month, including detached or stopped-machine volumes.
 

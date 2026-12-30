@@ -11,42 +11,42 @@ tags:
   - rate limits
   - tokens
 freeTierDetails:
-  summary: The Free tier applies when you have no payment method linked. Rate limits depend on the model.
+  summary: >-
+    Free API use has ended. Every account needs a linked payment method and
+    purchased credits before it can call the API.
   limits:
-    - 20 requests/day for each listed free Preview model
-    - 20 requests/minute for those models
-    - 200,000 tokens/day for those models
+    - No free API requests; calls without a payment method or credits return HTTP 402
+    - 60 requests/minute and 12,000 requests/day each for paid use of gpt-oss-120b and gemma-4-31B-it
+    - 20 million tokens/day across all models on the Developer Tier
   caveats:
-    - Request and token caps both apply
-    - Model availability and limits may change
-    - Linking a payment method moves the account to the Developer tier
-  resetPeriod: minute or day
-  requiresCard: false
+    - The console still names a plan Free, but it needs a payment method and purchased credits to run requests
+    - Usage is billed per token
+    - The models in the rate-limit table are Preview models and may be removed at short notice
+  requiresCard: true
   freeTierType: always-free
   hasHardCap: true
   overageRisk: low
   billingRiskNotes:
-    - The no-card Free tier enforces rate limits. Accounts with payment methods use a separate tier.
+    - API calls spend purchased credits, and stop with HTTP 402 when none are left.
 quickstartSteps:
-  - Create an account without linking a payment method.
-  - Get an API key and choose a model in the current Free rate table, rather than assuming the generic quickstart model is free.
-  - Send a small test request.
-  - Handle limit errors and read the rate headers.
+  - Treat SambaCloud as a paid API, since no free requests are offered.
+  - Create an account, then link a payment method and purchase credits on the Billing page.
+  - Create an API key and choose a model from the current rate-limit and pricing tables.
+  - Send a small test request, then handle HTTP 402 and rate limit errors and read the rate headers.
 whenToUse: >-
-  Use SambaCloud to evaluate hosted inference across supported models with
-  explicit no-card rate limits.
+  Consider SambaCloud only when paying for hosted inference with purchased
+  credits suits you.
 whenNotToUse: >-
-  Choose another service or tier when you need a larger daily request
-  budget or a particular model that is absent.
+  Avoid it when you need a free or cardless model API.
 bestFor:
-  - model comparisons
-  - short inference tests
+  - paid inference tests
+  - model comparisons on a budget
 avoidIf:
-  - high-volume requests
-  - depending on preview models for production
+  - needing a free tier
+  - needing a cardless API
 productionReadiness: prototype
-lastVerified: 2026-12-28
-lastUpdated: 2026-11-23
+lastVerified: 2026-12-30
+lastUpdated: 2026-12-30
 popularityScore: 3
 usefulnessScore: 7
 officialUrl: 'https://cloud.sambanova.ai/'
@@ -55,8 +55,12 @@ sourceUrls:
   - 'https://docs.sambanova.ai/docs/en/models/deprecations'
   - 'https://docs.sambanova.ai/docs/en/get-started/quickstart'
   - "https://docs.sambanova.ai/docs/en/models/rate-limits"
-status: changed
+  - "https://cloud.sambanova.ai/plans"
+status: ended
 changes:
+  - date: 2026-12-30
+    kind: ended
+    note: "Catalog correction: the vendor now says every account needs a linked payment method and purchased credits to call the API, so there is no free use."
   - date: 2026-11-23
     kind: changed
     note: Observed all SambaCloud models classified as Preview and the Free table reduced to gpt-oss-120b and gemma-4-31B-it; per-model quotas unchanged. Llama 3.3 removal is dated November 17, while the classification change has no published effective date.
@@ -64,26 +68,29 @@ changes:
     kind: new
     note: Added the no-card SambaCloud inference tier.
 answer: >-
-  SambaCloud provides no-card model inference with published daily request
-  and token caps, and links accounts to a different tier when a payment
-  method is added.
+  SambaCloud's free API use has ended: every account now needs a linked payment
+  method and purchased credits, and calls without them return HTTP 402.
 
 ---
-SambaCloud gives applications a hosted API for running language models. The documentation now labels every SambaCloud model as Preview, for evaluation and experimentation rather than production. Pick an exact model ID and check its limits before deciding how to spread work across a day.
+SambaCloud gives applications a hosted API for running language models. It is now a prepaid service: you add a payment method and buy credits before the first request. The plan that the console still calls Free does not include free calls.
 
 ## What the free plan gives you
 
-The Free tier applies to accounts with no payment method linked. The current documentation lists 20 requests per minute, 20 requests a day, and 200,000 tokens a day for each model in its Free table: gpt-oss-120b and gemma-4-31B-it. Treat these as separate limits. Several short requests can reach the daily request ceiling long before using the tokens, while a smaller number of long requests can have a different profile. The provider publishes model-specific tables, so consult the one for your chosen model instead of extrapolating to every endpoint that appears in the console.
+There is no free usage. The plans page describes the Free plan as a place to start, and tells you to add a payment method and purchase credits to run your first requests. The rate-limit page says every account gets the Developer Tier limits.
+
+Those limits are 60 requests per minute and 12,000 requests a day each for gpt-oss-120b and gemma-4-31B-it, plus 20M tokens a day across all models. They apply to paid use, so they are not a free allowance. The catalog previously listed a cardless tier, which the current pages no longer offer.
 
 ## When you hit a limit
 
-The API returns an error when a rate limit is hit. Read the rate headers and wait for the applicable window before retrying. If the daily request allowance is gone, small prompts will still count as requests. The Developer tier applies when a payment method is linked, with different limits. Review its billing separately before adding a payment method. If you run evaluations, start with the cases that answer the most important question. Save the remaining cases for a later window or choose a model with enough capacity.
+A request from an account with no linked payment method, or with no credits left, returns HTTP 402 with the error code PAYMENT_METHOD_REQUIRED. Buying credits on the Billing page is the way to restore access.
+
+Rate limits are separate. When you reach the request limit per minute or per day, the API returns an error, and the response headers show what remains and when it resets. For higher limits, the provider asks you to contact its sales team.
 
 ## Gotchas
 
-- All SambaCloud models are now Preview and can be removed at short notice. Meta-Llama-3.3-70B-Instruct was removed from cloud service on November 17, 2026; do not assume a named migration replacement is included in Free.
-- Limit handling should respect both the request count and tokens remaining.
-- Keep the free account without a payment method if you need its documented no-card tier.
+- A plan named Free in the console still needs a payment method and purchased credits.
+- The rate-limit page calls its listed models Preview, meant for evaluation and not for production, and they can be removed at short notice.
+- Meta-Llama-3.3-70B-Instruct was removed from cloud service on November 17, 2026, so check model IDs before reusing old code.
 
 ## Alternatives in this atlas
 
@@ -92,14 +99,14 @@ The API returns an error when a rate limit is hit. Read the rate headers and wai
 
 ## Questions people ask
 
-### Does SambaCloud have a cardless tier?
+### Is SambaCloud free?
 
-Yes. The rate-limit policy ties Free to accounts without a payment method.
+No. Every account needs a linked payment method and purchased credits before it can call the API.
 
-### How many calls can I make?
+### Does SambaCloud need a credit card?
 
-Check the model’s row. The current Free table lists gpt-oss-120b and gemma-4-31B-it at 20 requests per day each.
+It needs a linked payment method and purchased credits. Without them the API returns HTTP 402.
 
-### Will a failed rate check bill me?
+### What happens when my credits run out?
 
-The no-card Free tier returns an error when its documented rate limits are reached.
+Requests return HTTP 402 with the error code PAYMENT_METHOD_REQUIRED until you add credits.

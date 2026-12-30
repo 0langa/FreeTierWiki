@@ -31,10 +31,10 @@ freeTierDetails:
   overageRisk: low
 quickstartSteps:
   - Sign up for a free Pipedream account; the docs say no credit card is needed.
-  - Install the Pipedream CLI and run `pd login`.
-  - Run `pd init connect` to create a Connect project and a Pipedream OAuth client.
-  - Choose a demo app, such as the Next.js managed auth app, the SDK Playground, or the MCP Chat App.
-  - Run `npm run dev` in the project folder and open http://localhost:3000.
+  - Open connect.pipedream.com, create or select a project, and copy its Project ID.
+  - In the workspace API settings, create an OAuth client with the `connect:tokens:create` and `connect:accounts:write` scopes, and note the client ID and secret.
+  - On your server, use the Pipedream SDK with those credentials to generate a short-lived Connect token for your user.
+  - Connect the user's account with the frontend SDK or a Connect Link, then test end to end in development.
 whenToUse: >-
   Use it to build and test app integrations or AI agent tools in development,
   with full API, SDK, and MCP access, before you decide to pay for production.
@@ -64,8 +64,8 @@ changes:
   - date: 2026-10-06
     kind: changed
     note: "Recorded the announced Workflows/String shutdown and replaced unsupported numeric allowances with current official terms."
-lastUpdated: 2026-12-28
-lastVerified: 2026-12-28
+lastUpdated: 2026-12-30
+lastVerified: 2026-12-30
 popularityScore: 7
 usefulnessScore: 8
 officialUrl: 'https://pipedream.com/'
@@ -76,12 +76,14 @@ sourceUrls:
   - 'https://pipedream.com/docs/pricing/'
   - 'https://pipedream.com/docs/'
   - 'https://pipedream.com/docs/connect/quickstart'
+  - 'https://pipedream.com/docs/cli'
+  - 'https://pipedream.com/docs/cli/authentication'
 pricingUrl: 'https://pipedream.com/pricing'
 answer: >-
   Pipedream Connect is free for development with no card, unlimited team members and prebuilt integrations, but production requires a paid plan and Free workspaces are limited to development with up to 10 external users.
 
 ---
-You use Pipedream Connect through its CLI, a TypeScript SDK, an API, and an MCP server. It suits developers who add integrations or agent tools to their own apps. Pipedream Workflows and String are deprecated, and refunds for Workflows subscriptions are being processed.
+You use Pipedream Connect through a TypeScript SDK, an API, and an MCP server, and a CLI publishes custom tools. It suits developers who add integrations or agent tools to their own apps. Pipedream Workflows and String are deprecated, and refunds for Workflows subscriptions are being processed.
 
 ## What the free plan gives you
 
@@ -101,7 +103,7 @@ On Startup, nothing breaks past the included amounts. Each extra user costs $2 a
 
 - Workflows and String were deprecated effective December 17, 2026. Workflows data, including connected credentials, is permanently deleted on April 30, 2027. Connect settings and credentials are not affected.
 - Serving real external users in production needs the Startup plan. Free is development only.
-- The `.env` file that the CLI creates holds your OAuth client credentials, so do not commit it.
+- The CLI config file can hold your OAuth client secret, so keep it private and never commit it.
 
 ## Alternatives in this atlas
 

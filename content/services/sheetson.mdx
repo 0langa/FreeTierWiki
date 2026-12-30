@@ -21,10 +21,10 @@ freeTierDetails:
     - 1,000 rows per sheet
     - Unlimited spreadsheets
     - Unmetered requests, on a server shared with other Free users
-    - Pagination queries and email support
+    - Filtering, pagination and email support
   caveats:
     - Google Sheets API quotas still apply to your requests
-    - 'Filtering on Free is stated inconsistently: the pricing table lists pagination only, while the docs say both plans can filter'
+    - On both plans, filtering with where searches only the first 1,000 data rows
     - The Free plan has a shared rate limit; the Professional plan gets a dedicated quota of 60 requests per minute
     - Sheetson does not store your data; it proxies to the Google Sheets API
   resetPeriod: none
@@ -42,8 +42,8 @@ whenToUse: >-
   Use it when you want a quick REST API on top of a Google Sheet without writing
   a backend, and your data stays under 1,000 rows per sheet.
 whenNotToUse: >-
-  Avoid it for more than 1,000 rows per sheet, if you need guaranteed filtering on
-  the free plan, for sensitive data, or for high-traffic production apps.
+  Avoid it for more than 1,000 rows per sheet, if you need filtering to search past
+  the first 1,000 data rows, for sensitive data, or for high-traffic production apps.
 bestFor:
   - prototypes
   - no-code apps
@@ -55,8 +55,8 @@ avoidIf:
   - complex queries
   - more than 1,000 rows per sheet
 productionReadiness: prototype
-lastUpdated: 2026-12-28
-lastVerified: 2026-12-28
+lastUpdated: 2026-12-30
+lastVerified: 2026-12-30
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://sheetson.com'
@@ -81,15 +81,15 @@ You call a plain HTTP API with an API key from the Sheetson dashboard. Each tab 
 
 ## What the free plan gives you
 
-The Free plan is free forever and needs no credit card. You can connect unlimited spreadsheets, and each sheet can hold up to 1,000 rows. Sheetson does not meter requests on any plan. The Free plan includes pagination queries and email support.
+The Free plan is free forever and needs no credit card. You can connect unlimited spreadsheets, and each sheet can hold up to 1,000 rows. Sheetson does not meter requests on any plan. The Free plan includes filtering, pagination and email support.
 
-The rate limit is shared. Sheetson says the server is shared across all Free users within its available resources. The Professional plan costs $99 a year and adds unlimited rows, filtering with pagination, priority support, and a dedicated quota of 60 requests per minute that support can enable.
+The rate limit is shared. Sheetson says the server is shared across all Free users within its available resources. The Professional plan costs $99 a year and adds unlimited rows, priority support, and a dedicated quota of 60 requests per minute that support can enable.
 
 ## When you hit a limit
 
 The pricing page does not say what happens when a sheet passes 1,000 rows. If you need more rows, upgrade or split the data across sheets.
 
-Requests are not counted, but Google Sheets API quotas still apply, and these apply on every plan. Free uses a shared server rather than a dedicated request quota; its exact throttling response is not stated. Sheetson's pages disagree on filtering: the pricing table lists only pagination for Free and adds filtering on Professional, while the docs say you can filter rows for free on both plans, with `where` searching only the first 1,000 data rows.
+Requests are not counted, but Google Sheets API quotas still apply, and these apply on every plan. Free uses a shared server rather than a dedicated request quota; its exact throttling response is not stated. Both plans can filter and paginate rows, but on both, `where` searches only the first 1,000 data rows.
 
 ## Gotchas
 
@@ -115,4 +115,4 @@ No. Sheetson proxies between the Google Sheets API and your apps, so your data s
 
 ### What does the Sheetson Professional plan add?
 
-It costs $99 a year and gives unlimited rows per sheet, filtering and pagination, priority support, and a dedicated 60 requests per minute quota that support can enable.
+It costs $99 a year and gives unlimited rows per sheet, priority support, and a dedicated 60 requests per minute quota that support can enable.
