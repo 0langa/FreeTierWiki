@@ -1,9 +1,9 @@
 ---
-title: exchangerates.dev Exchange Rates API
+title: exchangerates.dev
 description: >-
-  exchangerates.dev is an exchange rates API with every endpoint on every plan.
-  It covers 160+ active currency codes daily, 110+ live, history back to 1980
-  and 590+ crypto assets.
+  exchangerates.dev is an API for currency exchange rates and crypto prices.
+  The free plan includes every endpoint, with daily and live rates, history
+  back to 1980, conversion, and an MCP server.
 provider: exchangerates.dev
 domain: apis
 tags:
@@ -14,72 +14,95 @@ tags:
   - mcp
 freeTierDetails:
   summary: >-
-    The free plan gives 1,000 requests per day, with no credit card.
+    1,000 requests per day on every endpoint, with no credit card. Commercial
+    use is allowed.
   limits:
     - 1,000 requests per day
+    - 1,000 requests a minute per API key
     - Every endpoint on every plan
-    - No credit card
+    - Up to 100 amounts in one bulk conversion call
   caveats:
-    - The daily quota resets at midnight UTC
-    - A time series of up to 366 days and 10 currencies counts as one request
-    - You get an email at 80% and at 100% of your daily limit
+    - Each successful item in a bulk conversion counts as one request, so a call with 100 amounts uses 100 requests
+    - At the daily limit, requests are refused until the quota resets at midnight UTC
+    - You may not resell the rates or redistribute them as a data feed
+    - The API is new; its changelog lists the first release on December 4, 2026
   resetPeriod: daily
   requiresCard: false
   freeTierType: always-free
   hasHardCap: true
   overageRisk: none
+quickstartSteps:
+  - Create a free account on exchangerates.dev and copy the API key from your dashboard.
+  - 'Send a GET request to `https://api.exchangerates.dev/v1/rates/latest/USD` with the key in the `X-API-Key` header.'
+  - 'Add `symbols=EUR,GBP` to the URL to return only the currencies you need.'
+  - Read the rates in the JSON response.
 whenToUse: >-
-  Use it when you want daily and live exchange rates, history back to 1980 and
-  crypto prices from one API, with every endpoint on the free plan.
+  Use it for currency conversion or price display in a small app that needs live
+  rates or long history without paying.
 whenNotToUse: >-
-  Choose a paid plan when you need more than 1,000 requests a day: 35,000
-  requests per day from $7/month.
-productionReadiness: production-ready
-lastUpdated: 2026-12-29
-lastVerified: 2026-12-29
-popularityScore: 5
-usefulnessScore: 9
+  Avoid it if you convert more than 1,000 amounts a day, want to pass the rates
+  on as a data feed, or need a provider with a long track record.
+bestFor:
+  - currency converters
+  - price displays in small apps
+  - reports that need historical rates
+avoidIf:
+  - you need more than 1,000 requests a day for free
+  - you resell or redistribute exchange rate data
+  - you need rates for trading or settlement
+productionReadiness: prototype
+lastUpdated: 2026-12-30
+lastVerified: 2026-12-30
+popularityScore: 1
+usefulnessScore: 7
 officialUrl: 'https://exchangerates.dev/'
 docsUrl: 'https://exchangerates.dev/docs/'
 pricingUrl: 'https://exchangerates.dev/pricing'
 sourceUrls:
   - 'https://exchangerates.dev/pricing'
+  - 'https://exchangerates.dev/free-plan'
+  - 'https://exchangerates.dev/docs/rate-limits/'
+  - 'https://exchangerates.dev/changelog'
+  - 'https://exchangerates.dev/docs/quick-start/'
   - 'https://exchangerates.dev/'
   - 'https://exchangerates.dev/docs/'
 changes:
-  - date: '2026-12-29'
+  - date: 2026-12-30
     kind: new
     note: Added exchangerates.dev with its free plan of 1,000 requests per day.
 answer: >-
-  exchangerates.dev's free plan gives 1,000 requests per day on every endpoint, with no credit card, so it cannot bill you; the quota resets at midnight UTC.
+  exchangerates.dev's free plan gives 1,000 requests per day on every endpoint with no credit card, and it cannot bill you, but every amount in a bulk conversion counts as its own request.
 
 ---
-exchangerates.dev is an exchange rates API with every endpoint on every plan, and 35,000 requests per day from $7/month. It can hold that price because it runs on the independent Lavrox network (16 origin cities on 6 continents), not a resold cloud, so there is no reseller's markup. It answers in JSON, XML or CSV, and has an MCP server for AI agents.
+You call exchangerates.dev over HTTPS with an API key and get JSON, XML or CSV back. An MCP server gives AI assistants the same data. It suits developers who need exchange rates or crypto prices in an app, a report, or a script.
 
 ## What the free plan gives you
 
-The free plan gives 1,000 requests per day, with no credit card. Every endpoint is on every plan, Free included. Daily rates cover 160+ active currency codes, most from central bank reference rates. Live rates cover 110+ of them, updated every second and 5 seconds behind the market. It has history back to 1980 and 590+ crypto assets. A time series of up to 366 days and 10 currencies counts as one request. It answers in JSON, XML or CSV, and has an MCP server for AI agents. Commercial use permitted.
+The free plan gives 1,000 requests per day, with no credit card, and you may use it in commercial projects. Every endpoint is on every plan. Daily rates cover 160+ active currency codes, most from central bank reference rates. Live rates cover 110+ of them, updated every second and 5 seconds behind the market. There is history back to 1980, and prices for 590+ crypto assets. A time series of up to 366 days and 10 currencies counts as one request. You can store the rates and show them in your own app.
 
 ## When you hit a limit
 
-exchangerates.dev emails you at 80% and at 100% of your daily limit, on every plan, Free included. On Free, the email asks you to upgrade: enter your payment details and you move to a paid plan. If you don't, requests over the limit are refused until the quota resets at midnight UTC. Refused requests never cost a request. On Starter, Growth and Scale, you move up to the next plan automatically when you reach the limit; you can switch the automatic upgrade off in your dashboard. A burst limit of 1,000 requests a minute per key is the same on every plan.
+exchangerates.dev emails you at 80% and at 100% of your daily limit. After that, requests are refused until the quota resets at midnight UTC. You can enter payment details and move to a paid plan to continue on the same day, but the free plan itself never charges you. Calls that return an error do not count.
+
+A burst limit of 1,000 requests a minute per key applies on every plan. On a paid plan, your account moves up to the next plan automatically at the daily limit, unless you switch that off in the dashboard.
 
 ## Gotchas
 
-- The daily quota resets at midnight UTC.
-- A time series of up to 366 days and 10 currencies counts as one request.
-- You get an email at 80% and at 100% of your daily limit.
+- Bulk conversion uses the quota quickly. One call can carry up to 100 amounts, and each one that succeeds counts as a request.
+- The rates are indicative mid-market values, not quotes for trading or settlement, and some currencies have no live rate.
+- You may not resell the data, redistribute it as a feed, or use it to build a competing service.
 
 ## Alternatives in this atlas
 
-- [Currency Beacon](/services/currencyscoop/): when you want live and historical foreign exchange rates, with an MCP server for AI clients.
+- [Currency Beacon](/services/currencyscoop/): when hourly updates are enough and a monthly quota suits you better than a daily one.
+- [UniRateAPI](/tools/unirateapi/): when you also need VAT rates, IBAN validation, or a holiday calendar.
 - [Abstract API](/tools/abstract-api/): when you want an exchange rate API from a provider that also sells IP geolocation and email validation APIs.
 
 ## Questions people ask
 
 ### Is exchangerates.dev free?
 
-The free plan gives 1,000 requests per day, with no credit card.
+Yes. The free plan gives 1,000 requests per day on every endpoint, with no credit card, and commercial use is allowed.
 
 ### Can the free plan bill me?
 
@@ -87,4 +110,4 @@ No. The free plan needs no credit card, and requests over the limit are refused 
 
 ### What do the paid plans cost?
 
-Starter gives 35,000 requests per day from $7/month, billed yearly. Growth gives 150,000 requests per day from $24/month, billed yearly.
+Starter gives 35,000 requests per day for $7 a month billed yearly, or $9 billed monthly. Growth gives 150,000 requests per day for $24 a month billed yearly, or $29 billed monthly.
