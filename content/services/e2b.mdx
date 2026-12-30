@@ -24,7 +24,7 @@ freeTierDetails:
     - Some accounts must make a non-refundable $5 card verification payment, added as usage credit
     - The credit does not refill
     - Continuous runtime is 1 hour on Hobby and 24 hours on Pro
-    - Without a payment method, credit exhaustion blocks workspace projects; continued use with a payment method is billed
+    - Without a payment method, credit exhaustion blocks the workspace, but sandboxes already running continue to their timeout and can be billed
   resetPeriod: none
   requiresCard: unknown
   freeTierType: credit
@@ -52,8 +52,8 @@ avoidIf:
   - you need more than 10 concurrent sandboxes on the free plan
   - you cannot add a payment method once the credit is used
 productionReadiness: side-project
-lastUpdated: 2026-12-28
-lastVerified: 2026-12-28
+lastUpdated: 2026-12-30
+lastVerified: 2026-12-30
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://e2b.dev'
@@ -76,7 +76,7 @@ changes:
     kind: new
     note: Added to the atlas.
 answer: >-
-  E2B Hobby provides a one-time $100 credit and one-hour sessions, but some accounts require a non-refundable $5 card verification payment; projects without a payment method are blocked when credits run out.
+  E2B Hobby provides a one-time $100 credit and one-hour sessions, but some accounts require a non-refundable $5 card verification payment; workspaces without a payment method are blocked when credits run out, though sandboxes already running can still be billed until their timeout.
 
 ---
 You use E2B through its Python or JavaScript SDK with an API key from the dashboard. Your code starts a sandbox, runs code in it, and reads the results. It suits developers who build AI agents and code interpreters and need a safe place for generated code to run.
@@ -89,7 +89,7 @@ E2B bills by the second for a running sandbox, and the credit pays for it. The p
 
 ## When you hit a limit
 
-Without a payment method, exhausted credits cause every project in your workspace to be blocked shortly afterwards. Add a payment method to continue; subsequent usage is billed. The credit does not refill, and moving to the Pro plan does not add credits. API requests that go over a rate limit get an HTTP 429 response with a `Retry-After` header. The newer SDK versions retry these requests for you. Pro costs $150 per month plus usage and raises limits such as runtime and concurrency.
+Without a payment method, your workspace is blocked once your credits run out. Sandboxes that are already running keep running until their timeout, and you can be billed for that usage. Add a payment method to continue; subsequent usage is billed. The credit does not refill, and moving to the Pro plan does not add credits. API requests that go over a rate limit get an HTTP 429 response with a `Retry-After` header. The newer SDK versions retry these requests for you. Pro costs $150 per month plus usage and raises limits such as runtime and concurrency.
 
 ## Gotchas
 
@@ -107,7 +107,7 @@ Without a payment method, exhausted credits cause every project in your workspac
 
 ### Is E2B free?
 
-Hobby is free with a one-time $100 usage credit, but some accounts require a $5 verification payment. Without a payment method, projects are blocked after credits run out; adding one enables billed usage.
+Hobby is free with a one-time $100 usage credit, but some accounts require a $5 verification payment. Without a payment method, your workspace is blocked after credits run out, but running sandboxes can still be billed until their timeout.
 
 ### Does E2B need a credit card?
 
@@ -115,4 +115,4 @@ Usually not, but some accounts must make a one-time $5 card verification payment
 
 ### What happens when I run out of E2B credits?
 
-Without a payment method, your workspace projects are blocked shortly after credits run out. Adding a payment method enables continued billed usage.
+Without a payment method, your workspace is blocked once credits run out. Sandboxes already running continue until their timeout and can be billed. Adding a payment method enables continued billed usage.

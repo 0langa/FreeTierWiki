@@ -17,6 +17,7 @@ freeTierDetails:
   limits:
     - '5,000 text records/month'
     - '5,000 images/month'
+    - '5 requests per second for text and image moderation, Prompt Shields and protected-material detection'
   caveats:
     - Usage stops once the monthly free limit is reached; no overage billing on the F0 tier
     - 'Upgrading to the paid S0 tier is a separate, explicit action'
@@ -53,10 +54,10 @@ bestFor:
 avoidIf:
   - need moderation beyond text and images
   - need ongoing on-premises deployment after April 2027
-  - need a published throughput guarantee on the free tier
+  - need more than 5 requests per second on the free tier
 productionReadiness: production-ready
-lastUpdated: 2026-12-21
-lastVerified: 2026-12-21
+lastUpdated: 2026-12-30
+lastVerified: 2026-12-30
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://azure.microsoft.com/en-us/products/ai-services/ai-content-safety'
@@ -84,7 +85,7 @@ You call it through a REST API or an SDK, and you can test it first in the Found
 
 The Free tier is called F0. It includes 5,000 text records per month and 5,000 images per month. The counts reset each month. You need an Azure subscription and a Content Safety resource in a supported region.
 
-The pricing page lists Prompt Shields, protected-material detection and groundedness detection among the Free tier's text features. The current overview does not publish per-tier query rates. Confirm your resource's throughput allowance before relying on Free for busy moderation workloads.
+The pricing page lists Prompt Shields, protected-material detection and groundedness detection among the Free tier's text features, but the overview's query-rate table marks groundedness detection (preview) as not available on F0. The same table allows 5 requests per second on F0 for text and image moderation, Prompt Shields and protected-material detection.
 
 The paid S0 tier charges for text records and images. The Central US USD table lists $0.38 per 1,000 text records and $0.75 per 1,000 images. On S0, one text record is up to 1,000 Unicode code points, rounded up per input; a 7,500-character input uses eight records.
 
@@ -96,7 +97,7 @@ Moving to S0 is a separate step that you take on purpose. You will not be moved 
 
 ## Gotchas
 
-- The monthly free count does not establish a throughput guarantee; the current overview does not publish per-tier request rates.
+- F0 limits speed as well as monthly volume: moderation calls are capped at 5 requests per second, so check your peak traffic before relying on it.
 - Groundedness detection works with English only. It retires on April 30, 2027 alongside Analyze Multimodal, custom categories (rapid), connected/disconnected Content Safety containers, and the embedded SDK.
 - The lifecycle policy describes conditional 90-day deprecation after a compatible replacement, rather than promising every old API retires automatically. Watch the What's new page.
 

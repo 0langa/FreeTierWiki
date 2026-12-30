@@ -13,23 +13,23 @@ tags:
   - cloud
 freeTierDetails:
   summary: >-
-    Free tier includes one web service (scales to zero after 1 hour idle) (512MB RAM, 0.1 vCPU, 2GB
-    SSD), one free Postgres database (5 hours active time/month, 1GB storage), and 100GB outbound
-    bandwidth per month.
+    Koyeb says new users can only sign up for paid plans, starting with Pro at $29 a month. Its docs
+    still list one free web service per organization (512MB RAM, 0.1 vCPU, 2GB SSD, scales to zero
+    after 1 hour idle) and one free Postgres database (5 hours active time/month, 1GB storage).
   limits:
     - 1 free web service (512MB RAM, 0.1 vCPU, 2GB SSD)
     - 1 free Postgres database (5 hours active time/month, 1GB storage)
     - Pricing FAQ states 100GB outbound bandwidth/month; the main paid-plan table now lists 1TB
     - The main pricing FAQ lists 10 free custom domains; the billing FAQ specifies 100 on Pro
   caveats:
+    - New users can only sign up for Pro, Scale or Enterprise; existing organizations keep their plan
+    - Docs still describe a later switch to the Starter plan, which Koyeb says it will remove
     - Credit card required at signup; Koyeb places a $29 hold and cancels it
     - Free web service scales to zero after 1 hour without traffic
     - Free instance is limited to 1 per organization, in Frankfurt or Washington, D.C.
     - Not for production; no volumes, no worker services
     - Pro starts at $29/month with $10 compute included; excess compute is metered
-    - >-
-      The plan selected at sign-up is Pro, and the pro-rated Pro fee is charged after the card
-      check; Starter bills only usage beyond the free Instance
+    - The plan selected at sign-up is Pro, and the pro-rated Pro fee is charged after the card check
   resetPeriod: monthly
   requiresCard: true
   freeTierType: always-free
@@ -42,28 +42,29 @@ freeTierDetails:
       Asia
     - Instances beyond the free one are billed per second, with no spending limit yet
 quickstartSteps:
-  - Sign up at koyeb.com and add a credit card for the account check.
-  - Check the plan in Usage and billing; Starter keeps only the free Instance free.
+  - Sign up at koyeb.com and add a credit card. New accounts start on the paid Pro plan.
+  - Open Usage and billing and check whether you can still switch to Starter, which keeps the free Instance free.
   - Create a Web Service and connect your GitHub repository, or pick a container image.
   - Let Koyeb build with a Dockerfile or buildpacks, and choose the free Instance in Frankfurt or Washington, D.C.
   - Deploy and open the public URL Koyeb gives the service.
 whenToUse: >-
-  Use Koyeb to put one small web app or API online from GitHub or a container
-  image, if you are fine adding a credit card.
+  Use Koyeb to put web apps or APIs online from GitHub or a container image, if
+  you pay for Pro or your organization already has a plan with the free Instance.
 whenNotToUse: >-
-  Avoid it for production, for more than one service, for background workers or
-  volumes on the free Instance, or if you cannot give a card.
+  Avoid it if you need a new free host or cannot give a card, and for production,
+  background workers or volumes on the free Instance.
 bestFor:
-  - a single hobby web app
+  - existing organizations with one hobby web app
   - trying a container platform
   - small demos
 avoidIf:
+  - a new account that has to stay free
   - production traffic
   - no credit card
   - background workers or volumes
 productionReadiness: prototype
-lastUpdated: 2026-11-23
-lastVerified: 2026-12-21
+lastUpdated: 2026-12-31
+lastVerified: 2026-12-31
 popularityScore: 6
 usefulnessScore: 7
 officialUrl: 'https://www.koyeb.com/'
@@ -71,27 +72,35 @@ docsUrl: 'https://koyeb.com/docs'
 pricingUrl: 'https://www.koyeb.com/pricing'
 sourceUrls:
   - https://www.koyeb.com/pricing
+  - https://www.koyeb.com/blog/koyeb-is-joining-mistral-ai-to-build-the-future-of-ai-infrastructure
   - https://www.koyeb.com/docs/faqs/pricing
   - https://www.koyeb.com/docs/reference/instances
   - https://www.koyeb.com/docs/run-and-scale/scale-to-zero
   - https://www.koyeb.com/docs/build-and-deploy/build-from-git
+status: changed
 changes:
+  - date: '2026-12-31'
+    kind: changed
+    note: >-
+      Catalog correction: a February 2026 Koyeb post says new users can only sign up for Pro and
+      above and that Starter will be removed, while the docs still list the free Instance and a
+      switch to Starter. Whether a new account can still use the free tier is unconfirmed.
   - date: '2026-10-21'
     kind: changed
     note: >-
       Qualified conflicting bandwidth allowances and charges between the current pricing table and
       legacy FAQ.
 answer: >-
-  Koyeb needs a card, places a $29 hold, and charges a pro-rated Pro fee after the card check, with no hard cap on extra instances billed per second, and its free web service is not for production.
+  Koyeb says new users can only sign up for paid plans, from $29 a month for Pro with a card; its docs still list one free web service that is not for production, and there is no hard cap on extra usage.
 
 ---
-You connect a GitHub repository or pick a container image, and Koyeb builds it with a Dockerfile or buildpacks on every push. This page covers the free Instance that every organization gets.
+You connect a GitHub repository or pick a container image, and Koyeb builds it with a Dockerfile or buildpacks on every push. New users now start on a paid plan. This page covers the free Instance that the docs still list for every organization.
 
 ## What the free plan gives you
 
-Each organization gets one free web Service. It runs on a free Instance with 512MB of RAM, 0.1 vCPU, and 2GB of SSD, in either Frankfurt or Washington, D.C. You also get one free Postgres database with 5 hours of active time and 1GB of storage. The free database runs in Washington, D.C., Frankfurt, or Singapore and scales to zero when idle.
+Koyeb announced that new users can only sign up for Pro and above, and that existing organizations keep their plan. Its docs still list a free tier. Each organization gets one free web Service on a free Instance with 512MB of RAM, 0.1 vCPU, and 2GB of SSD, in either Frankfurt or Washington, D.C. It also gets one free Postgres database with 5 hours of active time and 1GB of storage, which scales to zero when idle.
 
-The pricing FAQ still gives 100GB of outbound bandwidth per month for free while the paid-plan table lists 1TB. Custom domains include automatic SSL, but the main pricing FAQ says 10 are free while the billing FAQ specifically gives Pro 100. Confirm the allowances on your plan. Koyeb says the free Instance is for testing the platform and hobby projects, not for production apps.
+The pricing FAQ still gives 100GB of outbound bandwidth per month for free, while the paid-plan table lists 1TB. Koyeb says the free Instance is for testing the platform and hobby projects, not for production apps.
 
 ## When you hit a limit
 
@@ -102,7 +111,7 @@ The FAQ says excess bandwidth is not charged yet, with $0.04/GB planned after no
 ## Gotchas
 
 - A credit card is required. Koyeb checks it with a $29 hold and cancels the hold; your bank can take 7 to 21 days to release it.
-- The FAQ says the plan selected at sign-up is Pro, and the pro-rated Pro amount is charged after the card check. Starter is the pay-as-you-go plan that charges only for usage beyond the free Instance; you switch to it in Usage and billing.
+- Sign-up puts you on Pro and charges the pro-rated Pro fee after the card check. The docs say you can then switch to the pay-as-you-go Starter plan in Usage and billing, but Koyeb says it will remove Starter. Check before you count on it.
 - Each organization can have only one free Instance. A second service, a worker, or a volume is paid usage.
 
 ## Alternatives in this atlas
@@ -115,12 +124,12 @@ The FAQ says excess bandwidth is not charged yet, with $0.04/GB planned after no
 
 ### Is Koyeb free?
 
-Yes, within limits. Each organization gets one free web Service with 512MB of RAM and 0.1 vCPU, and one free Postgres database. You still need a credit card to sign up.
+Not at sign-up. Koyeb says new users must subscribe to a paid plan, and Pro costs $29 a month. The docs still list one free web Service and one free Postgres database for each organization, and existing organizations keep their plan.
 
 ### Does the Koyeb free Instance sleep?
 
 Yes. It scales down to zero after 1 hour without traffic. The next request wakes it up, usually within 1 to 5 seconds.
 
-### Why does Koyeb want my credit card for the free plan?
+### Why does Koyeb want my credit card?
 
 Koyeb says the card prevents fraud and abuse. It places a $29 hold to verify the card and cancels the hold right away.

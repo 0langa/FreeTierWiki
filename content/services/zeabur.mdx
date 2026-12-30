@@ -1,8 +1,8 @@
 ---
 title: Zeabur
 description: >-
-  Zeabur is a deployment dashboard for applications and services. Its Free
-  plan can manage a server you already have.
+  Zeabur was a deployment dashboard for applications and services. It announced
+  that it is shutting down, with a final shutdown date of December 31, 2026.
 provider: Zeabur
 domain: devops
 tags:
@@ -11,18 +11,17 @@ tags:
   - containers
   - ci/cd
 freeTierDetails:
-  summary: Manage one server you supply with CI builds, container file management and 48 hours of logs.
+  summary: >-
+    Ending December 31, 2026. The Free plan listed one server you supply, a 2C4G build spec and 48 hours of logs; do not start new work on it.
   limits:
     - 1 server you supply
     - 2 CPU and 4 GB build spec
     - 48 hours of logs
     - 50 MB per uploaded file
   caveats:
-    - Runtime uses your own server
-    - Account verification can require a phone or payment option
-    - Zeabur Email is unavailable on Free
-    - Free-plan guide says idle services sleep and wake on an incoming request
-    - No SLA, automated database backup/import or log forwarding
+    - The dashboard, automatic deployments, image registry and zeabur.app domains stop working after December 31, 2026 at 16:00 UTC
+    - Data on shared clusters and servers rented from Zeabur is deleted after that time
+    - A server you connected yourself is not deleted, but its services may fail to start after a restart
   resetPeriod: none
   requiresCard: false
   freeTierType: always-free
@@ -31,59 +30,60 @@ freeTierDetails:
   billingRiskNotes:
     - The dashboard plan is free. You remain responsible for the cost of the server and any purchased Zeabur services.
 quickstartSteps:
-  - Create an account and open My Servers.
-  - Register a supported server using the setup steps; this grants Zeabur SSH access as root or a passwordless-sudo user.
-  - Create a project on it and deploy a repository or template.
-  - Follow the build and runtime logs.
+  - Read the shutdown announcement and check the expiration date of any server rented from Zeabur.
+  - Back up your data, then move your services to another host before December 31, 2026 at 16:00 UTC.
+  - Request transfers for domains bought through Zeabur and ask about any account balance.
 whenToUse: >-
-  Use Zeabur to deploy services from a dashboard on a machine you control.
+  Use any remaining access only to back up data and migrate away.
 whenNotToUse: >-
-  Choose a managed host if you need runtime capacity included.
+  Do not start a new project on Zeabur, since it is shutting down on December 31, 2026.
 bestFor:
-  - personal servers
-  - container deployments
+  - migrating existing Zeabur services
 avoidIf:
-  - included hosting
-  - several managed servers
+  - new deployments
+  - hosting beyond December 31, 2026
 productionReadiness: side-project
-lastVerified: 2026-12-21
-lastUpdated: 2026-11-23
+lastVerified: 2026-12-30
+lastUpdated: 2026-12-30
 popularityScore: 3
 usefulnessScore: 7
 officialUrl: 'https://zeabur.com/'
 docsUrl: 'https://zeabur.com/docs/en-US/server/register'
 pricingUrl: 'https://zeabur.com/pricing'
 sourceUrls:
+  - "https://zeabur.com/blogs/zeabur-is-shutting-down"
   - "https://zeabur.com/pricing"
   - "https://zeabur.com/docs/en-US/server/register"
   - "https://zeabur.com/docs/en-US/pricing/free-plan"
   - "https://zeabur.com/changelogs/phasing-out-shared-cluster"
   - "https://zeabur.com/docs/en-US/get-started/quick-start"
-status: active
+status: ended
 changes:
+  - date: 2026-12-30
+    kind: ended
+    note: "Catalog correction: Zeabur announced on October 17, 2026 that it is winding down, with all dedicated servers and shared clusters shut down by December 31."
   - date: 2026-11-16
     kind: new
     note: Added the free bring-your-own-server deployment plan.
 answer: >-
-  Zeabur’s Free plan manages one server you supply and keeps 48 hours of
-  logs, so the dashboard is free and any hosting cost follows your server.
+  Zeabur's Free plan has ended: the service shuts down on December 31, 2026, so the plan, which managed one server you supply, is no option for new projects.
 
 ---
-Zeabur gives you one place to deploy applications and check what is running. That can help when a repository contains an app and you have a Linux server ready for it. The Free offer here is for managing a server you bring.
+Zeabur gave developers one place to deploy applications and check what was running. The company announced on October 17, 2026 that it is winding down, so treat this page as a record and a prompt to migrate.
 
 ## What the free plan gives you
 
-The current plan includes one manageable server that you already own or rent. Zeabur supplies a build environment with two CPUs and 4 GB of memory. That capacity is for the build step. A running app shares the resources of the connected machine with anything else you deploy there. The Free dashboard also keeps 48 hours of logs and supports uploading a single file of up to 50 MB through the container file manager. Connect a machine in My Servers first, then choose it when you create a project and deploy your services.
+The pricing page still lists a Free plan under a shutdown banner: one manageable server that you own or rent elsewhere, a 2C4G build spec, 48 hours of logs and single file uploads up to 50 MB. It does not include a server: the build machine only builds, and your app runs on your own machine next to anything else there. Do not build on this offer, because the dashboard, automatic deployments, image registry and zeabur.app domains stop working after the shutdown.
 
 ## When you hit a limit
 
-The pricing table puts more managed servers, larger uploads and longer log retention on paid plans. The public pages describe the limits and upgrade path without explaining the exact response from every screen at quota. You can handle a large transfer directly on your own server if that suits your setup. Your server provider may keep billing you while the machine is running.
+The limit that matters now is the date. All dedicated servers and shared clusters stop operating by December 31, 2026. After 16:00 UTC that day, data on shared clusters and on servers rented from Zeabur is deleted and cannot be recovered. A rented server can stop earlier, on its own expiration date. A server you connected yourself is not deleted, but your services may fail to start after a restart.
 
 ## Gotchas
 
-- The old shared cluster is closed to new projects. Start by registering your own server. The Free-plan guide says services automatically sleep after inactivity and wake on the next request, causing a cold start. It does not publish an inactivity duration or explain how that policy applies to every bring-your-own-server setup.
-- Zeabur may ask you to verify the account when you create a project. The quickstart lists phone verification as one option.
-- Free has no SLA, automated database backup/import or log forwarding. If an application issue surfaces after the retention window, you will need logs collected elsewhere. The optional 14-day Dev or Pro trial is available once per user, with the selected plan automatically renewing and charging afterward. Team has no trial. This is separate from staying on the Free dashboard plan.
+- Back up before your own cut-off. Running services on shared clusters were due to be paused from December 1, with manual restarts allowed for backups.
+- The announcement followed a security incident on October 14, 2026. Registering your own server gave Zeabur SSH access, so review and remove that access as you migrate.
+- Zeabur Support closes on December 31, 2026. After that, the announcement gives contact@zeabur.com for refunds, domain transfers and compensation requests.
 
 ## Alternatives in this atlas
 
@@ -92,14 +92,14 @@ The pricing table puts more managed servers, larger uploads and longer log reten
 
 ## Questions people ask
 
-### Does Zeabur Free include a VPS?
+### Is Zeabur shutting down?
 
-You supply the server. The free dashboard deploys to it and gives you build and service management tools.
+Yes. Zeabur says it is winding down, and December 31, 2026 is the final shutdown date.
 
-### Do I need a card for the Free plan?
+### What happens to my own server?
 
-The plan guide says no card is needed. Project creation can still trigger identity verification, for which the quickstart lists several options.
+Zeabur says it will not delete a server you connected yourself. Its dashboard and automatic deployments stop working, so deploy those services another way.
 
-### Can a free project send through Zeabur Email?
+### Is there a migration guide?
 
-The plan lists no daily sending quota for Zeabur Email on Free. An app can connect to an external mail service under that service’s terms.
+Yes. The shutdown announcement links a migration guide that explains what you need to replace, with a Markdown version for coding agents.
