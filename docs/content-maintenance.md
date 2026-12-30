@@ -2,6 +2,8 @@
 
 Entries live in `content/services/` and `content/tools/` as MDX files with frontmatter. Use provider pricing pages and official documentation as evidence for the offer, its limits, card requirements, and billing behavior.
 
+A public statement by the provider's operator also counts, such as a founder's answer in a GitHub issue, once you have checked that the author runs the service. Link it in the entry. A review keeps such a claim unless an official page contradicts it. That the provider's own pages do not mention it is not a reason to remove it.
+
 ## Entry fields
 
 | Field | Purpose |
@@ -14,7 +16,7 @@ Entries live in `content/services/` and `content/tools/` as MDX files with front
 | `sourceUrls` | Official pages supporting the entry's claims. |
 | `status` | `active`, `changed`, or `ended`. |
 | `changes` | Dated notes with `kind: new`, `changed`, or `ended`; feeds the changelog. |
-| `unreachableSince` | Optional. Day the weekly review found the provider's site down. Remove it when the site is back. |
+| `unreachableSince` | Optional. Day the weekly review found the provider's site down. Remove it only when a page of the site loads again, not because the scan reports a different error. |
 
 An entry with `unreachableSince` shows a notice that its limits cannot be confirmed. From 7 days after that date, counted from the build day, it leaves every listing as an ended entry does, but its page stays online and in the sitemap. [Ended offers](https://freetier.wiki/ended-offers/) lists it under **Currently unreachable**. The date cannot be in the future. `HIDE_UNREACHABLE_AFTER_DAYS` in [`src/lib/availability.ts`](../src/lib/availability.ts) sets the 7 days.
 
@@ -56,7 +58,7 @@ Each entry stores its individual `sourceDocuments` and aggregate text, markup an
 
 Requests ask for English (`Accept-Language: en-US`), because some sites otherwise serve a different translation per request. The structural fingerprint leaves out what changes per request or per deploy without changing the page: `<link>` resource hints, generated ids in ARIA references and inline SVGs, query strings and fragments, build directories in front of image file names, next/font class names, Astro and Vue build attributes, and Google Cloud's injected tracking elements. Text, class names, icon file names, link paths and SVG drawing data still count.
 
-A source that cannot be read is `dead`, `down` or `blocked`. Dead means HTTP 404 or 410, or an invalid URL. Down means HTTP 500 to 599 (Cloudflare's 520 to 530 included), a DNS error such as `ENOTFOUND` or `EAI_AGAIN`, a refused or reset connection, a connect or request timeout, or a maintenance page. Blocked means HTTP 401, 403, 429 or 451, a bot check (also behind a server error), a sign-in page, or any other failure. An entry is down when its pricing source is down, or every source when it cites no pricing page. Its record then keeps `downSince`, the date the current streak started, and `downRuns`, the number of down runs in a row. A sign-in heading or password field inside a `<dialog>`, or in an element marked `hidden` or `aria-hidden="true"`, does not make a page a sign-in page.
+A source that cannot be read is `dead`, `down` or `blocked`. Dead means HTTP 404 or 410, or an invalid URL. Down means HTTP 500 to 599 (Cloudflare's 520 to 530 included), a DNS error such as `ENOTFOUND` or `EAI_AGAIN`, a refused or reset connection, a connect or request timeout, an expired certificate, a server that ends the TLS handshake with an alert, or a maintenance page. Blocked means HTTP 401, 403, 429 or 451, a bot check (also behind a server error), a sign-in page, or any other failure. An entry is down when its pricing source is down, or every source when it cites no pricing page. Its record then keeps `downSince`, the date the current streak started, and `downRuns`, the number of down runs in a row. A sign-in heading or password field inside a `<dialog>`, or in an element marked `hidden` or `aria-hidden="true"`, does not make a page a sign-in page.
 
 The scan also checks entry bodies against the fetched text, as `check:depth --evidence` does. When every cited source of an entry was read as static text, every number in its body must appear on at least one of them. Otherwise the entry is queued as `figures-missing` with the numbers listed. Entries with sources in the [browser policy](reviews/source-review-policy.json) and ended entries are skipped. A page without a numeric hint is read in its own typography when that is unambiguous: dot-grouped thousands (`60.000`, `1.900.000`) or comma decimals (`2,99`), with no comma-grouped thousands, mean `de-DE`. A space after a currency sign ends a number, so `$119 105 €` is two prices. A price split across elements, such as `$19 .99`, also counts whole. `check:depth --evidence` reads its pages the same way.
 

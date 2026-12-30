@@ -14,10 +14,12 @@ export const QUEUE_REASONS = /** @type {const} */ ([
   "overdue-review", "down", "blocked", "thin", "partial-source-access", "new-baseline",
 ]);
 
-// Request failures that mean the site is down rather than refusing the request: DNS, refused or reset connections, timeouts.
+// Request failures that mean the site is down rather than refusing the request: DNS, refused or reset connections,
+// timeouts, an expired certificate, or a server that ends the TLS handshake (OpenSSL 3.5 renamed that last code).
 const DOWN_ERRORS = new Set([
   "ENOTFOUND", "EAI_AGAIN", "ECONNREFUSED", "ECONNRESET", "ETIMEDOUT", "EHOSTUNREACH", "ENETUNREACH",
   "UND_ERR_SOCKET", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_HEADERS_TIMEOUT", "UND_ERR_BODY_TIMEOUT", "TimeoutError",
+  "CERT_HAS_EXPIRED", "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE", "ERR_SSL_SSLV3_ALERT_HANDSHAKE_FAILURE",
 ]);
 
 /** @param {{ status: number, error?: string, accessIssue?: string }} t */
@@ -30,8 +32,8 @@ const isDown = (t) => t.accessIssue === "maintenance" || (t.status >= 500 && t.s
  * `excerptChars` is the length of the page's price-related excerpt. A page without a single such line (a script
  * shell, a bot check, a sign-in page) is not a reading of the pricing: its hash would never change, so it counts
  * as thin, never as ok, and the weekly run cannot confirm the entry from it.
- * A failed request is dead (404 or 410, an invalid URL), down (HTTP 500-599, DNS, connection and timeout errors,
- * a maintenance page) or blocked (401, 403, 429, 451, a bot check or sign-in page, anything else).
+ * A failed request is dead (404 or 410, an invalid URL), down (HTTP 500-599, DNS, connection, timeout and TLS
+ * handshake errors, an expired certificate, a maintenance page) or blocked (401, 403, 429, 451, a bot check or sign-in page, anything else).
  * @param {Array<{ status: number, chars: number, excerptChars?: number, error?: string, accessIssue?: string }>} tried
  * @param {number} [thinBelow]
  * @returns {"ok" | "thin" | "dead" | "down" | "blocked"}
