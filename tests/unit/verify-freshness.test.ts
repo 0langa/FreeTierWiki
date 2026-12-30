@@ -48,13 +48,16 @@ describe("classifyFetch", () => {
       { status: 500 }, { status: 503 }, { status: 520 }, { status: 530 },
       { status: 0, error: "ENOTFOUND" }, { status: 0, error: "EAI_AGAIN" }, { status: 0, error: "ECONNREFUSED" },
       { status: 0, error: "ECONNRESET" }, { status: 0, error: "UND_ERR_CONNECT_TIMEOUT" }, { status: 0, error: "TimeoutError" },
+      { status: 0, error: "CERT_HAS_EXPIRED" }, { status: 0, error: "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE" },
+      { status: 0, error: "ERR_SSL_SSLV3_ALERT_HANDSHAKE_FAILURE" },
       { status: 200, accessIssue: "maintenance" },
     ];
     for (const attempt of down) expect(classifyFetch([{ chars: 0, ...attempt }]), JSON.stringify(attempt)).toBe("down");
     const blocked = [
       { status: 401 }, { status: 403 }, { status: 429 }, { status: 451 }, { status: 202 },
       { status: 200, accessIssue: "challenge" }, { status: 503, accessIssue: "challenge" }, { status: 200, accessIssue: "login" },
-      { status: 0, error: "CERT_HAS_EXPIRED" },
+      // A wrong host name or a missing intermediate certificate often means a bad link or a strict client, not an outage.
+      { status: 0, error: "ERR_TLS_CERT_ALTNAME_INVALID" }, { status: 0, error: "UNABLE_TO_VERIFY_LEAF_SIGNATURE" },
     ];
     for (const attempt of blocked) expect(classifyFetch([{ chars: 0, ...attempt }]), JSON.stringify(attempt)).toBe("blocked");
     expect(classifyFetch([{ status: 503, chars: 0 }, { status: 0, chars: 0, error: "ENOTFOUND" }])).toBe("down");
