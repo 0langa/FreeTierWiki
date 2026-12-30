@@ -12,7 +12,10 @@ tags:
   - hosted runners
   - linux runners
 freeTierDetails:
-  summary: 12,000 free vCPU-minutes per month on any runner size, from 2 to 64 vCPU. After that each vCPU-minute costs $0.001, billed by the millisecond.
+  summary: >-
+    12,000 free vCPU-minutes per month on any runner size, from 2 to 64 vCPU,
+    with no card. After that, jobs wait until you add a payment method, and each
+    vCPU-minute costs $0.001, billed by the millisecond.
   limits:
     - 12,000 free vCPU-minutes per month, on any runner size
     - Equal to 6,000 minutes on 2 vCPU, 3,000 on 4 vCPU or 1,500 on 8 vCPU
@@ -20,16 +23,16 @@ freeTierDetails:
     - Up to 6 hours per job
   caveats:
     - Linux x86-64 only; no macOS, Windows, Arm or GPU runners
-    - Usage above the free minutes is billed at $0.001 per vCPU-minute
     - Docker layer cache and sticky disks are billed apart from the free minutes
-    - The pricing page does not say whether an account needs a card
+    - Zipline is a new service; its first blog post is from December 14, 2026 and its terms were last updated on December 27, 2026
   resetPeriod: monthly
-  requiresCard: unknown
+  requiresCard: false
   freeTierType: always-free
-  hasHardCap: false
-  overageRisk: medium
+  hasHardCap: true
+  overageRisk: low
   billingRiskNotes:
-    - The pricing page lists a price for every vCPU-minute above the free ones and describes no automatic stop.
+    - Without a payment method, new jobs do not start once the free minutes are used up
+    - With a payment method on file, usage above the free minutes is billed at $0.001 per vCPU-minute, and the public pages describe no spending limit
 quickstartSteps:
   - Sign in at zipline.fast with GitHub and choose the repositories Zipline may serve.
   - Set `runs-on` to `zipline` for one Linux job in a workflow file.
@@ -39,8 +42,8 @@ whenToUse: >-
   Use Zipline when your workflows already run on GitHub Actions and you want
   more free Linux minutes or larger Linux machines for some of the jobs.
 whenNotToUse: >-
-  Avoid it for macOS, Windows, Arm or GPU jobs, and if you need a published
-  hard cap on usage.
+  Avoid it for macOS, Windows, Arm or GPU jobs, and for releases that cannot
+  wait if the free minutes run out and no payment method is on file.
 bestFor:
   - GitHub Actions workflows on Linux
   - short jobs, since there is no rounding up to a minute
@@ -48,12 +51,12 @@ bestFor:
 avoidIf:
   - CI outside GitHub Actions
   - jobs that need Arm, macOS, Windows or a GPU
-  - a confirmed hard cap on usage
+  - teams that need a CI provider with a long track record
 productionReadiness: side-project
-lastVerified: 2026-12-27
-lastUpdated: 2026-12-27
+lastVerified: 2026-12-30
+lastUpdated: 2026-12-30
 popularityScore: 1
-usefulnessScore: 5
+usefulnessScore: 7
 officialUrl: 'https://zipline.fast'
 docsUrl: 'https://zipline.fast/docs'
 pricingUrl: 'https://zipline.fast/pricing'
@@ -62,17 +65,18 @@ sourceUrls:
   - 'https://zipline.fast/docs/billing'
   - 'https://zipline.fast/docs/quickstart'
   - 'https://zipline.fast/docs/machine'
-  - 'https://zipline.fast/docs/github-hosted'
+  - 'https://zipline.fast/terms'
+  - 'https://zipline.fast/blog'
 status: active
 changes:
-  - date: 2026-12-27
+  - date: 2026-12-30
     kind: new
-    note: Added the monthly free vCPU-minutes for GitHub Actions with the overage price and the unconfirmed card rule.
+    note: Added the monthly free vCPU-minutes for GitHub Actions, which need no card, with the price after them.
 answer: >-
-  Zipline gives GitHub Actions jobs 12,000 free vCPU-minutes a month, or 6,000 minutes on its smallest Linux runner, then charges $0.001 per vCPU-minute without a hard cap, and the card rule is not confirmed.
+  Zipline gives GitHub Actions jobs 12,000 free vCPU-minutes a month with no card, or 6,000 minutes on its smallest Linux runner; after that, jobs wait until you add a card, and each vCPU-minute costs $0.001.
 
 ---
-Zipline supplies Linux machines for GitHub Actions jobs. The workflow file, the checks and the secrets stay in GitHub, and a job moves when its `runs-on` label names a Zipline runner. Each job gets a new virtual machine, which is deleted when the job ends.
+Zipline supplies Linux machines for GitHub Actions jobs. The workflow file and the checks stay in GitHub, and a job moves when its `runs-on` label names a Zipline runner. GitHub then sends the job to that machine with the same steps, actions and secrets.
 
 ## What the free plan gives you
 
@@ -80,12 +84,12 @@ The first 12,000 vCPU-minutes of every month are free on any of the nine runner 
 
 ## When you hit a limit
 
-Zipline keeps running jobs at a price. Each vCPU-minute after the first 12,000 costs $0.001, and the next month starts with 12,000 free again. One minute on the 8 vCPU runner then costs $0.008. The pricing page describes no automatic stop and does not say what happens to an account without a payment method, so check the billing settings before you move a busy repository. Cache above 500 GiB costs $0.030 per GiB a month. A single job can run for up to 6 hours.
+Without a payment method, jobs wait. New ones do not start until you add a card or the next month brings 12,000 free vCPU-minutes again. With a payment method on file, there is no such stop. Each further vCPU-minute costs $0.001, so one minute on the 8 vCPU runner costs $0.008, and Zipline bills monthly. The public pages describe no spending limit, so leave the card off if you want a hard stop. Cache above 500 GiB costs $0.030 per GiB a month. A single job can run for up to 6 hours.
 
 ## Gotchas
 
 - Only Linux x86-64 jobs can move. One workflow can mix runners, so macOS, Windows and Arm jobs can stay on GitHub-hosted machines.
-- Runners use Ubuntu 24.04 or 26.04. There is no 22.04 image, so check the first run of a job that was pinned to it.
+- Runners use Ubuntu 24.04 unless the label says otherwise. Add `-ubuntu-2204` or `-ubuntu-2604` to the label for a job that needs 22.04 or 26.04.
 - Docker layer cache and sticky disks cost $0.250 per GiB a month each, and the free vCPU-minutes do not pay for them.
 
 ## Alternatives in this atlas
@@ -98,7 +102,7 @@ Zipline keeps running jobs at a price. Each vCPU-minute after the first 12,000 c
 
 ### Is Zipline free?
 
-Up to 12,000 vCPU-minutes a month, yes. Usage above that is billed at $0.001 per vCPU-minute.
+Up to 12,000 vCPU-minutes a month, yes, and you need no card for them. When they run out, jobs wait until you add one, and further usage costs $0.001 per vCPU-minute.
 
 ### How many build minutes is a vCPU-minute?
 
