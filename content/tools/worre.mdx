@@ -1,13 +1,15 @@
 ---
 title: Worre
 description: >-
-  Worre is a dashboard for Azure DevOps Services, with a Windows desktop
-  preview and a terminal CLI for Windows, Ubuntu, and Debian. It shows the
-  deployments recorded for each environment and the builds waiting for approval.
+  Worre is a deployment dashboard for Azure DevOps Services and GitHub Actions,
+  with a Windows desktop preview and a terminal CLI for Windows, Ubuntu, and
+  Debian. It shows the deployments recorded for each environment and the builds
+  waiting for approval.
 provider: Binair
 domain: devops
 tags:
   - azure pipelines
+  - github actions
   - deployment history
   - approvals
   - windows
@@ -21,9 +23,13 @@ freeTierDetails:
     - Desktop app requires Windows 10 or 11 on x64
     - Terminal CLI runs on Windows, Ubuntu 24.04 LTS, and Debian 12, all x64
     - Uses Azure DevOps Services YAML deployment jobs targeting Environments
+    - GitHub Actions works in the Windows desktop app only, with one GitHub.com repository per tab
+    - The terminal CLI supports Azure DevOps Services only
   caveats:
     - Microsoft sign-in in the desktop app gives Worre your Azure DevOps permissions, including writes if your account has them
     - The CLI signs in with an Azure DevOps personal access token (PAT) instead, and the token's scopes limit what it can do
+    - A private GitHub repository needs a fine-grained personal access token with Actions Read and Deployments Read; a public one needs no token, subject to GitHub API limits
+    - GitHub approvals are not made in Worre; the card opens the run on GitHub
     - The software agreement names only the Windows desktop preview
     - Deployment history stays on the PC after sign-out
     - Classic releases and Azure DevOps Server are unsupported
@@ -33,7 +39,7 @@ freeTierDetails:
   hasHardCap: unknown
   overageRisk: none
   billingRiskNotes:
-    - Azure DevOps billing is separate. Binair plans to charge companies for team management and governance.
+    - Azure DevOps and GitHub billing are separate. Binair plans to charge companies for team management and governance.
 quickstartSteps:
   - Open Pipelines in Azure DevOps Services and choose Environments.
   - Pick an environment and look for a known run under Deployments.
@@ -42,19 +48,21 @@ quickstartSteps:
   - For viewing only in the CLI, run worre-cli and paste a PAT with the Build, Project and Team, and Code read scopes.
   - Select the project, environment and pipeline.
   - Compare the recorded run with the entry you found in Azure DevOps.
+  - For GitHub Actions on Windows, choose + and GitHub Actions, enter owner/repository, and leave the token blank for a public repository.
 whenToUse: >-
   Use it to compare the last recorded deployments across several pipelines before a release handover.
 whenNotToUse: >-
-  Skip it if you need to query running containers or track deployments made outside Azure Pipelines.
+  Skip it if you need to query running containers or track deployments made outside Azure Pipelines and GitHub Actions.
 bestFor:
   - developers checking a release
   - teams using YAML deployment jobs
+  - teams whose GitHub workflows deploy to GitHub Environments
 avoidIf:
   - Classic release pipelines
   - self-hosted Azure DevOps Server
 productionReadiness: prototype
-lastUpdated: 2026-12-30
-lastVerified: 2026-12-30
+lastUpdated: 2026-12-31
+lastVerified: 2026-12-31
 popularityScore: 1
 usefulnessScore: 5
 officialUrl: 'https://worre.dev/'
@@ -64,15 +72,19 @@ sourceUrls:
   - 'https://worre.dev/terms.html'
   - 'https://worre.dev/docs/'
   - 'https://worre.dev/docs/cli/'
+  - 'https://worre.dev/docs/guides/github-actions/'
   - 'https://github.com/binair-io/worre-packages'
   - 'https://github.com/binair-io/worre-packages/blob/main/deployment-check.md'
 pricingUrl: 'https://worre.dev/'
 changes:
+  - date: 2026-12-31
+    kind: changed
+    note: The Windows app now also follows GitHub Actions repositories. The terminal CLI still supports Azure DevOps Services only.
   - date: 2026-12-19
     kind: new
     note: Added Worre, a free Windows preview for checking Azure DevOps deployments and pending approvals.
 answer: >-
-  Worre’s Windows preview lets developers check Azure Pipelines deployment history and pending approvals for free, including at work, while Azure DevOps charges remain separate.
+  Worre’s Windows preview lets developers check deployment history and pending approvals from Azure Pipelines and GitHub Actions for free, including at work, while Azure DevOps and GitHub charges remain separate.
 ---
 
 A build can pass its tests while production still waits for approval. Worre puts the recorded deployment and the waiting build in the same view so you can check both during a handover.
@@ -81,24 +93,24 @@ For a terminal view, follow the [Ubuntu and Debian install instructions](https:/
 
 ## What the free plan gives you
 
-The desktop app shows which pipeline run reached each selected Azure DevOps Environment. For example, you can check whether the API reached production while the website is still in staging. You can also see pending approvals without having to approve a run.
+The desktop app shows which pipeline run reached each selected Azure DevOps Environment. For example, you can check whether the API reached production while the website is still in staging. You can also see pending approvals without approving a run. A GitHub Actions tab does the same for one GitHub.com repository, using GitHub Environment deployment records.
 
-The preview license covers personal and internal business use. [Binair says](https://github.com/0langa/FreeTierWiki/pull/104#issuecomment-7864504296) it plans to keep the dashboard, deployment history and pending approvals free for developers after preview, including at work. It plans to charge companies for team management and governance. The CLI has no price either, but the software agreement names only the Windows desktop preview, so ask Binair which terms apply before you roll the CLI out at work. You can explore offline sample data or compare an existing release without starting a deployment.
+The preview license covers personal and internal business use. [Binair says](https://github.com/0langa/FreeTierWiki/pull/104#issuecomment-7864504296) it plans to keep the dashboard, deployment history and pending approvals free for developers after preview, including at work. It plans to charge companies for team management and governance. The CLI has no price either, but the software agreement names only the Windows desktop preview, so ask Binair which terms apply before you roll the CLI out at work. You can explore sample data or compare a release without starting a deployment.
 
 ## When you hit a limit
 
-The publisher lists no monthly deployment allowance or overage price and does not specify a card policy. Azure DevOps access and charges are separate. If an environment looks empty, check the Deployments tab in Azure DevOps first. A stage named Production alone does not create an Environment record. Look for a YAML deployment job that targets the environment and check that your account can read its history.
+The publisher lists no monthly deployment allowance or overage price and does not specify a card policy. Azure DevOps and GitHub access and charges are separate. If an environment looks empty, check the Deployments tab in Azure DevOps first. A stage named Production alone does not create an Environment record. Look for a YAML deployment job that targets the environment and check that your account can read its history.
 
 ## Gotchas
 
-- An approval-only job or a rollback outside Azure Pipelines can leave the recorded deployment out of step with the live version. Check the job that shipped the change.
+- An approval-only job or a rollback outside Azure Pipelines can leave the recorded deployment out of step with the live version. Check the job that shipped the change. A GitHub record likewise shows what GitHub reported, not the live service.
 - Selecting a project only filters the dashboard. The desktop app acts with your Azure DevOps permissions, so use an account without approval or run-management rights for viewing only. In the CLI, a PAT with only [read scopes](https://worre.dev/docs/cli/#pat-scopes-by-task) does the same.
 - Worre keeps deployment history in readable JSON on the PC after sign-out. It can include project names, build titles and approvers’ names. Check your team’s storage policy before connecting a work project.
 
 ## Alternatives in this atlas
 
 - [Azure DevOps](/services/azure-devops/) includes the original Environment history and individual run logs. Start there if you only need to check one deployment.
-- [GitHub Actions](/services/github-actions/) is an option for teams that run their deployments on GitHub and need to inspect those workflows in their own platform.
+- [GitHub Actions](/services/github-actions/) keeps the original environment history and is where its approvals happen. Start there if you follow one repository, or work on Linux, where Worre's CLI cannot read GitHub.
 
 ## Questions people ask
 
@@ -108,8 +120,8 @@ Yes. Select Try sample data when the desktop app opens, or run `worre-cli --samp
 
 ### Does opening a waiting build start a deployment?
 
-No, opening a build only shows its details. To approve it, you review the action preview and confirm. Confirming can start the deployment and automatically cancel older runs waiting at the same gate for the same pipeline and branch.
+No, opening a build only shows its details. To approve an Azure DevOps build, you review the action preview and confirm, which can start the deployment and cancel older runs waiting at the same gate for the same pipeline and branch. A GitHub approval card opens the run on GitHub instead.
 
-### Does Worre work with Classic releases?
+### Which pipelines does Worre work with?
 
-No. It uses Azure DevOps Services YAML deployment jobs that target Environments. Classic release pipelines and self-hosted Azure DevOps Server are outside its scope.
+Azure DevOps Services YAML deployment jobs that target Environments, and in the Windows desktop preview also GitHub Actions workflows that deploy to GitHub Environments. The terminal CLI supports Azure DevOps Services only. Classic release pipelines and self-hosted Azure DevOps Server are outside its scope.
