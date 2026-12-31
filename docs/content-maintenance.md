@@ -31,7 +31,7 @@ Lists label each entry from four fields of `freeTierDetails`, so they have to ag
 | `trialDays` | Length of a trial, a time-limited offer, or a credit that expires. Leave it out when the provider does not publish it. |
 | `monthlyCreditAmount` | A credit in short form, such as `$5` or `250 submissions`. On an always-free plan it renews every `resetPeriod`. |
 
-`resetPeriod` names how often the quota refills that normal use draws down: requests, messages, minutes, traffic, runs or active users. Use `none` when there is no such quota, only fixed limits such as projects, seats, storage or a request rate per minute. An extra does not count, such as AI credits in a product that is not about AI. When one allowance has a daily and a monthly cap, use the longer period. Use `unknown` when the provider lists a quota without saying when it refills. Put details such as "rolling 30 days" or "resets at 00:00 UTC" in `limits`, not here.
+`resetPeriod` names how often the quota refills that normal use draws down: requests, messages, minutes, traffic, runs or active users. Use `none` when there is no such quota, only fixed limits such as projects, seats, storage or a request rate per minute. An extra does not count, such as automation runs on a project board, or AI credits in a product that is not about AI. When one allowance has a daily and a monthly cap, use the longer period. Use `unknown` when the provider lists a quota without saying when it refills. Put details such as "rolling 30 days" or "resets at 00:00 UTC" in `limits`, not here.
 
 A credit that renews belongs to an `always-free` plan. The parser rejects a `credit` whose `resetPeriod` is not `none`.
 
