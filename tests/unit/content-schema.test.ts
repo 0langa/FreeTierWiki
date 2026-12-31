@@ -13,6 +13,7 @@ function baseData(): Record<string, unknown> {
     freeTierDetails: {
       summary: "Free plan.",
       limits: ["0.5 GB storage"],
+      resetPeriod: "none",
       freeTierType: "always-free",
       overageRisk: "none",
       hasHardCap: true,
@@ -148,6 +149,21 @@ describe("parseEntry", () => {
         expect.stringContaining("'freeTierDetails.limits[0]'"),
       ]),
     );
+  });
+
+  it("requires a reset period from the fixed list", () => {
+    const withPeriod = (resetPeriod: unknown) => problemsOf({ ...baseData(), freeTierDetails: { ...(baseData().freeTierDetails as object), resetPeriod } });
+    expect(withPeriod("daily")).toEqual([]);
+    expect(withPeriod("unknown")).toEqual([]);
+    for (const value of [undefined, "", "Monthly", "rolling 30 days"]) {
+      expect(withPeriod(value)).toEqual(["'freeTierDetails.resetPeriod' must be one of: none, hourly, daily, weekly, monthly, unknown"]);
+    }
+  });
+
+  it("keeps the credit type for credits that are given once", () => {
+    const credit = (resetPeriod: string) => problemsOf({ ...baseData(), freeTierDetails: { ...(baseData().freeTierDetails as object), freeTierType: "credit", resetPeriod } });
+    expect(credit("none")).toEqual([]);
+    expect(credit("monthly")).toEqual([expect.stringContaining("a credit that renews is always-free")]);
   });
 
   it("requires at least one limit", () => {

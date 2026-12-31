@@ -22,12 +22,13 @@ describe("parseQuery", () => {
   });
 
   it("reads the new parameters", () => {
-    expect(parse("q=postgres&type=tools&cat=hosting,database&risk=none,low&plan=trial&ready=prototype&nocard=1&cap=1&recent=1&sort=az")).toEqual({
+    expect(parse("q=postgres&type=tools&cat=hosting,database&risk=none,low&plan=trial&quota=none,daily&ready=prototype&nocard=1&cap=1&recent=1&sort=az")).toEqual({
       q: "postgres",
       type: "tools",
       cats: ["hosting", "database"],
       risks: ["none", "low"],
       plans: ["trial"],
+      quotas: ["none", "daily"],
       ready: ["prototype"],
       noCard: true,
       hardCap: true,
@@ -52,7 +53,7 @@ describe("parseQuery", () => {
   });
 
   it("ignores unknown values", () => {
-    expect(parse("cat=foo,database,database&risk=&sort=evil&type=widgets&plan=gratis")).toEqual({
+    expect(parse("cat=foo,database,database&risk=&sort=evil&type=widgets&plan=gratis&quota=yearly")).toEqual({
       ...DEFAULT_QUERY,
       cats: ["database"],
     });
@@ -70,9 +71,9 @@ describe("serializeQuery", () => {
   });
 
   it("round-trips and keeps commas readable", () => {
-    const query = parse("cat=hosting,database&risk=none&nocard=1&q=edge functions");
+    const query = parse("cat=hosting,database&risk=none&plan=always-free&quota=daily,monthly&nocard=1&q=edge functions");
     const text = serializeQuery(query);
-    expect(text).toBe("q=edge+functions&cat=hosting,database&risk=none&nocard=1");
+    expect(text).toBe("q=edge+functions&cat=hosting,database&risk=none&plan=always-free&quota=daily,monthly&nocard=1");
     expect(parse(text)).toEqual(query);
   });
 });
@@ -88,6 +89,21 @@ describe("applyQuery", () => {
     expect(applyQuery(policies, parse("nocard=1")).map((item) => item.id).sort()).toEqual(["confirmed", "unknown-cap"]);
     expect(applyQuery(policies, parse("cap=1")).map((item) => item.id).sort()).toEqual(["confirmed", "unknown-card"]);
     expect(applyQuery(policies, parse("nocard=1&cap=1")).map((item) => item.id)).toEqual(["confirmed"]);
+  });
+
+  it("filters by quota reset, which only always-free plans have", () => {
+    const plans = [
+      makeItem({ id: "fixed", quota: "none" }),
+      makeItem({ id: "monthly", quota: "monthly" }),
+      makeItem({ id: "daily", quota: "daily" }),
+      makeItem({ id: "trial", plan: "trial", quota: null, term: "14 days" }),
+    ];
+    const ids = (search: string) => applyQuery(plans, parse(search)).map((item) => item.id).sort();
+    expect(ids("quota=none")).toEqual(["fixed"]);
+    expect(ids("quota=daily,monthly")).toEqual(["daily", "monthly"]);
+    expect(ids("plan=trial")).toEqual(["trial"]);
+    expect(ids("plan=trial&quota=none")).toEqual([]);
+    expect([...facetCounts(plans, DEFAULT_QUERY, "quotas")]).toEqual([["none", 1], ["monthly", 1], ["daily", 1]]);
   });
 
   const items = [
@@ -159,11 +175,13 @@ describe("counts and chips", () => {
   });
 
   it("counts active filters and builds removable chips", () => {
-    const query = parse("q=pg&cat=hosting,database&nocard=1");
-    expect(activeFilterCount(query)).toBe(3);
+    const query = parse("q=pg&cat=hosting,database&plan=credit&quota=none,daily&nocard=1");
+    expect(activeFilterCount(query)).toBe(5);
     expect(filterChips(query)).toEqual([
       { key: "q", label: `“pg”`, patch: { q: "" } },
       { key: "cats", label: "Hosting, Database", patch: { cats: [] } },
+      { key: "plans", label: "One-time credit", patch: { plans: [] } },
+      { key: "quotas", label: "Quota: no usage quota, daily", patch: { quotas: [] } },
       { key: "noCard", label: "No card", patch: { noCard: false } },
     ]);
   });

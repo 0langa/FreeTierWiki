@@ -16,6 +16,13 @@ export function formatDay(isoDate: string): string {
   return `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
 }
 
+/** "14 days", and "3 months" or "12 months" for longer offers. */
+export function dayLabel(days: number): string {
+  if (days >= 360 && days <= 366) return "12 months";
+  if (days >= 60 && days % 30 === 0) return `${days / 30} months`;
+  return days === 1 ? "1 day" : `${days} days`;
+}
+
 export type TextSegment = { text: string; strong: boolean };
 
 const NUMBER_WITH_UNIT = /(?<![\w$])(\$?\d+(?:[.,]\d+)*(?:\s?(?:GB|MB|TB|KB|ms|K|M)\b)?)/g;

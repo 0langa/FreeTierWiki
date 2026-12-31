@@ -1,4 +1,5 @@
-import type { AtlasEntry, ProductionReadiness } from "@/types/content";
+import { creditLabel, planFacts } from "@/lib/plan-type";
+import type { AtlasEntry, FreeTierType, ProductionReadiness } from "@/types/content";
 
 const RISK_RANK = { none: 0, low: 1, medium: 2, high: 3 } as const;
 
@@ -150,70 +151,20 @@ export function spanIn(line: string): Span | undefined {
   return match ? spanFrom(match[1], match[2]) : undefined;
 }
 
-/** "12 months" for a year-long offer, otherwise "N days". `adjective` gives "12-month" or "30-day". */
-export function dayLabel(days: number, adjective = false): string {
-  if (days >= 360 && days <= 366) return adjective ? "12-month" : "12 months";
-  return adjective ? `${days}-day` : `${days} days`;
-}
+export type OfferKind = FreeTierType | "renewing-credit";
 
-export type OfferKind = "renewing-credit" | "one-time-credit" | "trial" | "time-limited" | "always-free";
-
-function creditRenews(entry: AtlasEntry): boolean {
-  const details = entry.freeTierDetails;
-  const amount = details.monthlyCreditAmount ?? "";
-  if (/\bnot (?:a )?monthly\b|\bnot recurring\b/i.test(amount)) return false;
-  if (/\/\s*month|per month|monthly|every month|each month/i.test(amount)) return true;
-  if (/one[- ]time|once/i.test(amount)) return false;
-  return /^(monthly|weekly|daily|annual|hourly|rolling)/i.test(details.resetPeriod ?? "");
-}
-
-/** Tells a credit that renews apart from a one-time credit, a trial, and a time-limited offer, using the structured fields only. */
+/** The plan type, with always-free plans that give a credit each period named apart from the other always-free ones. */
 export function offerKind(entry: AtlasEntry): OfferKind {
-  const type = entry.freeTierDetails.freeTierType;
-  if (type === "credit") return creditRenews(entry) ? "renewing-credit" : "one-time-credit";
-  if (type === "trial") return "trial";
-  if (type === "time-limited") return "time-limited";
-  return "always-free";
+  const { freeTierType, monthlyCreditAmount } = entry.freeTierDetails;
+  return freeTierType === "always-free" && monthlyCreditAmount ? "renewing-credit" : freeTierType;
 }
 
-function renewalWord(entry: AtlasEntry): string {
-  const first = (entry.freeTierDetails.resetPeriod ?? "").match(/^(monthly|weekly|daily|annual|hourly)/i);
-  return first ? first[1].toLowerCase() : "on a schedule";
-}
-
-/** "12 months" when the summary of a timed offer states its length and no day count was recorded. */
-function termInSummary(summary: string): string | undefined {
-  const match =
-    summary.match(/\b(\d+)[- ](day|week|month)s?\s+(?:free\s+)?trial\b/i) ??
-    summary.match(/\bfree for (\d+) (month|day)s?\b/i) ??
-    summary.match(/\b(\d+)-(month|day)\b/i) ??
-    summary.match(/\bfor (\d+) (month|day)s\b/i);
-  return match ? `${match[1]} ${match[2].toLowerCase()}${match[1] === "1" ? "" : "s"}` : undefined;
-}
-
-/** The title plus the figure that separates it from a plain allowance, such as "Railway ($1 monthly)" or "Fly.io (7-day trial)". */
+/** The title plus the figure that separates it from a plain allowance, such as "Railway ($5 monthly)" or "Plausible (30 days)". */
 export function offerBit(entry: AtlasEntry): string {
   const details = entry.freeTierDetails;
-  const kind = offerKind(entry);
-  const amountText = (details.monthlyCreditAmount ?? "").replace(/\s*\(([^)]*)\)/g, ", $1");
-  if (kind === "renewing-credit") {
-    const amount = amountText;
-    if (!amount) return `${entry.title} (renews ${renewalWord(entry)})`;
-    return /month|daily|weekly|annual/i.test(amount) ? `${entry.title} (${amount})` : `${entry.title} (${amount} ${renewalWord(entry)})`;
-  }
-  if (kind === "one-time-credit") {
-    if (amountText) return `${entry.title} (${amountText})`;
-    return details.trialDays ? `${entry.title} (${dayLabel(details.trialDays, true)} credit)` : entry.title;
-  }
-  if (kind === "trial") {
-    const term = details.trialDays ? dayLabel(details.trialDays) : termInSummary(details.summary);
-    return term ? `${entry.title} (${term})` : entry.title;
-  }
-  if (kind === "time-limited") {
-    const term = details.trialDays ? dayLabel(details.trialDays) : termInSummary(details.summary);
-    return term ? `${entry.title} (${term})` : entry.title;
-  }
-  return entry.title;
+  const facts = planFacts(details);
+  const bit = facts.quota ? creditLabel(details) : facts.term;
+  return bit ? `${entry.title} (${bit})` : entry.title;
 }
 
 function offerGroup(label: string, group: AtlasEntry[]): string {
@@ -223,25 +174,22 @@ function offerGroup(label: string, group: AtlasEntry[]): string {
 }
 
 /**
- * Says which entries are not an ongoing free allowance and what each one is. Renewing credits, one-time
- * credits, trials, and timed offers are named apart because they end in different ways. "" when every
- * entry is marked always free.
+ * Says which entries are not always free and what each one is. One-time credits, trials, and timed offers are named
+ * apart because they end in different ways. Credits that renew come last: those plans are always free. "" when every
+ * entry is an always-free plan without a credit.
  */
 export function describeOffers(entries: AtlasEntry[], noun = "entries"): string {
   const active = activeOnly(entries);
   const by = (kind: OfferKind) => active.filter((entry) => offerKind(entry) === kind);
+  const ending = active.filter((entry) => entry.freeTierDetails.freeTierType !== "always-free").length;
   const renewing = by("renewing-credit");
-  const oneTime = by("one-time-credit");
-  const trials = by("trial");
-  const timed = by("time-limited");
-  const total = renewing.length + oneTime.length + trials.length + timed.length;
-  if (total === 0) return "";
-  const lead = `${total} of ${active.length} ${noun} ${total === 1 ? "is" : "are"} not marked always free.`;
+  if (ending === 0 && renewing.length === 0) return "";
+  const lead = ending === 0 ? `All ${active.length} ${noun} are always free.` : `${ending} of ${active.length} ${noun} ${ending === 1 ? "is" : "are"} not always free.`;
   const parts = [
-    offerGroup("Credits that renew", renewing),
-    offerGroup("One-time credits that do not renew", oneTime),
-    offerGroup("Trials", trials),
-    offerGroup("Offers that end after a set time", timed),
+    offerGroup("One-time credits that do not renew", by("credit")),
+    offerGroup("Trials", by("trial")),
+    offerGroup("Offers that end after a set time", by("time-limited")),
+    offerGroup("Always free with a credit that renews", renewing),
   ].filter(Boolean);
   return `${lead} ${parts.join(" ")}`;
 }

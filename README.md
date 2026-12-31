@@ -10,7 +10,7 @@
 
 ## Find an offer that fits
 
-- **Search and filter** by category, service or tool, and billing risk. Explorer links preserve your filters.
+- **Search and filter** by plan type, category, service or tool, and billing risk. Explorer links preserve your filters.
 - **Compare options for one job**, such as hosting Postgres or tracking application errors.
 - **Read the actual constraints:** usage allowances, card requirements, renewal rules, and behavior at the limit.
 - **Check the sources and dates.** Each entry links to the provider and shows how fresh its information is.
@@ -18,7 +18,7 @@
 
 ## Understand the labels
 
-Free plans, credits, and trials have different tradeoffs. Each entry labels its plan type and billing risk:
+Free plans, credits, and trials have different tradeoffs. Each entry labels its plan type and billing risk. The plan type is **Always free** (with a quota that refills, or without one), **One-time credit**, **Trial**, or **Time-limited**.
 
 | Billing risk | What it means |
 | --- | --- |

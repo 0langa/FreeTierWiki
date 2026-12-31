@@ -4,7 +4,7 @@
 
 The [home page](https://freetier.wiki/) offers search, quick filters, browsing by category, and comparison guides under **Pick by job**. **Most visited** uses the previous 30 days of available Cloudflare entry-view data. When that data is unavailable, **Common first picks** provides a curated starting point. Recent changes to current offers appear near the bottom.
 
-[Explorer](https://freetier.wiki/explorer/) searches the full catalog and filters by category, type, and billing risk. Search text, filters, and sort order live in the URL, so shared links and the back button preserve the view. Results are paged 50 at a time. Category pages offer a narrower list for areas such as hosting, databases, or AI.
+[Explorer](https://freetier.wiki/explorer/) searches the full catalog and filters by plan type, quota reset, category, and billing risk. Search text, filters, and sort order live in the URL, so shared links and the back button preserve the view. Results are paged 50 at a time. Category pages offer a narrower list for areas such as hosting, databases, or AI.
 
 ## Comparisons
 
@@ -18,12 +18,16 @@ The main sections explain what is included, what happens at the limit, gotchas, 
 
 ## Plan types, freshness, and status
 
-| Plan type | Meaning |
-| --- | --- |
-| Always free | The free allowance renews and does not expire. |
-| Credit | A balance that can be spent down. |
-| Trial | Free access for a limited time. |
-| Time-limited | An offer that changes after a set period from sign-up. |
+Lists show the plan type next to the offer, with a second line for what runs out.
+
+| Plan type | Second line | Meaning |
+| --- | --- | --- |
+| Always free | None | No end date and no quota to use up: fixed limits, such as a number of projects, or no published ones. |
+| Always free | Monthly, weekly, daily or hourly quota | No end date. Normal use draws down a quota that refills on that schedule. |
+| Always free | Reset not confirmed | No end date. The provider lists a quota but does not say when it refills. |
+| One-time credit | The amount | An amount given once. It does not refill. |
+| Trial | The length | Free for a number of days, usually to try a paid plan. |
+| Time-limited | The length | Free for a set period after sign-up, then the offer changes. |
 
 A checked date means the entry was compared with official sources. Source scans do not advance it automatically. It becomes stale after 90 days. An imported date marks information that has not been re-checked. See the [label guide](https://freetier.wiki/about/) for billing-risk definitions and the catalog's source history.
 

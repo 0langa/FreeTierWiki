@@ -105,7 +105,7 @@ The changelog exports 100 changes per page. `/changelog/page/2/` continues the f
 
 ## Explorer indexing
 
-Explorer keeps its search, category, type, risk, and sort filters in the URL. Results are paged 50 at a time. `robots.txt` disallows query variants of `/explorer/` (including the slashless form) so crawlers do not spend time rendering combinations of filters. The unfiltered Explorer remains crawlable.
+Explorer keeps its search, category, type, plan, quota, risk, and sort filters in the URL. Results are paged 50 at a time. `robots.txt` disallows query variants of `/explorer/` (including the slashless form) so crawlers do not spend time rendering combinations of filters. The unfiltered Explorer remains crawlable.
 
 This follows Google's [faceted navigation guidance](https://developers.google.com/crawling/docs/faceted-navigation). Canonical tags alone are a weaker control for large filter spaces. Blocking crawling does not immediately remove previously known URLs from Google's reports, and blocked URLs cannot be crawled to read a `noindex` tag. Judge coverage using **All submitted pages**, not a goal of indexing every known filter URL.
 

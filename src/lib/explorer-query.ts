@@ -4,6 +4,7 @@ import {
   KIND_LABELS,
   OVERAGE_RISK_LABELS,
   PRODUCTION_READINESS_LABELS,
+  RESET_PERIOD_LABELS,
 } from "@/lib/content";
 import { compareSafety, type ListItem } from "@/lib/entry-view";
 import { freshnessDate } from "@/lib/freshness";
@@ -13,11 +14,13 @@ import {
   FREE_TIER_TYPES,
   OVERAGE_RISKS,
   PRODUCTION_READINESS_LEVELS,
+  RESET_PERIODS,
   type ContentKind,
   type Domain,
   type FreeTierType,
   type OverageRisk,
   type ProductionReadiness,
+  type ResetPeriod,
 } from "@/types/content";
 
 export const SORT_MODES = ["safest", "recent", "az"] as const;
@@ -29,6 +32,7 @@ export type ExplorerQuery = {
   cats: Domain[];
   risks: OverageRisk[];
   plans: FreeTierType[];
+  quotas: ResetPeriod[];
   ready: ProductionReadiness[];
   noCard: boolean;
   hardCap: boolean;
@@ -42,6 +46,7 @@ export const DEFAULT_QUERY: ExplorerQuery = {
   cats: [],
   risks: [],
   plans: [],
+  quotas: [],
   ready: [],
   noCard: false,
   hardCap: false,
@@ -49,7 +54,7 @@ export const DEFAULT_QUERY: ExplorerQuery = {
   sort: "safest",
 };
 
-export type Facet = "cats" | "type" | "risks" | "plans" | "ready";
+export type Facet = "cats" | "type" | "risks" | "plans" | "quotas" | "ready";
 
 function csv<T extends string>(raw: string | null, allowed: readonly T[]): T[] {
   if (!raw) return [];
@@ -72,6 +77,7 @@ export function parseQuery(params: URLSearchParams): ExplorerQuery {
     cats: csv(pick("cat", "domain"), DOMAINS),
     risks: csv(pick("risk", "overageRisk"), OVERAGE_RISKS),
     plans: csv(pick("plan", "freeTierType"), FREE_TIER_TYPES),
+    quotas: csv(params.get("quota"), RESET_PERIODS),
     ready: csv(pick("ready", "productionReadiness"), PRODUCTION_READINESS_LEVELS),
     noCard: params.get("nocard") === "1" || params.get("requiresCard") === "no",
     hardCap: params.get("cap") === "1",
@@ -87,6 +93,7 @@ export function serializeQuery(query: ExplorerQuery): string {
   if (query.cats.length) params.set("cat", query.cats.join(","));
   if (query.risks.length) params.set("risk", query.risks.join(","));
   if (query.plans.length) params.set("plan", query.plans.join(","));
+  if (query.quotas.length) params.set("quota", query.quotas.join(","));
   if (query.ready.length) params.set("ready", query.ready.join(","));
   if (query.noCard) params.set("nocard", "1");
   if (query.hardCap) params.set("cap", "1");
@@ -106,6 +113,7 @@ export function matches(item: ListItem, query: ExplorerQuery, ignore?: Facet): b
 
   if (ignore !== "risks" && query.risks.length > 0 && !query.risks.includes(item.risk)) return false;
   if (ignore !== "plans" && query.plans.length > 0 && !query.plans.includes(item.plan)) return false;
+  if (ignore !== "quotas" && query.quotas.length > 0 && !(item.quota && query.quotas.includes(item.quota))) return false;
   if (ignore !== "ready" && query.ready.length > 0 && !query.ready.includes(item.ready)) return false;
   if (query.noCard && item.card !== false) return false;
   if (query.hardCap && item.cap !== true) return false;
@@ -124,14 +132,14 @@ export function applyQuery(items: ListItem[], query: ExplorerQuery): ListItem[] 
   return items.filter((item) => matches(item, query)).sort(COMPARE[query.sort]);
 }
 
-const FACET_FIELD = { cats: "domain", type: "kind", risks: "risk", plans: "plan", ready: "ready" } as const;
+const FACET_FIELD = { cats: "domain", type: "kind", risks: "risk", plans: "plan", quotas: "quota", ready: "ready" } as const;
 
 export function facetCounts(items: ListItem[], query: ExplorerQuery, facet: Facet): Map<string, number> {
   const counts = new Map<string, number>();
   for (const item of items) {
     if (!matches(item, query, facet)) continue;
     const value = item[FACET_FIELD[facet]];
-    counts.set(value, (counts.get(value) ?? 0) + 1);
+    if (value) counts.set(value, (counts.get(value) ?? 0) + 1);
   }
   return counts;
 }
@@ -143,6 +151,7 @@ export function activeFilterCount(query: ExplorerQuery): number {
     query.cats.length > 0,
     query.risks.length > 0,
     query.plans.length > 0,
+    query.quotas.length > 0,
     query.ready.length > 0,
     query.noCard,
     query.hardCap,
@@ -169,6 +178,9 @@ export function filterChips(query: ExplorerQuery): FilterChip[] {
   }
   if (query.plans.length) {
     chips.push({ key: "plans", label: query.plans.map((p) => FREE_TIER_TYPE_LABELS[p]).join(", "), patch: { plans: [] } });
+  }
+  if (query.quotas.length) {
+    chips.push({ key: "quotas", label: `Quota: ${query.quotas.map((q) => RESET_PERIOD_LABELS[q].toLowerCase()).join(", ")}`, patch: { quotas: [] } });
   }
   if (query.ready.length) {
     chips.push({
