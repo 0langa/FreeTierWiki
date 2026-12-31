@@ -54,6 +54,18 @@ describe("safety ranking", () => {
     expect(safetyScore(makeItem({ status: "ended" }))).toBeLessThan(safetyScore(makeItem({ risk: "high", card: true, cap: false })));
   });
 
+  it("puts every offer that ends below every always-free plan", () => {
+    const riskiest = makeItem({ title: "Always free", risk: "high", card: true, cap: false, status: "changed", freshness: { state: "unconfirmed", attempted: "2026-12-19" } });
+    const safest = { risk: "none", card: false, cap: true, freshness: { state: "checked", date: "2026-12-31" }, quota: null, rank: 10 } as const;
+    const ending = [
+      makeItem({ ...safest, title: "Trial", plan: "trial" }),
+      makeItem({ ...safest, title: "Credit", plan: "credit" }),
+      makeItem({ ...safest, title: "Time-limited", plan: "time-limited" }),
+    ];
+    expect([...ending, riskiest].sort(compareSafety)[0].title).toBe("Always free");
+    expect(safetyScore(makeItem({ status: "ended" }))).toBeLessThan(safetyScore(makeItem({ plan: "trial", risk: "high", card: true, cap: false })));
+  });
+
   it("ranks checked, no-card, hard-capped, no-risk entries first", () => {
     const best = makeItem({ title: "B", freshness: { state: "checked", date: "2026-09-01" } });
     const worse = makeItem({ title: "A", card: true });

@@ -3,12 +3,12 @@ import type { AtlasEntry, FreeTierType, ProductionReadiness } from "@/types/cont
 
 const RISK_RANK = { none: 0, low: 1, medium: 2, high: 3 } as const;
 
-/** Active entries first, then no-card, hard-cap, and no-overage plans. Freshness is left out so the wording does not change just because a check went stale. */
+/** Always-free plans first, then offers that end, each by no card, hard cap, and no overage. Ended entries come last. Freshness is left out so the wording does not change just because a check went stale. */
 export function bySafety(entries: AtlasEntry[]): AtlasEntry[] {
   const score = (entry: AtlasEntry) => {
     if (entry.status === "ended") return -100;
     const details = entry.freeTierDetails;
-    return (details.requiresCard === false ? 8 : 0) + (details.hasHardCap === true ? 6 : 0) + (details.overageRisk === "none" ? 4 : 0) - RISK_RANK[details.overageRisk];
+    return (details.freeTierType === "always-free" ? 0 : -50) + (details.requiresCard === false ? 8 : 0) + (details.hasHardCap === true ? 6 : 0) + (details.overageRisk === "none" ? 4 : 0) - RISK_RANK[details.overageRisk];
   };
   return [...entries].sort((a, b) => score(b) - score(a) || a.title.localeCompare(b.title));
 }

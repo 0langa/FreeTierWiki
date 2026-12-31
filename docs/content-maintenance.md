@@ -185,6 +185,8 @@ Review the official evidence and the resulting diff before publishing removals.
 
 ### Archiving an ended free tier
 
-When a provider ends its free tier for new users, keep the MDX file at its existing path. Set `status: ended`, add a dated `kind: ended` change note, and update the answer, body, and official sources to reflect the change. Replace references that recommend the plan in comparison tables and alternative lists.
+Use `ended` only when new users get nothing free. If they still get a trial, a one-time credit, or a time-limited offer, the entry stays listed: set `freeTierType` to match, `status: changed`, and a dated `kind: changed` note that says the ongoing free plan is gone. Open the answer with "\<Name\> has no ongoing free plan". Links that recommend it as an ongoing free plan still have to go.
+
+When nothing free is left for new users, keep the MDX file at its existing path. Set `status: ended`, add a dated `kind: ended` change note, and update the answer, body, and official sources to reflect the change. Replace references that recommend the plan in comparison tables and alternative lists.
 
 The next build lists the entry under [Ended offers](https://freetier.wiki/ended-offers/) and preserves its original page and changelog history. The catalog, search, filters, and catalog exports include current offers only.

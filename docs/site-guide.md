@@ -4,7 +4,7 @@
 
 The [home page](https://freetier.wiki/) offers search, quick filters, browsing by category, and comparison guides under **Pick by job**. **Most visited** uses the previous 30 days of available Cloudflare entry-view data. When that data is unavailable, **Common first picks** provides a curated starting point. Recent changes to current offers appear near the bottom.
 
-[Explorer](https://freetier.wiki/explorer/) searches the full catalog and filters by plan type, quota reset, category, and billing risk. Search text, filters, and sort order live in the URL, so shared links and the back button preserve the view. Results are paged 50 at a time. Category pages offer a narrower list for areas such as hosting, databases, or AI.
+[Explorer](https://freetier.wiki/explorer/) searches the full catalog and filters by plan type, quota reset, category, and billing risk. Search text, filters, and sort order live in the URL, so shared links and the back button preserve the view. Results are paged 50 at a time. **Safest first**, the default order here and on every other list, puts always-free plans before one-time credits, trials, and time-limited offers, then goes by billing risk, card rule, hard cap, and freshness. Category pages offer a narrower list for areas such as hosting, databases, or AI.
 
 ## Comparisons
 
@@ -31,7 +31,7 @@ Lists show the plan type next to the offer, with a second line for what runs out
 
 A checked date means the entry was compared with official sources. Source scans do not advance it automatically. It becomes stale after 90 days. An imported date marks information that has not been re-checked. See the [label guide](https://freetier.wiki/about/) for billing-risk definitions and the catalog's source history.
 
-Entries can be `active`, `changed`, or `ended`. Changed and ended offers carry change notes. Ended offers keep their original pages and sources in the [Ended offers archive](https://freetier.wiki/ended-offers/), linked in the Browse footer and changelog. Use **Report outdated info** on an entry to open a GitHub issue with its URL pre-filled.
+Entries can be `active`, `changed`, or `ended`. Changed and ended offers carry change notes. An entry has ended when new users get nothing free; a service that still offers them a trial or a one-time credit stays listed with that plan type. Ended offers keep their original pages and sources in the [Ended offers archive](https://freetier.wiki/ended-offers/), linked in the Browse footer and changelog. Use **Report outdated info** on an entry to open a GitHub issue with its URL pre-filled.
 
 When the weekly review finds a provider's site down, it sets `unreachableSince` on the entry. The entry page then says the site has been unreachable since that day, so the limits cannot be confirmed right now. Ended entries show their ended notice only. Seven days after that date, counted from the build day, the entry leaves the catalog the way an ended entry does: home, Explorer, category, provider and comparison pages, search, the API, and `llms.txt`. Its page stays online and in the sitemap, and the Ended offers archive lists it under **Currently unreachable**. Removing the field brings the entry back.
 
