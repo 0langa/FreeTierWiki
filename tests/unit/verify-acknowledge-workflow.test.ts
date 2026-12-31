@@ -55,11 +55,12 @@ describe("Find the review records", () => {
   const commit = "0123456789abcdef0123456789abcdef01234567";
   const run = (pr: string) => {
     const bin = path.join(dir, "bin"), fixtures = path.join(dir, "api");
-    // A stand-in for `gh api <path> [--paginate] --jq <filter>` that answers from fixture files.
+    // A stand-in for `gh api <path> [--paginate] --jq <filter>` that answers from fixture files. The real `gh` always
+    // ends lines with LF, while `jq` on Windows writes CRLF, so the stand-in drops the CR.
     writeExecutable(bin, "gh", [
-      'shift; filter="."; endpoint=""',
+      'set -o pipefail; shift; filter="."; endpoint=""',
       'while [ $# -gt 0 ]; do case "$1" in --paginate) shift ;; --jq) filter=$2; shift 2 ;; *) endpoint=$1; shift ;; esac; done',
-      'jq -r "$filter" "$GH_FIXTURES/$(printf %s "$endpoint" | tr / _).json"',
+      'jq -r "$filter" "$GH_FIXTURES/$(printf %s "$endpoint" | tr / _).json" | tr -d "\\r"',
       "",
     ].join("\n"));
     const write = (name: string, value: unknown) => {
