@@ -22,9 +22,9 @@ freeTierDetails:
     - 12 read-only MCP tools covering 60 clinical calculators and 52 health quiz methodologies across 8 live API languages (vi, en, zh, lo, km, my, th, id)
     - Verified bots are exempted from standard IP caps; clients must send a descriptive non-default User-Agent
   caveats:
-    - Default scripting user agents (such as plain curl, python-httpx, or Go-http-client) may receive HTTP 403 (blocked_scraper_ua) unless a descriptive User-Agent header is sent
+    - Default scripting user agents (such as plain curl, python-httpx, or Go-http-client) may receive HTTP 403 unless a descriptive User-Agent header is sent
     - Hosted API access is for fair-use research and interactive use, with noncommercial redistribution only and mandatory citation of canonical HTML URLs
-    - Commercial redistribution or high-volume access requires a commercial agreement. The GitHub directory has a separate CC BY 4.0 license with attribution.
+    - Product integration, commercial redistribution or bulk data feeds require a commercial contract. The GitHub directory has a separate CC BY 4.0 license with attribution.
     - Informational and educational reference only, not medical diagnosis or treatment; do not transmit personally identifiable health information (PHI)
   resetPeriod: daily
   requiresCard: false
@@ -41,11 +41,11 @@ quickstartSteps:
     For direct CLI testing, send a descriptive User-Agent header (for example: curl -sS -X POST https://healthvietnam.com/mcp -A "MyHealthClient/1.0" -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}').
   - Call calculate_health_metric or search_medical_guides with synthetic or anonymized inputs and cite the returned canonical HTML URLs.
 whenToUse: >-
-  Use Health Vietnam when building AI assistants, clinical education workflows, or multilingual
-  Southeast Asia health references that need keyless access to standardized calculators and guides.
+  Use Health Vietnam for personal AI agents, research, developer testing, or clinical education
+  that needs keyless access to standardized calculators and multilingual health guides.
 whenNotToUse: >-
   Avoid using Health Vietnam for medical diagnosis, transmitting identifiable patient records,
-  commercial redistribution without a commercial agreement, or unthrottled bulk scraping.
+  product integration or commercial redistribution without a commercial contract, or bulk scraping.
 bestFor:
   - AI assistants using Model Context Protocol (MCP)
   - Multilingual Asia-Pacific health and nutrition reference workflows
@@ -53,15 +53,15 @@ avoidIf:
   - Medical diagnosis, emergency triage, or transmitting PHI
   - Commercial bulk redistribution without a commercial license or unthrottled datacenter scraping
 productionReadiness: side-project
-lastUpdated: 2026-12-22
-lastVerified: 2026-12-22
-lastCheckAttempt: 2026-12-30
+lastUpdated: 2026-12-31
+lastVerified: 2026-12-31
 popularityScore: 4
 usefulnessScore: 7
 officialUrl: 'https://healthvietnam.com/en/ai-agent'
 docsUrl: 'https://github.com/healthvietnam/healthvietnam.com/blob/main/mcp/README.md'
 sourceUrls:
   - 'https://healthvietnam.com/en/ai-agent'
+  - 'https://healthvietnam.com/agents.md'
   - 'https://healthvietnam.com/.well-known/mcp.json'
   - 'https://github.com/healthvietnam/healthvietnam.com'
   - 'https://github.com/healthvietnam/healthvietnam.com/blob/main/mcp/README.md'
@@ -94,12 +94,12 @@ The portal documents daily shared quotas across `/mcp` and JSON API endpoints.
 - **300 requests/day** per `/24` subnet
 - **Verified bots** (e.g., recognized search and AI crawlers) are exempted from standard anonymous IP caps
 
-No account or card is attached to Free. Excess requests are throttled or blocked without a charge. Default scripting user agents can also receive HTTP `403` (`blocked_scraper_ua`). Supply a descriptive application `User-Agent` and stay within the quotas.
+No account or card is attached to Free. Excess requests are throttled or blocked without a charge. Default scripting user agents can also receive HTTP `403`. Supply a descriptive application `User-Agent` and stay within the quotas.
 
 ## Gotchas
 
-- **Custom `User-Agent` required for CLI/scripts:** Automated scripts using bare library defaults trigger `HTTP 403 (blocked_scraper_ua)`; set an explicit application `User-Agent` header when calling `https://healthvietnam.com/mcp` or `/openapi.json`.
-- **Two licensing/reuse layers:** The GitHub repository's open markdown directory and `SKILL.md` files are published under **CC BY 4.0** (attribution required). The hosted portal and API offer free interactive and educational access, with noncommercial redistribution only. Cite the returned, canonical HTML URL in the appropriate language whenever using the hosted data. Commercial redistribution, high-volume embedding or higher datacenter rate limits require a separate commercial license.
+- **Custom `User-Agent` required for CLI/scripts:** Automated scripts using bare library defaults can get `HTTP 403`; set an explicit application `User-Agent` header when calling `https://healthvietnam.com/mcp` or `/openapi.json`.
+- **Two licensing/reuse layers:** The GitHub repository's open markdown directory and `SKILL.md` files are published under **CC BY 4.0** (attribution required). The hosted portal and API offer free interactive and educational access, with noncommercial redistribution only. Cite the returned, canonical HTML URL in the appropriate language whenever using the hosted data. Product integration, commercial redistribution, bulk data feeds or higher rate limits require a separate commercial contract.
 - **Educational reference only & no PHI:** Remote MCP calls send tool arguments over HTTPS to `healthvietnam.com`. Never submit personally identifiable patient health information (PHI), CVs, or personal salary figures, and never treat outputs as medical diagnosis or clinical advice.
 
 ## Alternatives in this atlas
@@ -116,8 +116,8 @@ No. Both the Streamable HTTP MCP endpoint and the browser clinical calculators w
 
 ### Why did my automated MCP request return HTTP 403?
 
-Edge protection blocks default scraper/script user agents (`blocked_scraper_ua`) and limits datacenter/VPN IPs to 20 requests/day. Use a descriptive application `User-Agent` header and stay within interactive rate limits.
+Edge protection blocks default script user agents and limits datacenter/VPN IPs to 20 requests/day. Use a descriptive application `User-Agent` header and stay within interactive rate limits.
 
 ### When do I need a commercial license?
 
-The GitHub reference directory is licensed under CC BY 4.0 with attribution, and the hosted API offers free fair-use research access with noncommercial redistribution and mandatory canonical HTML citation. App developers redistributing hosted API outputs commercially or needing high-volume datacenter throughput need a commercial agreement.
+The GitHub reference directory is licensed under CC BY 4.0 with attribution, and the hosted API offers free fair-use research access with noncommercial redistribution and mandatory canonical HTML citation. Integrating it into a product, redistributing its output commercially, or taking bulk data feeds needs a commercial contract.
