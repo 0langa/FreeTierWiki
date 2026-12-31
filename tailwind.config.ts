@@ -32,7 +32,7 @@ const config: Config = {
   },
   plugins: [
     // Entry lists sit in columns of very different widths, so they pick their layout by their own width, not the screen's.
-    plugin(({ addVariant }) => addVariant("wide", "@container (min-width: 860px)")),
+    plugin(({ addVariant }) => addVariant("wide", "@container (min-width: 890px)")),
   ],
 };
 

@@ -12,7 +12,7 @@ const COLUMN = "wide:col-auto wide:row-auto wide:mt-0 wide:justify-self-start wi
 
 type EntryListProps = { items: ListItem[]; showChecked?: boolean; showCap?: boolean; label?: string };
 
-/** A table when the list is at least 860px wide (the `wide:` variant), otherwise one compact block per entry. */
+/** A table when the list is at least 890px wide (the `wide:` variant), otherwise one compact block per entry. */
 export function EntryList({ items, showChecked = true, showCap = false, label = "Free tiers" }: EntryListProps) {
   const cols = showChecked ? COLS_WITH_CHECK : COLS_NO_CHECK;
   return (
