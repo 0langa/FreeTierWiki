@@ -1,6 +1,7 @@
-import { OVERAGE_RISK_LABELS } from "@/lib/content";
+import { FREE_TIER_TYPE_LABELS, OVERAGE_RISK_LABELS } from "@/lib/content";
 import { formatDay, formatMonth } from "@/lib/format";
 import type { Freshness } from "@/lib/freshness";
+import { planDetail, type PlanFacts } from "@/lib/plan-type";
 import type { ChangelogKind, EntryStatus, OverageRisk, PolicyConfirmation } from "@/types/content";
 
 const RISK_CLASS: Record<OverageRisk, string> = {
@@ -36,8 +37,44 @@ export function ChangePill({ kind }: { kind: ChangelogKind }) {
   return <span className={`pill ${CHANGE_CLASS[kind]}`}>{CHANGE_TEXT[kind]}</span>;
 }
 
+/**
+ * How the free offer works, and below it what runs out: "Always free / Monthly quota", "Trial / 14 days".
+ * Offers that end take the warning color, like a required card. In a narrow list both parts share a line.
+ */
+export function PlanLabel({ facts }: { facts: PlanFacts }) {
+  const detail = planDetail(facts);
+  return (
+    <span className="text-[13px]">
+      <span className={facts.plan === "always-free" ? "text-ink" : "font-medium text-risk-med"}>{FREE_TIER_TYPE_LABELS[facts.plan]}</span>
+      {detail ? (
+        <>
+          <span aria-hidden className="text-ink-3 wide:hidden">
+            {" · "}
+          </span>
+          <span className="text-ink-2 wide:block wide:text-[12px]">{detail}</span>
+        </>
+      ) : null}
+    </span>
+  );
+}
+
+/** Says what is not confirmed where no column header does: visible in a narrow list, for screen readers in a wide one. */
+function Unconfirmed({ policy }: { policy: "Card" | "Cap" }) {
+  return (
+    <>
+      <span className="wide:sr-only">{policy}: </span>Not confirmed
+    </>
+  );
+}
+
 export function CardLabel({ card }: { card: PolicyConfirmation }) {
-  if (card === "unknown") return <span className="text-[13px] text-ink-3" title="Card requirement not confirmed">Not confirmed</span>;
+  if (card === "unknown") {
+    return (
+      <span className="text-[13px] text-ink-3" title="Card requirement not confirmed">
+        <Unconfirmed policy="Card" />
+      </span>
+    );
+  }
   return card ? (
     <span className="text-[13px] font-medium text-risk-med">Card</span>
   ) : (
@@ -50,7 +87,13 @@ export function CardLabel({ card }: { card: PolicyConfirmation }) {
  * The absence of a hard cap does not establish continued service or billing; the risk pill covers billing.
  */
 export function CapLabel({ cap }: { cap: PolicyConfirmation }) {
-  if (cap === "unknown") return <span className="block text-[12px] text-ink-3" title="Cap policy not confirmed">Not confirmed</span>;
+  if (cap === "unknown") {
+    return (
+      <span className="block text-[12px] text-ink-3" title="Cap policy not confirmed">
+        <Unconfirmed policy="Cap" />
+      </span>
+    );
+  }
   return <span className={`block text-[12px] ${cap ? "text-ink-2" : "text-ink-3"}`}>{cap ? "Hard cap" : "No hard cap"}</span>;
 }
 

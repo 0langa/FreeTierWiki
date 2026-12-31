@@ -2,12 +2,20 @@ import { ChevronDown } from "lucide-react";
 
 import { FreshnessLabel, RiskPill } from "@/components/entry/labels";
 import { OfferText } from "@/components/entry/offer-text";
-import { FREE_TIER_TYPE_LABELS, PRODUCTION_READINESS_LABELS } from "@/lib/content";
+import { FREE_TIER_TYPE_LABELS, PRODUCTION_READINESS_LABELS, RESET_PERIOD_LABELS } from "@/lib/content";
 import { pricingUrl } from "@/lib/entry-view";
-import { formatDay, shortUrl } from "@/lib/format";
+import { dayLabel, formatDay, shortUrl } from "@/lib/format";
 import type { Freshness } from "@/lib/freshness";
 import { reportUrl } from "@/lib/links";
-import type { AtlasEntry } from "@/types/content";
+import { creditLabel, planLabel } from "@/lib/plan-type";
+import type { AtlasEntry, FreeTierType } from "@/types/content";
+
+const DURATION_TERM: Record<FreeTierType, string> = {
+  "always-free": "Paid plan trial",
+  "time-limited": "Free for",
+  credit: "Valid for",
+  trial: "Trial length",
+};
 
 function FactRow({ term, value }: { term: string; value: React.ReactNode }) {
   return (
@@ -23,6 +31,7 @@ const MEDIUM = <div className="my-3 h-[3px] bg-line-strong" aria-hidden />;
 
 export function FactsLabel({ entry, freshness }: { entry: AtlasEntry; freshness: Freshness }) {
   const details = entry.freeTierDetails;
+  const credit = creditLabel(details);
   const ended = entry.status === "ended";
   const watchOut = [...details.caveats, ...details.billingRiskNotes];
   const pricing = pricingUrl(entry);
@@ -37,17 +46,17 @@ export function FactsLabel({ entry, freshness }: { entry: AtlasEntry; freshness:
         Free tier facts
       </h2>
       <p className="mt-1.5 text-[13px] text-ink-3">
-        {entry.title} · {ended ? "No free plan" : FREE_TIER_TYPE_LABELS[details.freeTierType]}
+        {entry.title} · {ended ? "No free plan" : planLabel(details)}
       </p>
       {THICK}
       <dl>
         <FactRow term="Plan type" value={ended ? "No free plan" : FREE_TIER_TYPE_LABELS[details.freeTierType]} />
+        {!ended && details.resetPeriod !== "none" ? <FactRow term="Quota resets" value={RESET_PERIOD_LABELS[details.resetPeriod]} /> : null}
+        {!ended && details.trialDays ? <FactRow term={DURATION_TERM[details.freeTierType]} value={dayLabel(details.trialDays)} /> : null}
+        {!ended && credit ? <FactRow term="Credit" value={credit} /> : null}
         <FactRow term="Card required" value={details.requiresCard === "unknown" ? "Not confirmed" : details.requiresCard ? "Yes" : "No"} />
         {!ended ? <FactRow term="Hard cap" value={details.hasHardCap === "unknown" ? "Not confirmed" : details.hasHardCap ? "Yes" : "No"} /> : null}
         <FactRow term="Billing risk" value={<RiskPill risk={details.overageRisk} withLabel={false} />} />
-        {!ended && details.resetPeriod ? <FactRow term="Resets" value={details.resetPeriod.replace(/^./, (c) => c.toUpperCase())} /> : null}
-        {!ended && details.trialDays ? <FactRow term="Trial length" value={`${details.trialDays} days`} /> : null}
-        {!ended && details.monthlyCreditAmount ? <FactRow term="Credit" value={details.monthlyCreditAmount} /> : null}
         {!ended ? <FactRow term="Good for" value={PRODUCTION_READINESS_LABELS[entry.productionReadiness]} /> : null}
       </dl>
       {MEDIUM}

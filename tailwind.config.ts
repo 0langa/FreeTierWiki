@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config: Config = {
   darkMode: ["class"],
@@ -29,7 +30,10 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Entry lists sit in columns of very different widths, so they pick their layout by their own width, not the screen's.
+    plugin(({ addVariant }) => addVariant("wide", "@container (min-width: 860px)")),
+  ],
 };
 
 export default config;

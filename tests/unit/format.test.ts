@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { emphasizeNumbers, formatDay, formatMonth, shortUrl } from "@/lib/format";
+import { dayLabel, emphasizeNumbers, formatDay, formatMonth, shortUrl } from "@/lib/format";
 
 describe("dates", () => {
   it("formats month and day", () => {
@@ -12,6 +12,12 @@ describe("dates", () => {
     expect(formatMonth("2024-06-30")).toBe("Jun 2024");
     expect(formatDay("2026-01-01")).toBe("1 Jan 2026");
     expect(formatDay("2026-12-31")).toBe("31 Dec 2026");
+  });
+});
+
+describe("dayLabel", () => {
+  it("counts days for trials and months for longer offers", () => {
+    expect([1, 2, 14, 30, 90, 365].map(dayLabel)).toEqual(["1 day", "2 days", "14 days", "30 days", "3 months", "12 months"]);
   });
 });
 

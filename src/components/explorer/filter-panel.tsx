@@ -7,6 +7,7 @@ import {
   FREE_TIER_TYPE_LABELS,
   OVERAGE_RISK_LABELS,
   PRODUCTION_READINESS_LABELS,
+  RESET_PERIOD_LABELS,
 } from "@/lib/content";
 import { toggleValue, type ExplorerQuery, type Facet } from "@/lib/explorer-query";
 import {
@@ -14,6 +15,7 @@ import {
   FREE_TIER_TYPES,
   OVERAGE_RISKS,
   PRODUCTION_READINESS_LEVELS,
+  RESET_PERIODS,
   type ContentKind,
 } from "@/types/content";
 
@@ -95,6 +97,12 @@ export function FilterPanel({ query, counts, onChange, disabled = false }: Props
         <Toggle label="Hard cap only" checked={query.hardCap} onChange={(value) => onChange({ hardCap: value })} />
         <Toggle label="Recently checked" checked={query.recent} onChange={(value) => onChange({ recent: value })} />
       </Group>
+      <Group title="Plan type">
+        <Chips options={FREE_TIER_TYPES} values={query.plans} labels={FREE_TIER_TYPE_LABELS} onChange={(plans) => onChange({ plans })} />
+      </Group>
+      <Group title="Quota resets">
+        <Chips options={RESET_PERIODS} values={query.quotas} labels={RESET_PERIOD_LABELS} onChange={(quotas) => onChange({ quotas })} />
+      </Group>
       <Group title="Type">
         <div className="flex gap-1.5">
           {TYPE_OPTIONS.map(([value, label]) => (
@@ -131,9 +139,6 @@ export function FilterPanel({ query, counts, onChange, disabled = false }: Props
       </Group>
       <Group title="Billing risk">
         <Chips options={OVERAGE_RISKS} values={query.risks} labels={OVERAGE_RISK_LABELS} onChange={(risks) => onChange({ risks })} />
-      </Group>
-      <Group title="Plan type">
-        <Chips options={FREE_TIER_TYPES} values={query.plans} labels={FREE_TIER_TYPE_LABELS} onChange={(plans) => onChange({ plans })} />
       </Group>
       <Group title="Good for">
         <Chips options={PRODUCTION_READINESS_LEVELS} values={query.ready} labels={PRODUCTION_READINESS_LABELS} onChange={(ready) => onChange({ ready })} />

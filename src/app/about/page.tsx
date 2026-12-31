@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { FreshnessLabel, RiskPill } from "@/components/entry/labels";
+import { FreshnessLabel, PlanLabel, RiskPill } from "@/components/entry/labels";
 import { PageHeader } from "@/components/site/page-header";
 import { REPO_URL } from "@/lib/links";
 import { pageUrl } from "@/lib/metadata";
@@ -22,7 +22,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 function Term({ name, children }: { name: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="grid gap-1 sm:grid-cols-[150px_1fr] sm:gap-4">
+    <div className="grid gap-1 sm:grid-cols-[190px_1fr] sm:gap-4">
       <dt className="font-semibold">{name}</dt>
       <dd className="text-ink-2">{children}</dd>
     </div>
@@ -34,7 +34,7 @@ export default function AboutPage() {
     <article className="max-w-[70ch]">
       <PageHeader
         title="How we rate free tiers"
-        lede="freetier.wiki lists free plans for developers. For each one it shows the limits, the card rules, the billing risk, and how fresh that information is."
+        lede="freetier.wiki lists free plans for developers. For each one it shows the limits, the plan type, the card rules, the billing risk, and how fresh that information is."
       />
       <div className="mt-10 grid gap-10">
         <Section title="Billing risk">
@@ -57,10 +57,18 @@ export default function AboutPage() {
 
         <Section title="Plan types">
           <dl className="grid gap-4">
-            <Term name="Always free">The free amount renews and does not expire.</Term>
-            <Term name="Credit">A money amount you spend down.</Term>
-            <Term name="Trial">Free for a limited time.</Term>
-            <Term name="Time-limited">Free for a set period after sign-up, then it changes.</Term>
+            <Term name={<PlanLabel facts={{ plan: "always-free", quota: "none", term: null }} />}>
+              No end date, and no quota to use up. The plan has fixed limits, such as a number of projects, or no published ones.
+            </Term>
+            <Term name={<PlanLabel facts={{ plan: "always-free", quota: "monthly", term: null }} />}>
+              No end date, but normal use draws down a quota, such as requests or build minutes, that refills on the schedule shown. “Reset
+              not confirmed” means the provider does not say when.
+            </Term>
+            <Term name={<PlanLabel facts={{ plan: "credit", quota: null, term: "$100" }} />}>An amount you get once. It does not refill.</Term>
+            <Term name={<PlanLabel facts={{ plan: "trial", quota: null, term: "14 days" }} />}>Free for a number of days, usually to try a paid plan.</Term>
+            <Term name={<PlanLabel facts={{ plan: "time-limited", quota: null, term: "12 months" }} />}>
+              Free for a set period after sign-up, then it changes. Big clouds offer this to new customers.
+            </Term>
           </dl>
         </Section>
 

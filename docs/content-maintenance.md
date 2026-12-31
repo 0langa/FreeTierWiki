@@ -20,6 +20,25 @@ A public statement by the provider's operator also counts, such as a founder's a
 
 An entry with `unreachableSince` shows a notice that its limits cannot be confirmed. From 7 days after that date, counted from the build day, it leaves every listing as an ended entry does, but its page stays online and in the sitemap. [Ended offers](https://freetier.wiki/ended-offers/) lists it under **Currently unreachable**. The date cannot be in the future. `HIDE_UNREACHABLE_AFTER_DAYS` in [`src/lib/availability.ts`](../src/lib/availability.ts) sets the 7 days.
 
+### Plan type
+
+Lists label each entry from four fields of `freeTierDetails`, so they have to agree with the limits:
+
+| Field | Values |
+| --- | --- |
+| `freeTierType` | `always-free` has no end date. `credit` is given once and does not refill. `trial` is free for a number of days. `time-limited` is free for a set period after sign-up, such as 12 months for new customers. |
+| `resetPeriod` | Required: `hourly`, `daily`, `weekly`, `monthly`, `none` or `unknown`. |
+| `trialDays` | Length of a trial, a time-limited offer, or a credit that expires. Leave it out when the provider does not publish it. |
+| `monthlyCreditAmount` | A credit in short form, such as `$5` or `250 submissions`. On an always-free plan it renews every `resetPeriod`. |
+
+`resetPeriod` names how often the quota refills that normal use draws down: requests, messages, minutes, traffic, runs or active users. Use `none` when there is no such quota, only fixed limits such as projects, seats, storage or a request rate per minute. An extra does not count, such as AI credits in a product that is not about AI. When one allowance has a daily and a monthly cap, use the longer period. Use `unknown` when the provider lists a quota without saying when it refills. Put details such as "rolling 30 days" or "resets at 00:00 UTC" in `limits`, not here.
+
+A credit that renews belongs to an `always-free` plan. The parser rejects a `credit` whose `resetPeriod` is not `none`.
+
+`npm test` compares these fields with the first three `limits`, the ones a list row shows. It fails when one of them refills but `resetPeriod` is `none`, and when a trial or time-limited offer has no `trialDays`. If the limit is an extra, or the provider does not publish the length, add the entry to the matching list in [`content-files.test.ts`](../tests/unit/content-files.test.ts).
+
+### Card and cap
+
 `freeTierDetails.requiresCard` and `freeTierDetails.hasHardCap` accept `true`, `false`, or the literal YAML value `unknown`. Use a boolean only when official sources establish that answer. Use `unknown` for an unpublished or conflicting policy, and describe the precise gap in the entry's caveats or body. Missing fields also parse as `unknown`; they never establish a no-card plan or the absence of a hard cap. The site displays unknown policies as **Not confirmed**, excludes them from the corresponding no-card/hard-cap filters, and awards no safety-ranking bonus for an unconfirmed policy.
 
 Entries marked `changed` or `ended` require a `changes` item and `lastVerified`. The content parser enforces this. Freshness becomes stale after 90 days, defined by `STALE_AFTER_DAYS` in [`src/lib/freshness.ts`](../src/lib/freshness.ts).

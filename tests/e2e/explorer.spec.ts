@@ -96,6 +96,31 @@ test("Clear all empties the box", async ({ page }, info) => {
   await expect(page).not.toHaveURL(/q=/);
 });
 
+test("every row says how the plan is free, and the plan filters match the labels", async ({ page }, info) => {
+  await page.goto("/explorer/");
+  const table = page.getByRole("table", { name: "Free tiers" });
+  const rows = table.getByRole("row").filter({ has: page.getByRole("link") });
+  await expect(rows.filter({ hasText: /Always free|One-time credit|Trial|Time-limited/ })).toHaveCount(50);
+  // The table needs room for six columns; a phone gets one block per entry instead.
+  await expect(table.getByRole("columnheader", { name: "Plan type" })).toBeVisible({ visible: info.project.name !== "phone" });
+  await readCount(page);
+
+  await openFilters(page, info);
+  await page.getByRole("group", { name: "Plan type" }).getByRole("button", { name: "Trial" }).click();
+  await closeFilters(page, info);
+  await expect(page).toHaveURL(/plan=trial/);
+  await expect(rows.filter({ hasNotText: "Trial" })).toHaveCount(0);
+  await expect(rows.first()).toContainText(/Trial.*\d+ days/);
+  await page.getByRole("button", { name: "Remove filter: Trial" }).click();
+
+  await openFilters(page, info);
+  await page.getByRole("group", { name: "Quota resets" }).getByRole("button", { name: "Daily" }).click();
+  await closeFilters(page, info);
+  await expect(page).toHaveURL(/quota=daily/);
+  await expect(rows.filter({ hasNotText: "Daily quota" })).toHaveCount(0);
+  expect(await readCount(page)).toBeGreaterThan(0);
+});
+
 test("old explorer links still filter", async ({ page }) => {
   await page.goto("/explorer/?kind=services&domain=database");
   await expect(page.getByRole("button", { name: "Remove filter: Services" })).toBeVisible();

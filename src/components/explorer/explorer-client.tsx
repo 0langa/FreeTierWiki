@@ -106,6 +106,7 @@ export function ExplorerClient({ initialItems, initialTotal }: { initialItems: L
             type: facetCounts(items, query, "type"),
             risks: facetCounts(items, query, "risks"),
             plans: facetCounts(items, query, "plans"),
+            quotas: facetCounts(items, query, "quotas"),
             ready: facetCounts(items, query, "ready"),
           }
         : null,
@@ -122,14 +123,15 @@ export function ExplorerClient({ initialItems, initialTotal }: { initialItems: L
       {/* React hoists this into <head>. Only exclude a confirmed empty result, never loading or failed data. */}
       {results?.length === 0 ? <meta name="robots" content="noindex, follow" /> : null}
       <aside aria-label="Filters" className="hidden lg:block">
-        <div className="sticky top-20">
+        {/* Taller than most laptop screens, so it scrolls on its own instead of hiding the last filters until the end of the list. */}
+        <div className="sticky top-20 -mr-3 max-h-[calc(100vh-6rem)] overflow-y-auto overscroll-contain pb-4 pr-3 [scrollbar-width:thin]">
           <FilterPanel query={query} counts={counts} onChange={update} disabled={loadFailed} />
         </div>
       </aside>
 
       <section className="min-w-0">
         <h1 className="text-[30px] font-bold tracking-tight sm:text-[36px]">Explore free tiers</h1>
-        <p className="mt-2 max-w-[60ch] text-[15px] text-ink-2">Every free plan in the catalog. Narrow it down by category, card rules, billing risk, and freshness.</p>
+        <p className="mt-2 max-w-[60ch] text-[15px] text-ink-2">Every free plan in the catalog. Narrow it down by plan type, category, card rules, billing risk, and freshness.</p>
         <label className="mt-5 flex h-12 items-center gap-3 rounded-xl border border-line bg-surface px-4 shadow-card focus-within:border-ink-3">
           <Search className="h-[18px] w-[18px] shrink-0 text-ink-3" aria-hidden />
           <input

@@ -159,7 +159,7 @@ describe("explorer data", () => {
   it("ships one array per field instead of one object per row", () => {
     const data = toExplorerData(items);
     expect(Object.keys(data).sort()).toEqual(
-      ["cap", "card", "domain", "freshness", "haystack", "id", "offer", "plan", "provider", "rank", "ready", "risk", "status", "title"],
+      ["cap", "card", "domain", "freshness", "haystack", "id", "offer", "plan", "provider", "quota", "rank", "ready", "risk", "status", "term", "title"],
     );
     for (const column of Object.values(data)) expect(column).toHaveLength(items.length);
     expect(data.id).toEqual(["services:neon", "tools:postman"]);

@@ -1,7 +1,8 @@
-import { DOMAIN_LABELS, FREE_TIER_TYPE_LABELS, OVERAGE_RISK_LABELS } from "@/lib/content";
+import { DOMAIN_LABELS, OVERAGE_RISK_LABELS } from "@/lib/content";
 import { pendingCheck } from "@/lib/freshness";
 import { absoluteUrl } from "@/lib/links";
 import type { NavData } from "@/lib/nav-data";
+import { planLabel } from "@/lib/plan-type";
 import { API_DOCS_URL, ENTRIES_PATH, OPENAPI_PATH } from "@/lib/public-api";
 import type { AtlasEntry, Domain, PolicyConfirmation } from "@/types/content";
 
@@ -59,11 +60,10 @@ function entryBlock(entry: AtlasEntry): string {
   const attempt = pendingCheck(entry);
   const facts = [
     entry.provider,
-    FREE_TIER_TYPE_LABELS[details.freeTierType],
+    planLabel(details),
     policy(details.requiresCard, "card required", "no card", "card rule"),
     policy(details.hasHardCap, "hard cap", "no hard cap", "hard cap"),
     `billing risk: ${OVERAGE_RISK_LABELS[details.overageRisk].toLowerCase()}`,
-    details.resetPeriod && `resets ${details.resetPeriod.toLowerCase()}`,
     entry.lastVerified ? `checked ${entry.lastVerified}` : `data from ${entry.lastUpdated}, not re-checked`,
     attempt && `unconfirmed on ${attempt}`,
   ].filter(Boolean);

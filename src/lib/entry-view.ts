@@ -1,19 +1,19 @@
 import { isListed } from "@/lib/availability";
 import { DOMAIN_LABELS } from "@/lib/content";
 import { getFreshness, type Freshness, type FreshnessState } from "@/lib/freshness";
+import { planFacts, type PlanFacts } from "@/lib/plan-type";
 import type {
   AtlasEntry,
   ContentKind,
   Domain,
   EntryStatus,
-  FreeTierType,
   OverageRisk,
   PolicyConfirmation,
   ProductionReadiness,
 } from "@/types/content";
 
 /** One row in the explorer, category pages, and alternatives. Kept small because it ships as JSON. */
-export type ListItem = {
+export type ListItem = PlanFacts & {
   id: string;
   url: string;
   kind: ContentKind;
@@ -24,7 +24,6 @@ export type ListItem = {
   risk: OverageRisk;
   card: PolicyConfirmation;
   cap: PolicyConfirmation;
-  plan: FreeTierType;
   ready: ProductionReadiness;
   status: EntryStatus;
   freshness: Freshness;
@@ -89,7 +88,7 @@ export function toListItem(entry: AtlasEntry, now: Date): ListItem {
     risk: details.overageRisk,
     card: details.requiresCard,
     cap: details.hasHardCap,
-    plan: details.freeTierType,
+    ...planFacts(details),
     ready: entry.productionReadiness,
     status: entry.status,
     freshness: getFreshness(entry, now),
@@ -146,6 +145,8 @@ const EXPLORER_FIELDS = Object.keys({
   card: 0,
   cap: 0,
   plan: 0,
+  quota: 0,
+  term: 0,
   ready: 0,
   status: 0,
   freshness: 0,

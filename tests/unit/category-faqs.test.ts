@@ -28,6 +28,7 @@ function entry(
       summary,
       limits,
       caveats,
+      resetPeriod: "none",
       requiresCard: false,
       freeTierType: "always-free",
       hasHardCap: true,
@@ -125,29 +126,29 @@ describe("text selectors reject their look-alikes", () => {
 });
 
 describe("offers keep renewing credits apart from one-time credits and trials", () => {
-  const braintrust = entry("Braintrust", "ai", { freeTierType: "credit", resetPeriod: "monthly", monthlyCreditAmount: "$10/month" });
-  const exa = entry("Exa", "ai", { freeTierType: "credit", resetPeriod: "monthly", monthlyCreditAmount: "$10" });
-  const railway = entry("Railway", "hosting", { freeTierType: "credit", resetPeriod: "monthly", monthlyCreditAmount: "$1" });
-  const cloudinary = entry("Cloudinary", "storage", { freeTierType: "credit", resetPeriod: "rolling 30 days for transformations and bandwidth; current storage", monthlyCreditAmount: "25 credits/month" });
-  const v0 = entry("v0.dev", "ai", { freeTierType: "credit", resetPeriod: "daily message limit; credits one-time for new users", monthlyCreditAmount: "$5 one-time for new users; $5/month for existing Free users" });
-  const e2b = entry("E2B", "ai", { freeTierType: "credit", resetPeriod: "none" });
+  const exa = entry("Exa", "ai", { resetPeriod: "monthly", monthlyCreditAmount: "$10" });
+  const cloudinary = entry("Cloudinary", "storage", { resetPeriod: "monthly", monthlyCreditAmount: "25 credits" });
+  const e2b = entry("E2B", "ai", { freeTierType: "credit", resetPeriod: "none", monthlyCreditAmount: "$100" });
   const flyio = entry("Fly.io", "hosting", { freeTierType: "trial", trialDays: 7 });
   const azure = entry("Virtual Machines", "compute", { freeTierType: "time-limited", trialDays: 365 });
 
-  it("classifies by reset period, credit amount and trial days", () => {
-    expect([braintrust, exa, railway, cloudinary, v0].map(offerKind)).toEqual(Array(5).fill("renewing-credit"));
-    expect(offerKind(e2b)).toBe("one-time-credit");
-    expect(offerKind(flyio)).toBe("trial");
-    expect(offerKind(azure)).toBe("time-limited");
+  it("tells a credit that renews from one that is given once", () => {
+    expect([exa, cloudinary].map(offerKind)).toEqual(["renewing-credit", "renewing-credit"]);
+    expect([e2b, flyio, azure].map(offerKind)).toEqual(["credit", "trial", "time-limited"]);
+    expect(offerKind(entry("Plain", "ai"))).toBe("always-free");
   });
 
-  it("names each group on its own", () => {
-    const text = describeOffers([braintrust, exa, railway, e2b, flyio, azure, entry("Plain", "ai")], "AI entries");
-    expect(text).toMatch(/^6 of 7 AI entries are not marked always free\./);
-    expect(text).toContain("Credits that renew: Braintrust ($10/month), Exa ($10 monthly), and Railway ($1 monthly).");
-    expect(text).toContain("One-time credits that do not renew: E2B.");
+  it("names each group on its own and counts a renewing credit as always free", () => {
+    const text = describeOffers([exa, cloudinary, e2b, flyio, azure, entry("Plain", "ai")], "AI entries");
+    expect(text).toMatch(/^3 of 6 AI entries are not always free\./);
+    expect(text).toContain("One-time credits that do not renew: E2B ($100).");
     expect(text).toContain("Trials: Fly.io (7 days).");
     expect(text).toContain("Offers that end after a set time: Virtual Machines (12 months).");
+    expect(text).toContain("Always free with a credit that renews: Cloudinary (25 credits monthly) and Exa ($10 monthly).");
+  });
+
+  it("says so when the only credits renew", () => {
+    expect(describeOffers([exa, entry("Plain", "ai")], "AI entries")).toBe("All 2 AI entries are always free. Always free with a credit that renews: Exa ($10 monthly).");
   });
 
   it("says nothing when every entry is always free", () => {
@@ -221,14 +222,14 @@ describe("the real catalog's category FAQs", () => {
   it("separates renewing credits from one-time credits and trials in the AI answer", async () => {
     const ai = (await loadCatalog()).filter((item) => item.domain === "ai");
     const answer = categoryFaqs("ai", ai).find((item) => /credit or a trial/.test(item.question))?.answer ?? "";
-    const renew = answer.indexOf("Credits that renew:");
     const oneTime = answer.indexOf("One-time credits that do not renew:");
-    expect(renew).toBeGreaterThan(-1);
-    expect(oneTime).toBeGreaterThan(renew);
-    expect(answer.slice(renew, oneTime)).toContain("Braintrust");
-    expect(answer.slice(renew, oneTime)).toContain("Exa");
-    expect(answer.slice(oneTime)).toContain("E2B");
-    expect(answer.slice(oneTime)).not.toContain("Braintrust");
+    const renew = answer.indexOf("Always free with a credit that renews:");
+    expect(oneTime).toBeGreaterThan(-1);
+    expect(renew).toBeGreaterThan(oneTime);
+    expect(answer.slice(oneTime, renew)).toContain("E2B");
+    expect(answer.slice(oneTime, renew)).not.toContain("Braintrust");
+    expect(answer.slice(renew)).toContain("Braintrust");
+    expect(answer.slice(renew)).toContain("Exa");
   });
 
   it("does not promise that a hard cap means no bill", async () => {

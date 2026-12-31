@@ -26,10 +26,12 @@ Each entry has the facts shown on its page:
 | `url`, `markdownUrl` | The entry page, as HTML and as Markdown |
 | `answer` | One sentence: is it free, what you get, and whether it can bill you |
 | `status` | `active` or `changed` (the free tier changed recently). Older exports may include `ended`. |
-| `planType` | `always-free`, `credit`, `trial`, or `time-limited` |
+| `planType` | `always-free` (no end date), `credit` (given once), `trial`, or `time-limited` |
 | `cardRequired`, `hardCap` | `true`, `false`, or `"unknown"` when the provider does not publish it clearly |
 | `billingRisk` | `none`, `low`, `medium`, or `high`; see [How we rate](https://freetier.wiki/about/) |
-| `resets`, `trialDays`, `monthlyCredit` | Allowance period, trial length, and credit amount, or `null` |
+| `resets` | How often the free quota refills: `hourly`, `daily`, `weekly`, or `monthly`. `none` means there is no quota to use up, `unknown` that the provider does not publish the period. |
+| `trialDays` | Length of a trial, a time-limited offer, or a credit that expires, or `null`. On an `always-free` plan, the length of a separate paid-plan trial. |
+| `monthlyCredit` | Credit amount and how it is given, for example `$5 monthly` or `$100 one-time`, or `null` |
 | `limits`, `caveats`, `billingNotes` | The free allowance and its watch-out notes; `**bold**` marks numbers |
 | `productionReadiness` | `prototype`, `side-project`, `production-light`, or `production-ready` |
 | `lastChecked` | Day the entry was last compared with official sources, or `null` |

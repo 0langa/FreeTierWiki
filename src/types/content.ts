@@ -27,8 +27,16 @@ export const DOMAINS = [
 ] as const;
 export type Domain = (typeof DOMAINS)[number];
 
+/** How the free offer ends, if it does. A credit is one-time; one that renews belongs to an always-free plan. */
 export const FREE_TIER_TYPES = ["always-free", "credit", "trial", "time-limited"] as const;
 export type FreeTierType = (typeof FREE_TIER_TYPES)[number];
+
+/**
+ * How often the quota refills that normal use draws down. "none" is a plan without one: fixed limits, such as a
+ * number of projects, or no limits. "unknown" is a quota whose reset the provider does not publish.
+ */
+export const RESET_PERIODS = ["none", "hourly", "daily", "weekly", "monthly", "unknown"] as const;
+export type ResetPeriod = (typeof RESET_PERIODS)[number];
 
 export const OVERAGE_RISKS = ["none", "low", "medium", "high"] as const;
 export type OverageRisk = (typeof OVERAGE_RISKS)[number];
@@ -66,13 +74,15 @@ export type FreeTierDetails = {
   summary: string;
   limits: string[];
   caveats: string[];
-  resetPeriod?: string;
+  resetPeriod: ResetPeriod;
   requiresCard: PolicyConfirmation;
   freeTierType: FreeTierType;
   hasHardCap: PolicyConfirmation;
   overageRisk: OverageRisk;
   billingRiskNotes: string[];
+  /** How long a trial, a time-limited offer, or an expiring credit lasts. On an always-free plan, the separate trial of a paid one. */
   trialDays?: number;
+  /** A credit in short form, such as "$5" or "250 submissions". Monthly on an always-free plan, otherwise given once. */
   monthlyCreditAmount?: string;
 };
 

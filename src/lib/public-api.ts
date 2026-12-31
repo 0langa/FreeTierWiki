@@ -3,6 +3,7 @@ import { DOMAIN_LABELS } from "@/lib/content";
 import { pricingUrl } from "@/lib/entry-view";
 import { pendingCheck } from "@/lib/freshness";
 import { absoluteUrl, REPO_URL } from "@/lib/links";
+import { creditLabel } from "@/lib/plan-type";
 import {
   CONTENT_KINDS,
   DOMAINS,
@@ -10,6 +11,7 @@ import {
   FREE_TIER_TYPES,
   OVERAGE_RISKS,
   PRODUCTION_READINESS_LEVELS,
+  RESET_PERIODS,
   type AtlasEntry,
   type ContentKind,
   type Domain,
@@ -18,6 +20,7 @@ import {
   type OverageRisk,
   type PolicyConfirmation,
   type ProductionReadiness,
+  type ResetPeriod,
 } from "@/types/content";
 
 /**
@@ -46,7 +49,7 @@ export type PublicEntry = {
   cardRequired: PolicyConfirmation;
   hardCap: PolicyConfirmation;
   billingRisk: OverageRisk;
-  resets: string | null;
+  resets: ResetPeriod;
   trialDays: number | null;
   monthlyCredit: string | null;
   limits: string[];
@@ -90,9 +93,9 @@ export function toPublicEntry(entry: AtlasEntry): PublicEntry {
     cardRequired: details.requiresCard,
     hardCap: details.hasHardCap,
     billingRisk: details.overageRisk,
-    resets: details.resetPeriod ?? null,
+    resets: details.resetPeriod,
     trialDays: details.trialDays ?? null,
-    monthlyCredit: details.monthlyCreditAmount ?? null,
+    monthlyCredit: creditLabel(details) ?? null,
     limits: details.limits,
     caveats: details.caveats,
     billingNotes: details.billingRiskNotes,
@@ -131,13 +134,13 @@ const ENTRY_PROPERTIES = {
   answer: text("One sentence: is it free, what you get, and whether it can bill you."),
   description: text("What the product is."),
   status: oneOf(ENTRY_STATUSES, '"changed" means the free tier changed recently. Older exports may include "ended".'),
-  planType: oneOf(FREE_TIER_TYPES, "How the free offer works."),
+  planType: oneOf(FREE_TIER_TYPES, '"always-free" has no end date, "credit" is given once, "trial" and "time-limited" end after a set time.'),
   cardRequired: policy('Whether sign-up needs a payment card. "unknown" means the provider does not publish it clearly.'),
   hardCap: policy('Whether usage stops at the free limit instead of billing. "unknown" means not confirmed.'),
   billingRisk: oneOf(OVERAGE_RISKS, "How likely the free plan is to cost money. See https://freetier.wiki/about/."),
-  resets: nullable("string", "How often the free allowance resets, for example Monthly."),
-  trialDays: nullable("integer", "Trial length in days, for trials."),
-  monthlyCredit: nullable("string", "Monthly credit amount, for credit plans."),
+  resets: oneOf(RESET_PERIODS, 'How often the free quota refills. "none" means there is no quota to use up, "unknown" that the provider does not publish the period.'),
+  trialDays: nullable("integer", "Length in days of a trial, a time-limited offer, or a credit that expires. On an always-free plan, the length of a separate paid-plan trial."),
+  monthlyCredit: nullable("string", 'Credit amount and how it is given, for example "$5 monthly" or "$100 one-time".'),
   limits: list("The free allowance, one limit per item. **Bold** marks the numbers."),
   caveats: list("Watch-out notes."),
   billingNotes: list("Notes on how billing can start."),

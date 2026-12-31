@@ -5,6 +5,7 @@ import type {
   FreeTierType,
   OverageRisk,
   ProductionReadiness,
+  ResetPeriod,
 } from "@/types/content";
 
 export const KIND_LABELS: Record<ContentKind, string> = {
@@ -46,8 +47,17 @@ export function domainPhrase(domain: Domain): string {
 export const FREE_TIER_TYPE_LABELS: Record<FreeTierType, string> = {
   "always-free": "Always free",
   "time-limited": "Time-limited",
-  credit: "Credit-based",
+  credit: "One-time credit",
   trial: "Trial",
+};
+
+export const RESET_PERIOD_LABELS: Record<ResetPeriod, string> = {
+  none: "No usage quota",
+  hourly: "Hourly",
+  daily: "Daily",
+  weekly: "Weekly",
+  monthly: "Monthly",
+  unknown: "Not confirmed",
 };
 
 export const OVERAGE_RISK_LABELS: Record<OverageRisk, string> = {

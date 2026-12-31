@@ -20,7 +20,7 @@ import {
   waitBefore,
   type LineFact,
 } from "@/lib/catalog-facts";
-import type { AtlasEntry, Domain } from "@/types/content";
+import type { AtlasEntry, Domain, ResetPeriod } from "@/types/content";
 
 export type Faq = { question: string; answer: string };
 
@@ -116,16 +116,17 @@ function readinessAnswer(noun: string, entries: AtlasEntry[]): string {
   return `${lead} Of the rest, ${joined}.`;
 }
 
-/** Trials, credits and timed offers, with renewing credits named apart from one-time credits and trials. */
+/** Trials, one-time credits and timed offers, then the always-free plans whose credit renews. */
 function offersAnswer(label: string, entries: AtlasEntry[]): string {
-  return describeOffers(entries, `${label} entries`) || `Every active ${label} entry is marked always free.`;
+  return describeOffers(entries, `${label} entries`) || `Every active ${label} entry is always free.`;
 }
 
 /** Entries whose reset period is the given one, such as "daily", and how many reset monthly instead. */
-function resetAnswer(noun: string, entries: AtlasEntry[], period: string): string {
+function resetAnswer(noun: string, entries: AtlasEntry[], period: ResetPeriod): string {
   const live = activeOnly(entries);
-  const matching = live.filter((entry) => (entry.freeTierDetails.resetPeriod ?? "").toLowerCase() === period);
-  const monthly = live.filter((entry) => /^monthly$/i.test(entry.freeTierDetails.resetPeriod ?? ""));
+  const resets = (value: ResetPeriod) => live.filter((entry) => entry.freeTierDetails.resetPeriod === value);
+  const matching = resets(period);
+  const monthly = resets("monthly");
   if (matching.length === 0) return `No active entry resets its limits ${period}.`;
   return `${subject(matching.length, noun, `resets its limits ${period}`, `reset their limits ${period}`)}${listed(matching, 4)}. ${monthly.length} ${plural(monthly.length, "resets", "reset")} monthly instead.`;
 }

@@ -40,6 +40,29 @@ describe("policy labels", () => {
     expect(detail).toContain("7 Dec 2026");
   });
 
+  it("shows the same plan type in the list and in the facts box", () => {
+    const base = makeEntry().freeTierDetails;
+    const cases = [
+      { details: { ...base, resetPeriod: "daily" as const }, list: ["Always free", "Daily quota"], facts: ["Always free, daily quota", "Quota resets</dt>"] },
+      { details: { ...base, freeTierType: "trial" as const, resetPeriod: "none" as const, trialDays: 14 }, list: ["Trial", "14 days"], facts: ["Trial, 14 days", "Trial length</dt>"] },
+      { details: { ...base, freeTierType: "time-limited" as const, trialDays: 365 }, list: ["Time-limited", "12 months"], facts: ["Time-limited, 12 months", "Free for</dt>"] },
+    ];
+    for (const { details, list, facts } of cases) {
+      const entry = makeEntry({ freeTierDetails: details });
+      const item = toListItem(entry, new Date("2026-12-31T00:00:00Z"));
+      const row = renderToStaticMarkup(createElement(EntryList, { items: [item] }));
+      const box = renderToStaticMarkup(createElement(FactsLabel, { entry, freshness: item.freshness }));
+      for (const text of list) expect(row).toContain(`>${text}</span>`);
+      for (const text of facts) expect(box).toContain(text);
+    }
+  });
+
+  it("leaves the reset row out when there is no quota to use up", () => {
+    const entry = makeEntry({ freeTierDetails: { ...makeEntry().freeTierDetails, resetPeriod: "none" } });
+    const box = renderToStaticMarkup(createElement(FactsLabel, { entry, freshness: { state: "imported", date: "2024-06-09" } }));
+    expect(box).not.toContain("Quota resets");
+  });
+
   it("shows unknown card and cap policies without claiming yes, no, hard or soft", () => {
     expect(renderToStaticMarkup(createElement(CardLabel, { card: "unknown" }))).toContain(">Not confirmed</span>");
     expect(renderToStaticMarkup(createElement(CapLabel, { cap: "unknown" }))).toContain(">Not confirmed</span>");

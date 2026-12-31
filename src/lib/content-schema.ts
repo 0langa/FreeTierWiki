@@ -5,6 +5,7 @@ import {
   FREE_TIER_TYPES,
   OVERAGE_RISKS,
   PRODUCTION_READINESS_LEVELS,
+  RESET_PERIODS,
   type AtlasEntry,
   type ContentKind,
   type EntryChange,
@@ -180,7 +181,7 @@ export function parseEntry({ kind, slug, data, now = new Date() }: ParseInput): 
       summary: text(ft.summary, "freeTierDetails.summary"),
       limits,
       caveats: list(ft.caveats, "freeTierDetails.caveats"),
-      resetPeriod: optionalText(ft.resetPeriod, "freeTierDetails.resetPeriod"),
+      resetPeriod: oneOf(ft.resetPeriod, RESET_PERIODS, "freeTierDetails.resetPeriod"),
       requiresCard: policy(ft.requiresCard, "freeTierDetails.requiresCard"),
       freeTierType: oneOf(ft.freeTierType, FREE_TIER_TYPES, "freeTierDetails.freeTierType"),
       hasHardCap: policy(ft.hasHardCap, "freeTierDetails.hasHardCap"),
@@ -208,6 +209,10 @@ export function parseEntry({ kind, slug, data, now = new Date() }: ParseInput): 
     unreachableSince: pastDate(data.unreachableSince, "unreachableSince"),
     changes,
   };
+
+  if (entry.freeTierDetails.freeTierType === "credit" && entry.freeTierDetails.resetPeriod !== "none") {
+    problems.push("'freeTierDetails.freeTierType: credit' is a one-time credit, so 'resetPeriod' must be none; a credit that renews is always-free");
+  }
 
   if (entry.status !== "active") {
     if (changes.length === 0) problems.push(`'status: ${entry.status}' needs at least one 'changes' item`);

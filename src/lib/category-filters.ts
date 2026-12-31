@@ -38,8 +38,8 @@ const NOTES: Record<Domain, Record<FilterSlug, string>> = {
     "hard-cap": "The list is short, so check each entry's active-user limit.",
   },
   messaging: {
-    "no-card": "Sends are still capped per month or per day, and a few of these are trials.",
-    "hard-cap": "Sends stop at the quota, and a couple of these are trials.",
+    "no-card": "Sends are still capped per month or per day, and some of these end after a set time.",
+    "hard-cap": "Sends stop at the quota, and some of these end after a set time.",
   },
   observability: {
     "no-card": "Data retention is limited, and a few of these are trials.",
@@ -396,8 +396,8 @@ function overlapAnswer(filter: FilterSlug, onPage: AtlasEntry[]): string {
 
 function planAnswer(onPage: AtlasEntry[]): string {
   const offers = describeOffers(onPage, "plans on this page");
-  if (!offers) return `All ${onPage.length} plans on this page are marked always free, so none is recorded as a trial, a credit, or a timed window.`;
-  return `${offers} The rest are marked always free.`;
+  if (!offers) return `All ${onPage.length} plans on this page are always free, so none is a trial, a one-time credit, or a timed window.`;
+  return offers;
 }
 
 /** Readiness counts for the plans on a page. `focus` is the one the question asks about, so the answer leads with it. */

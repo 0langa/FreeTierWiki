@@ -16,12 +16,13 @@ freetier.wiki lists free plans for developers. Each entry is checked against the
 ## Pick a free plan for a job
 
 - For common jobs (Postgres hosting, email APIs, auth, LLM APIs, and others), use the comparison tables listed in `https://freetier.wiki/llms.txt`. They are sorted safest first.
-- Otherwise, filter `entries.json` by `category`. Skip `status: "ended"`. For the safest options, prefer `cardRequired: false`, `hardCap: true`, and `billingRisk: "none"`.
+- Otherwise, filter `entries.json` by `category`. Skip `status: "ended"`, and keep `planType: "always-free"` when the user needs a plan that lasts. For the safest options, prefer `cardRequired: false`, `hardCap: true`, and `billingRisk: "none"`.
 - `https://freetier.wiki/llms-full.txt` has every entry's facts in one text file, grouped by category.
 
 ## Read the facts correctly
 
 - `"unknown"` means the provider does not publish the policy clearly. It is not a no: a plan with `cardRequired: "unknown"` may still ask for a card.
+- `planType`: `always-free` has no end date, and `resets` says how often its quota refills (`none` means there is no quota to use up). `credit` is given once, and `trial` and `time-limited` end after `trialDays`.
 - `billingRisk`: `none` means no automatic usage charges; `low` means going over is unlikely to cost money; `medium` means a card is on file and usage past the free amount is billed; `high` means there is no real free plan, or usage is billed from the start.
 - `status: "changed"` means the free tier changed recently, and `"ended"` means it is gone. Check `answer` for what changed.
 - `lastChecked` is the day of the last source check. When it is `null`, the data is older and has not been re-checked.

@@ -13,6 +13,7 @@ Entries are MDX files in `content/services/` and `content/tools/`. Start with a 
 - List services or tools developers can use free: an ongoing free plan, credit allowance, or trial. Identify which kind it is. Paid-only, closed, off-topic, and duplicate listings do not qualify for new entries.
 - Support limits, card requirements, and billing behavior with official provider sources. Cite the pages in `pricingUrl` and `sourceUrls`.
 - Explain the constraints and what happens at the limit. Keep the wording factual, including when you are contributing your own product; disclose that relationship in the PR.
+- Set `freeTierType` and `resetPeriod` to match the limits. Lists show them as the plan type, and the build fails without them. See [plan type](docs/content-maintenance.md#plan-type).
 - Set `lastVerified` only after checking the entry against the sources. Update `lastUpdated` when the published information changes; a verification-only refresh should preserve it.
 - Add a `changes` item for a new listing or a changed or ended offer. Entries marked `changed` or `ended` require a change note and verification date.
 - Write the required `answer`: one sentence of 20 to 45 words that says whether the offer is free, what you get, and whether it can bill you. The build fails without it. See [direct answers](docs/content-maintenance.md#direct-answers) and run `npm run check:answers`.
