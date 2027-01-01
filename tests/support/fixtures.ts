@@ -58,6 +58,7 @@ export function makeItem(overrides: Partial<ListItem> = {}): ListItem {
     term: null,
     ready: "side-project",
     status: "active",
+    ends: null,
     freshness: { state: "imported", date: "2024-06-09" },
     haystack: "neon neon database serverless postgres. postgres sql",
     rank: 5,

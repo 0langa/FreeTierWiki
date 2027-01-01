@@ -1,5 +1,6 @@
 import { Clock, TriangleAlert } from "lucide-react";
 
+import { endPhrase } from "@/lib/announced-end";
 import { unreachableSince } from "@/lib/availability";
 import { formatDay, formatMonth } from "@/lib/format";
 import type { Freshness } from "@/lib/freshness";
@@ -49,6 +50,19 @@ export function FreshnessNotice({
       The provider&apos;s site has been unreachable since <strong>{formatDay(since)}</strong>, so these limits cannot be confirmed right now.
     </Notice>
   ) : null;
+  if (entry.ends) {
+    const when = endPhrase(entry.ends);
+    return (
+      <>
+        <Notice tone="high">
+          <strong>{when ? `This free offer ends ${when}.` : "This free offer is ending."}</strong>{" "}
+          {when ? "Plan your move before then." : "The provider has not named a date yet."}
+          {hasAlternatives ? " See the other options below." : null}
+        </Notice>
+        {unreachable}
+      </>
+    );
+  }
   if (entry.status === "changed" && latest) {
     return (
       <>

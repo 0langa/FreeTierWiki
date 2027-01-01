@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
-import { FreshnessLabel, PlanLabel, RiskPill } from "@/components/entry/labels";
+import { FreshnessLabel, PlanLabel, RiskPill, StatusPill } from "@/components/entry/labels";
 import { PageHeader } from "@/components/site/page-header";
 import { REPO_URL } from "@/lib/links";
 import { pageUrl } from "@/lib/metadata";
@@ -58,10 +59,10 @@ export default function AboutPage() {
         <Section title="Plan types">
           <dl className="grid gap-4">
             <Term name={<PlanLabel facts={{ plan: "always-free", quota: "none", term: null }} />}>
-              No end date, and no quota to use up. The plan has fixed limits, such as a number of projects, or no published ones.
+              No time limit, and no quota to use up. The plan has fixed limits, such as a number of projects, or no published ones.
             </Term>
             <Term name={<PlanLabel facts={{ plan: "always-free", quota: "monthly", term: null }} />}>
-              No end date, but normal use draws down a quota, such as requests or build minutes, that refills on the schedule shown. “Reset
+              No time limit, but normal use draws down a quota, such as requests or build minutes, that refills on the schedule shown. “Reset
               not confirmed” means the provider does not say when.
             </Term>
             <Term name={<PlanLabel facts={{ plan: "credit", quota: null, term: "$100" }} />}>An amount you get once. It does not refill.</Term>
@@ -71,9 +72,21 @@ export default function AboutPage() {
             </Term>
           </dl>
           <p>
-            “Safest first” lists always-free plans before every offer that ends. Within each group it goes by billing risk, card rule, hard cap,
+            “Safest first” lists always-free plans before every offer that ends, including one whose provider has announced a shutdown. Within each group it goes by billing risk, card rule, hard cap,
             and freshness.
           </p>
+        </Section>
+
+        <Section title="Changed and ending offers">
+          <dl className="grid gap-4">
+            <Term name={<StatusPill status="changed" />}>The free offer changed, or we corrected a limit that mattered. The entry says what and when.</Term>
+            <Term name={<StatusPill status="changed" ends="2027-03-01" />}>
+              The provider has announced that the whole free offer ends, often because the service shuts down. The label shows the day or the
+              month, or “Ending soon” while there is no date. Afterwards the entry moves to{" "}
+              <Link href="/ended-offers/">Ended offers</Link>.
+            </Term>
+          </dl>
+          <p>When only a part of a free plan ends, the entry keeps its usual label and the watch-out notes give the date.</p>
         </Section>
 
         <Section title="Freshness labels">

@@ -45,7 +45,7 @@ export function EntryList({ items, showChecked = true, showCap = false, label = 
                 <Link href={item.url} className={`text-[15.5px] font-semibold leading-snug after:absolute after:inset-0 ${ended ? "line-through decoration-1" : ""}`}>
                   {item.title}
                 </Link>
-                <StatusPill status={item.status} />
+                <StatusPill status={item.status} ends={item.ends} />
               </div>
               <div className="mt-0.5 text-[13px] text-ink-3">
                 {item.provider} · {DOMAIN_LABELS[item.domain]}

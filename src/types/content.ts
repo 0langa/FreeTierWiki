@@ -120,6 +120,8 @@ export type AtlasEntry = {
   pricingUrl?: string;
   /** Day the weekly review first found the provider's site down. Cleared once the site is back. */
   unreachableSince?: string;
+  /** When the whole free offer ends, as the provider announced it: a day, a month (`2027-04`), or `soon` without a date. */
+  ends?: string;
   changes: EntryChange[];
 };
 

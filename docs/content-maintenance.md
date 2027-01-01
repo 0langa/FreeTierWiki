@@ -17,6 +17,7 @@ A public statement by the provider's operator also counts, such as a founder's a
 | `status` | `active`, `changed`, or `ended`. |
 | `changes` | Dated notes with `kind: new`, `changed`, or `ended`; feeds the changelog. |
 | `unreachableSince` | Optional. Day the weekly review found the provider's site down. Remove it only when a page of the site loads again, not because the scan reports a different error. |
+| `ends` | Optional. When the provider ends the whole free offer: a day (`2027-03-01`), a month (`2027-04`) if it names no day, or `soon` if it names no date. See [Announced end dates](#announced-end-dates). |
 
 An entry with `unreachableSince` shows a notice that its limits cannot be confirmed. From 7 days after that date, counted from the build day, it leaves every listing as an ended entry does, but its page stays online and in the sitemap. [Ended offers](https://freetier.wiki/ended-offers/) lists it under **Currently unreachable**. The date cannot be in the future. `HIDE_UNREACHABLE_AFTER_DAYS` in [`src/lib/availability.ts`](../src/lib/availability.ts) sets the 7 days.
 
@@ -26,7 +27,7 @@ Lists label each entry from four fields of `freeTierDetails`, so they have to ag
 
 | Field | Values |
 | --- | --- |
-| `freeTierType` | `always-free` has no end date. `credit` is given once and does not refill. `trial` is free for a number of days. `time-limited` is free for a set period after sign-up, such as 12 months for new customers. |
+| `freeTierType` | `always-free` has no time limit of its own; an announced shutdown goes in `ends`. `credit` is given once and does not refill. `trial` is free for a number of days. `time-limited` is free for a set period after sign-up, such as 12 months for new customers. |
 | `resetPeriod` | Required: `hourly`, `daily`, `weekly`, `monthly`, `none` or `unknown`. |
 | `trialDays` | Length of a trial, a time-limited offer, or a credit that expires. Leave it out when the provider does not publish it. |
 | `monthlyCreditAmount` | A credit in short form, such as `$5` or `250 submissions`. On an always-free plan it renews every `resetPeriod`. |
@@ -183,9 +184,19 @@ The removal list is a JSON array of `{ "id": "services/example", "reason": "Reas
 
 Review the official evidence and the resulting diff before publishing removals.
 
+### Announced end dates
+
+Set `ends` when the provider itself has announced that the whole free offer ends, for example because the service shuts down. The entry also needs `status: changed` and a dated `kind: changed` note about the announcement; the parser rejects `ends` on an `active` entry. Leave `freeTierType` as it is and say in the answer when the offer ends.
+
+Lists then show **Ends 1 Mar 2027**, **Ends Apr 2027** or **Ending soon** instead of **Changed**, the entry page opens with the same notice, and "Safest first" ranks the entry below every always-free plan that stays. Use the date on which the free offer stops working, not a later one on which data is deleted. Update `ends` when the provider moves the date, and remove it when the plan is withdrawn.
+
+Do not set `ends` when only a part of the offer ends, such as one product of a free plan, or when it ends only for some existing accounts. Put that date in `caveats` and the body.
+
+The day itself, or the whole month, still counts as running. The first build after it treats the entry as ended: it leaves every listing, and [Ended offers](https://freetier.wiki/ended-offers/) and the changelog show it with the announced date. The MDX file does not change by itself. The next review confirms the end with the provider and archives the entry as described below, or corrects `ends`.
+
 ### Archiving an ended free tier
 
-Use `ended` only when new users get nothing free. If they still get a trial, a one-time credit, or a time-limited offer, the entry stays listed: set `freeTierType` to match, `status: changed`, and a dated `kind: changed` note that says the ongoing free plan is gone. Open the answer with "\<Name\> has no ongoing free plan". Links that recommend it as an ongoing free plan still have to go.
+Use `ended` only when new users get nothing free. If they still get something free, such as a trial, a one-time credit, a time-limited offer, or anything similar, the entry stays listed: set `freeTierType` to match, `status: changed`, and a dated `kind: changed` note that says the ongoing free plan is gone. Update every part of the entry to the offer that is left: description, `freeTierDetails`, quickstart steps, fit summaries, answer, and body. Open the answer with "\<Name\> has no ongoing free plan". Links that recommend it as an ongoing free plan still have to go.
 
 When nothing free is left for new users, keep the MDX file at its existing path. Set `status: ended`, add a dated `kind: ended` change note, and update the answer, body, and official sources to reflect the change. Replace references that recommend the plan in comparison tables and alternative lists.
 

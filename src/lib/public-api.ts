@@ -60,6 +60,7 @@ export type PublicEntry = {
   lastCheckAttempt: string | null;
   lastUpdated: string;
   unreachableSince: string | null;
+  ends: string | null;
   pricingUrl: string | null;
   officialUrl: string | null;
   docsUrl: string | null;
@@ -104,6 +105,7 @@ export function toPublicEntry(entry: AtlasEntry): PublicEntry {
     lastCheckAttempt: pendingCheck(entry) ?? null,
     lastUpdated: entry.lastUpdated,
     unreachableSince: unreachableSince(entry) ?? null,
+    ends: entry.ends ?? null,
     pricingUrl: pricingUrl(entry) ?? null,
     officialUrl: entry.officialUrl ?? null,
     docsUrl: entry.docsUrl ?? null,
@@ -134,7 +136,7 @@ const ENTRY_PROPERTIES = {
   answer: text("One sentence: is it free, what you get, and whether it can bill you."),
   description: text("What the product is."),
   status: oneOf(ENTRY_STATUSES, '"changed" means the free tier changed recently. Older exports may include "ended".'),
-  planType: oneOf(FREE_TIER_TYPES, '"always-free" has no end date, "credit" is given once, "trial" and "time-limited" end after a set time.'),
+  planType: oneOf(FREE_TIER_TYPES, '"always-free" has no time limit of its own, "credit" is given once, "trial" and "time-limited" end after a set time. See "ends" for an announced shutdown.'),
   cardRequired: policy('Whether sign-up needs a payment card. "unknown" means the provider does not publish it clearly.'),
   hardCap: policy('Whether usage stops at the free limit instead of billing. "unknown" means not confirmed.'),
   billingRisk: oneOf(OVERAGE_RISKS, "How likely the free plan is to cost money. See https://freetier.wiki/about/."),
@@ -151,6 +153,10 @@ const ENTRY_PROPERTIES = {
   unreachableSince: nullable(
     "string",
     `Day since which the provider's site has been unreachable (YYYY-MM-DD), or null. After ${HIDE_UNREACHABLE_AFTER_DAYS} days the entry is left out until the site is back.`,
+  ),
+  ends: nullable(
+    "string",
+    'When the whole free offer ends, as the provider announced it: a day (YYYY-MM-DD), a month (YYYY-MM), or "soon" without a date. Null when no end is announced. After the date the entry is left out.',
   ),
   pricingUrl: nullable("string", "Official pricing page."),
   officialUrl: nullable("string", "Official website."),
