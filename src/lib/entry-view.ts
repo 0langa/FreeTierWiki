@@ -60,9 +60,13 @@ export function pricingUrl(entry: AtlasEntry): string | undefined {
 const RISK_POINTS: Record<OverageRisk, number> = { none: 40, low: 30, medium: 15, high: 0 };
 const FRESHNESS_POINTS: Record<FreshnessState, number> = { checked: 30, stale: 10, imported: 5, unconfirmed: 0, ended: 0 };
 
-export function safetyScore(item: Pick<ListItem, "risk" | "card" | "cap" | "status" | "freshness">): number {
+/** More than every other point together, so an offer that ends ranks below any always-free plan. */
+const ENDING_OFFER = -200;
+
+export function safetyScore(item: Pick<ListItem, "plan" | "risk" | "card" | "cap" | "status" | "freshness">): number {
   if (item.status === "ended") return -1000;
   return (
+    (item.plan === "always-free" ? 0 : ENDING_OFFER) +
     RISK_POINTS[item.risk] +
     (item.card === false ? 20 : 0) +
     (item.cap === true ? 10 : 0) +

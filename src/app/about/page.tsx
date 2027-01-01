@@ -70,6 +70,10 @@ export default function AboutPage() {
               Free for a set period after sign-up, then it changes. Big clouds offer this to new customers.
             </Term>
           </dl>
+          <p>
+            “Safest first” lists always-free plans before every offer that ends. Within each group it goes by billing risk, card rule, hard cap,
+            and freshness.
+          </p>
         </Section>
 
         <Section title="Freshness labels">
