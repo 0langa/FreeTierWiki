@@ -2,6 +2,7 @@ import { ChevronDown } from "lucide-react";
 
 import { FreshnessLabel, RiskPill } from "@/components/entry/labels";
 import { OfferText } from "@/components/entry/offer-text";
+import { endDate } from "@/lib/announced-end";
 import { FREE_TIER_TYPE_LABELS, PRODUCTION_READINESS_LABELS, RESET_PERIOD_LABELS } from "@/lib/content";
 import { pricingUrl } from "@/lib/entry-view";
 import { dayLabel, formatDay, shortUrl } from "@/lib/format";
@@ -51,6 +52,7 @@ export function FactsLabel({ entry, freshness }: { entry: AtlasEntry; freshness:
       {THICK}
       <dl>
         <FactRow term="Plan type" value={ended ? "No free plan" : FREE_TIER_TYPE_LABELS[details.freeTierType]} />
+        {!ended && entry.ends ? <FactRow term="Ends" value={endDate(entry.ends) ?? "Soon, no date yet"} /> : null}
         {!ended && details.resetPeriod !== "none" ? <FactRow term="Quota resets" value={RESET_PERIOD_LABELS[details.resetPeriod]} /> : null}
         {!ended && details.trialDays ? <FactRow term={DURATION_TERM[details.freeTierType]} value={dayLabel(details.trialDays)} /> : null}
         {!ended && credit ? <FactRow term="Credit" value={credit} /> : null}

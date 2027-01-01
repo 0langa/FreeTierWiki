@@ -1,3 +1,4 @@
+import { END_WITHOUT_DATE } from "@/lib/announced-end";
 import {
   CHANGE_KINDS,
   DOMAINS,
@@ -125,6 +126,13 @@ export function parseEntry({ kind, slug, data, now = new Date() }: ParseInput): 
     if (parsed && parsed > today) problems.push(`'${field}' must not be in the future`);
     return parsed;
   };
+  const announcedEnd = (value: unknown, field: string): string | undefined => {
+    if (value == null || value === "") return undefined;
+    if (value === END_WITHOUT_DATE || (typeof value === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(value))) return value as string;
+    const day = toDateString(value);
+    if (!day) problems.push(`'${field}' must be a day like 2027-03-01, a month like 2027-04, or ${END_WITHOUT_DATE}`);
+    return day;
+  };
   const url = (value: unknown, field: string): string | undefined => {
     const raw = optionalText(value, field);
     if (raw === undefined) return undefined;
@@ -207,12 +215,15 @@ export function parseEntry({ kind, slug, data, now = new Date() }: ParseInput): 
     lastCheckAttempt: pastDate(data.lastCheckAttempt, "lastCheckAttempt"),
     pricingUrl: url(data.pricingUrl, "pricingUrl"),
     unreachableSince: pastDate(data.unreachableSince, "unreachableSince"),
+    ends: announcedEnd(data.ends, "ends"),
     changes,
   };
 
   if (entry.freeTierDetails.freeTierType === "credit" && entry.freeTierDetails.resetPeriod !== "none") {
     problems.push("'freeTierDetails.freeTierType: credit' is a one-time credit, so 'resetPeriod' must be none; a credit that renews is always-free");
   }
+
+  if (entry.ends && entry.status === "active") problems.push("'ends' needs 'status: changed' and a 'changes' item about the announcement");
 
   if (entry.status !== "active") {
     if (changes.length === 0) problems.push(`'status: ${entry.status}' needs at least one 'changes' item`);

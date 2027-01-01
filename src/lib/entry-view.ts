@@ -26,6 +26,8 @@ export type ListItem = PlanFacts & {
   cap: PolicyConfirmation;
   ready: ProductionReadiness;
   status: EntryStatus;
+  /** The announced end of the offer, as in the entry's `ends`. */
+  ends: string | null;
   freshness: Freshness;
   haystack: string;
   rank: number;
@@ -63,10 +65,10 @@ const FRESHNESS_POINTS: Record<FreshnessState, number> = { checked: 30, stale: 1
 /** More than every other point together, so an offer that ends ranks below any always-free plan. */
 const ENDING_OFFER = -200;
 
-export function safetyScore(item: Pick<ListItem, "plan" | "risk" | "card" | "cap" | "status" | "freshness">): number {
+export function safetyScore(item: Pick<ListItem, "plan" | "risk" | "card" | "cap" | "status" | "ends" | "freshness">): number {
   if (item.status === "ended") return -1000;
   return (
-    (item.plan === "always-free" ? 0 : ENDING_OFFER) +
+    (item.plan === "always-free" && !item.ends ? 0 : ENDING_OFFER) +
     RISK_POINTS[item.risk] +
     (item.card === false ? 20 : 0) +
     (item.cap === true ? 10 : 0) +
@@ -95,6 +97,7 @@ export function toListItem(entry: AtlasEntry, now: Date): ListItem {
     ...planFacts(details),
     ready: entry.productionReadiness,
     status: entry.status,
+    ends: entry.ends ?? null,
     freshness: getFreshness(entry, now),
     haystack: searchWords([entry.title, entry.provider, DOMAIN_LABELS[entry.domain], entry.description, ...entry.tags]),
     rank: Math.round((entry.usefulnessScore * 0.65 + entry.popularityScore * 0.35) * 10) / 10,
@@ -153,6 +156,7 @@ const EXPLORER_FIELDS = Object.keys({
   term: 0,
   ready: 0,
   status: 0,
+  ends: 0,
   freshness: 0,
   haystack: 0,
   rank: 0,

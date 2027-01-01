@@ -26,7 +26,7 @@ Each entry has the facts shown on its page:
 | `url`, `markdownUrl` | The entry page, as HTML and as Markdown |
 | `answer` | One sentence: is it free, what you get, and whether it can bill you |
 | `status` | `active` or `changed` (the free tier changed recently). Older exports may include `ended`. |
-| `planType` | `always-free` (no end date), `credit` (given once), `trial`, or `time-limited` |
+| `planType` | `always-free` (no time limit of its own), `credit` (given once), `trial`, or `time-limited` |
 | `cardRequired`, `hardCap` | `true`, `false`, or `"unknown"` when the provider does not publish it clearly |
 | `billingRisk` | `none`, `low`, `medium`, or `high`; see [How we rate](https://freetier.wiki/about/) |
 | `resets` | How often the free quota refills: `hourly`, `daily`, `weekly`, or `monthly`. `none` means there is no quota to use up, `unknown` that the provider does not publish the period. |
@@ -38,6 +38,7 @@ Each entry has the facts shown on its page:
 | `lastCheckAttempt` | Day of a later inconclusive check, or `null`. A failed attempt leaves `lastChecked` at the last completed comparison. |
 | `lastUpdated` | Day the entry data last changed |
 | `unreachableSince` | Day since which the provider's site has been unreachable, or `null`. After 7 days the entry is left out of the file until the site is back. |
+| `ends` | When the whole free offer ends, as the provider announced it: a day (`2027-03-01`), a month (`2027-04`), or `soon` without a date. `null` when no end is announced. After the date the entry is left out of the file. |
 | `pricingUrl`, `officialUrl`, `docsUrl`, `sources` | Official pages |
 
 "Unknown" is not "no". An entry with `cardRequired: "unknown"` may still ask for a card.

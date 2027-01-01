@@ -1,3 +1,4 @@
+import { endDate } from "@/lib/announced-end";
 import { creditLabel, planFacts } from "@/lib/plan-type";
 import type { AtlasEntry, FreeTierType, ProductionReadiness } from "@/types/content";
 
@@ -8,7 +9,7 @@ export function bySafety(entries: AtlasEntry[]): AtlasEntry[] {
   const score = (entry: AtlasEntry) => {
     if (entry.status === "ended") return -100;
     const details = entry.freeTierDetails;
-    return (details.freeTierType === "always-free" ? 0 : -50) + (details.requiresCard === false ? 8 : 0) + (details.hasHardCap === true ? 6 : 0) + (details.overageRisk === "none" ? 4 : 0) - RISK_RANK[details.overageRisk];
+    return (details.freeTierType === "always-free" && !entry.ends ? 0 : -50) + (details.requiresCard === false ? 8 : 0) + (details.hasHardCap === true ? 6 : 0) + (details.overageRisk === "none" ? 4 : 0) - RISK_RANK[details.overageRisk];
   };
   return [...entries].sort((a, b) => score(b) - score(a) || a.title.localeCompare(b.title));
 }
@@ -151,10 +152,14 @@ export function spanIn(line: string): Span | undefined {
   return match ? spanFrom(match[1], match[2]) : undefined;
 }
 
-export type OfferKind = FreeTierType | "renewing-credit";
+export type OfferKind = FreeTierType | "renewing-credit" | "announced-end";
 
-/** The plan type, with always-free plans that give a credit each period named apart from the other always-free ones. */
+/**
+ * The plan type, with always-free plans that give a credit each period named apart from the other always-free ones, and
+ * every offer whose provider has announced its end in a group of its own.
+ */
 export function offerKind(entry: AtlasEntry): OfferKind {
+  if (entry.ends) return "announced-end";
   const { freeTierType, monthlyCreditAmount } = entry.freeTierDetails;
   return freeTierType === "always-free" && monthlyCreditAmount ? "renewing-credit" : freeTierType;
 }
@@ -163,7 +168,7 @@ export function offerKind(entry: AtlasEntry): OfferKind {
 export function offerBit(entry: AtlasEntry): string {
   const details = entry.freeTierDetails;
   const facts = planFacts(details);
-  const bit = facts.quota ? creditLabel(details) : facts.term;
+  const bit = entry.ends ? (endDate(entry.ends) ?? "no date yet") : facts.quota ? creditLabel(details) : facts.term;
   return bit ? `${entry.title} (${bit})` : entry.title;
 }
 
@@ -174,14 +179,14 @@ function offerGroup(label: string, group: AtlasEntry[]): string {
 }
 
 /**
- * Says which entries are not always free and what each one is. One-time credits, trials, and timed offers are named
- * apart because they end in different ways. Credits that renew come last: those plans are always free. "" when every
+ * Says which entries are not always free and what each one is. One-time credits, trials, timed offers, and announced
+ * shutdowns are named apart because they end in different ways. Credits that renew come last: those plans are always free. "" when every
  * entry is an always-free plan without a credit.
  */
 export function describeOffers(entries: AtlasEntry[], noun = "entries"): string {
   const active = activeOnly(entries);
   const by = (kind: OfferKind) => active.filter((entry) => offerKind(entry) === kind);
-  const ending = active.filter((entry) => entry.freeTierDetails.freeTierType !== "always-free").length;
+  const ending = active.filter((entry) => entry.ends || entry.freeTierDetails.freeTierType !== "always-free").length;
   const renewing = by("renewing-credit");
   if (ending === 0 && renewing.length === 0) return "";
   const lead = ending === 0 ? `All ${active.length} ${noun} are always free.` : `${ending} of ${active.length} ${noun} ${ending === 1 ? "is" : "are"} not always free.`;
@@ -189,6 +194,7 @@ export function describeOffers(entries: AtlasEntry[], noun = "entries"): string 
     offerGroup("One-time credits that do not renew", by("credit")),
     offerGroup("Trials", by("trial")),
     offerGroup("Offers that end after a set time", by("time-limited")),
+    offerGroup("Offers whose provider has announced the end", by("announced-end")),
     offerGroup("Always free with a credit that renews", renewing),
   ].filter(Boolean);
   return `${lead} ${parts.join(" ")}`;

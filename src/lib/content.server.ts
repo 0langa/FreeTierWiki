@@ -2,6 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 
+import { endIfPast } from "@/lib/announced-end";
 import { splitCatalog } from "@/lib/availability";
 import { BUILD_NOW } from "@/lib/build-info";
 import { readRemovals } from "@/lib/changelog-file";
@@ -14,7 +15,8 @@ import type { AtlasEntry, AtlasEntryWithBody, ContentKind, RemovalRecord } from 
 
 async function load() {
   const files = await listContentFiles(CONTENT_DIR);
-  const loaded = await Promise.all(files.map((file) => readEntryFile(file)));
+  const read = await Promise.all(files.map((file) => readEntryFile(file)));
+  const loaded = read.map(({ entry, body }) => ({ entry: endIfPast(entry, BUILD_NOW), body }));
   const entries = loaded.map(({ entry }) => entry).sort((a, b) => a.title.localeCompare(b.title));
   // Unreachable entries hide after a week, counted from the build day like the freshness labels.
   const { catalog, ended, unreachable } = splitCatalog(entries, BUILD_NOW);

@@ -1,3 +1,4 @@
+import { endPhrase } from "@/lib/announced-end";
 import { DOMAIN_LABELS, OVERAGE_RISK_LABELS } from "@/lib/content";
 import { pendingCheck } from "@/lib/freshness";
 import { absoluteUrl } from "@/lib/links";
@@ -67,7 +68,12 @@ function entryBlock(entry: AtlasEntry): string {
     entry.lastVerified ? `checked ${entry.lastVerified}` : `data from ${entry.lastUpdated}, not re-checked`,
     attempt && `unconfirmed on ${attempt}`,
   ].filter(Boolean);
-  const status = entry.status === "ended" ? "**The free tier has ended.** " : entry.status === "changed" ? "**The free tier changed recently.** " : "";
+  const ends = entry.ends && (endPhrase(entry.ends) ?? "soon, with no date yet");
+  const status =
+    entry.status === "ended" ? "**The free tier has ended.** "
+    : ends ? `**The free tier ends ${ends}.** `
+    : entry.status === "changed" ? "**The free tier changed recently.** "
+    : "";
   return [
     `### ${entry.title}`,
     "",

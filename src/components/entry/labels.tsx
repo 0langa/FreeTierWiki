@@ -1,3 +1,4 @@
+import { endLabel } from "@/lib/announced-end";
 import { FREE_TIER_TYPE_LABELS, OVERAGE_RISK_LABELS } from "@/lib/content";
 import { formatDay, formatMonth } from "@/lib/format";
 import type { Freshness } from "@/lib/freshness";
@@ -20,9 +21,11 @@ export function RiskPill({ risk, withLabel = true }: { risk: OverageRisk; withLa
   );
 }
 
-export function StatusPill({ status }: { status: EntryStatus }) {
-  if (status === "active") return null;
-  return <span className={`pill ${status === "ended" ? RISK_CLASS.high : RISK_CLASS.medium}`}>{status === "ended" ? "Ended" : "Changed"}</span>;
+/** An announced end replaces "Changed", because it matters more to someone choosing a service. */
+export function StatusPill({ status, ends }: { status: EntryStatus; ends?: string | null }) {
+  if (status === "ended") return <span className={`pill ${RISK_CLASS.high}`}>Ended</span>;
+  if (ends) return <span className={`pill ${RISK_CLASS.high}`}>{endLabel(ends)}</span>;
+  return status === "changed" ? <span className={`pill ${RISK_CLASS.medium}`}>Changed</span> : null;
 }
 
 const CHANGE_CLASS: Record<ChangelogKind, string> = {

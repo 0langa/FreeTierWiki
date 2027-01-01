@@ -231,6 +231,29 @@ describe("parseEntry", () => {
     });
   });
 
+  describe("ends", () => {
+    const change = { status: "changed", lastVerified: "2026-12-08", changes: [{ date: "2026-12-08", kind: "changed", note: "Shutdown announced." }] };
+    const parse = (ends: unknown) => parseEntry({ kind: "services", slug: "neon", data: { ...baseData(), ...change, ends } });
+
+    it("reads a day, a month, or soon", () => {
+      expect(parse(undefined).ends).toBeUndefined();
+      expect(parse(new Date("2027-03-01T00:00:00.000Z")).ends).toBe("2027-03-01");
+      expect(parse("2027-03-01").ends).toBe("2027-03-01");
+      expect(parse("2027-04").ends).toBe("2027-04");
+      expect(parse("soon").ends).toBe("soon");
+    });
+
+    it("rejects anything else", () => {
+      for (const ends of ["2027-13", "2027-02-30", "April 2027", 2027]) {
+        expect(problemsOf({ ...baseData(), ...change, ends })).toEqual(["'ends' must be a day like 2027-03-01, a month like 2027-04, or soon"]);
+      }
+    });
+
+    it("needs a change note about the announcement", () => {
+      expect(problemsOf({ ...baseData(), ends: "2027-04" })).toEqual(["'ends' needs 'status: changed' and a 'changes' item about the announcement"]);
+    });
+  });
+
   it("accepts numbers in optional text fields", () => {
     const entry = parseEntry({
       kind: "services",
