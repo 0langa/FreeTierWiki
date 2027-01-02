@@ -6,7 +6,7 @@ import { EntryList } from "@/components/entry/entry-list";
 import { FactsLabel } from "@/components/entry/facts-label";
 import { FreshnessNotice } from "@/components/entry/freshness-notice";
 import { StatusPill } from "@/components/entry/labels";
-import { endIfPast, endLabel, endPhrase } from "@/lib/announced-end";
+import { endIfPast, endLabel, endPhrase, hasPassed } from "@/lib/announced-end";
 import { splitCatalog } from "@/lib/availability";
 import { bySafety, describeOffers } from "@/lib/catalog-facts";
 import { compareSafety, toListItem } from "@/lib/entry-view";
@@ -15,6 +15,7 @@ import { latestChanges } from "@/lib/home-data";
 import { llmsFullTxt } from "@/lib/llms-txt";
 import { toPublicEntry } from "@/lib/public-api";
 import type { AtlasEntry } from "@/types/content";
+import { endSignal, lastDay, pastEnd } from "../../scripts/verify/lib/ended.mjs";
 import { makeEntry } from "../support/fixtures";
 
 const now = new Date("2027-01-01T00:00:00Z");
@@ -34,7 +35,9 @@ const text = (markup: string) => markup.replace(/<[^>]+>/g, "");
 
 describe("the label", () => {
   it("names the day, the month, or neither", () => {
-    expect(["2027-03-01", "2027-04", "soon"].map(endLabel)).toEqual(["Ends 1 Mar 2027", "Ends Apr 2027", "Ending soon"]);
+    const ends = ["2027-03-01", "2027-04", "soon"];
+    expect(ends.map((value) => endLabel(value))).toEqual(["Ends 1 Mar 2027", "Ends Apr 2027", "Ending soon"]);
+    expect(ends.map((value) => endLabel(value, true))).toEqual(["Ended 1 Mar 2027", "Ended Apr 2027", "Ending soon"]);
     expect(["2027-03-01", "2027-04", "soon"].map(endPhrase)).toEqual(["on 1 Mar 2027", "in Apr 2027", undefined]);
   });
 
@@ -119,5 +122,36 @@ describe("after the announced end", () => {
       kind: "ended",
       note: "The provider announced that this free offer would end in Apr 2027.",
     });
+  });
+});
+
+describe("the ended-offers job", () => {
+  const row = (ends: string | null) => ({ name: String(ends), ends });
+
+  it("finds listed offers past their end, by the same rule as the site", () => {
+    const rows = ["2027-03-01", "2027-02", "2027-04", "2028-02", "soon", null].map(row);
+    expect(pastEnd(rows, "2027-03-01").map(({ name }) => name)).toEqual(["2027-02"]);
+    expect(pastEnd(rows, "2027-03-02").map(({ name }) => name)).toEqual(["2027-03-01", "2027-02"]);
+    expect(lastDay("2028-02")).toBe("2028-02-29");
+    for (const ends of ["2027-03-01", "2027-04", "2028-02", "2027-12", "soon"]) {
+      for (const today of ["2027-03-01", "2027-03-02", "2027-04-30", "2027-05-01", "2028-01-01", "2028-02-29", "2028-03-01"]) {
+        expect(pastEnd([row(ends)], today).length === 1, `${ends} on ${today}`).toBe(hasPassed(ends, today));
+      }
+    }
+  });
+
+  const page = (overrides: object = {}) => ({ url: "https://app.example.com/pricing", finalUrl: "https://example.com/pricing", status: 200, text: "Free plan ".repeat(60), ...overrides });
+
+  it("takes a missing pricing page or a redirect to another site as a sign that the offer is gone", () => {
+    expect(endSignal([page({ status: 404, text: "" }), page({ text: "We are shutting down." })])).toBe("gone");
+    expect(endSignal([page({ finalUrl: "https://www.sonarsource.com/" })])).toBe("gone");
+  });
+
+  it("reports a pricing page without any shutdown notice, and nothing it cannot read", () => {
+    expect(endSignal([page()])).toBe("no-notice");
+    expect(endSignal([page(), page({ text: "Twist closes on March 1, 2027." })])).toBe("notice");
+    expect(endSignal([page({ status: 403, text: "" }), page()])).toBe("unreadable");
+    expect(endSignal([page({ text: "Loading" })])).toBe("unreadable");
+    expect(endSignal([])).toBe("unreadable");
   });
 });

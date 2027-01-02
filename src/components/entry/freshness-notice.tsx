@@ -1,5 +1,6 @@
 import { Clock, TriangleAlert } from "lucide-react";
 
+import { UntilEnd } from "@/components/entry/until-end";
 import { endPhrase } from "@/lib/announced-end";
 import { unreachableSince } from "@/lib/availability";
 import { formatDay, formatMonth } from "@/lib/format";
@@ -55,8 +56,16 @@ export function FreshnessNotice({
     return (
       <>
         <Notice tone="high">
-          <strong>{when ? `This free offer ends ${when}.` : "This free offer is ending."}</strong>{" "}
-          {when ? "Plan your move before then." : "The provider has not named a date yet."}
+          <UntilEnd
+            ends={entry.ends}
+            before={
+              <>
+                <strong>{when ? `This free offer ends ${when}.` : "This free offer is ending."}</strong>{" "}
+                {when ? "Plan your move before then." : "The provider has not named a date yet."}
+              </>
+            }
+            after={<strong>This free offer ended {when}.</strong>}
+          />
           {hasAlternatives ? " See the other options below." : null}
         </Notice>
         {unreachable}

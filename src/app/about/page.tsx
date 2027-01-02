@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { FreshnessLabel, PlanLabel, RiskPill, StatusPill } from "@/components/entry/labels";
 import { PageHeader } from "@/components/site/page-header";
+import { BUILD_NOW } from "@/lib/build-info";
 import { REPO_URL } from "@/lib/links";
 import { pageUrl } from "@/lib/metadata";
 
@@ -11,6 +12,9 @@ export const metadata: Metadata = {
   description: "Learn how FreeTierWiki records free plan limits, card rules, billing risks, and source checks, and how to report outdated information.",
   ...pageUrl("/about/"),
 };
+
+// Always in the future, so the example never turns into an "Ended" label.
+const EXAMPLE_END = `${BUILD_NOW.getUTCFullYear() + 1}-03-01`;
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -80,7 +84,7 @@ export default function AboutPage() {
         <Section title="Changed and ending offers">
           <dl className="grid gap-4">
             <Term name={<StatusPill status="changed" />}>The free offer changed, or we corrected a limit that mattered. The entry says what and when.</Term>
-            <Term name={<StatusPill status="changed" ends="2027-03-01" />}>
+            <Term name={<StatusPill status="changed" ends={EXAMPLE_END} />}>
               The provider has announced that the whole free offer ends, often because the service shuts down. The label shows the day or the
               month, or “Ending soon” while there is no date. Afterwards the entry moves to{" "}
               <Link href="/ended-offers/">Ended offers</Link>.
