@@ -1,3 +1,4 @@
+import { UntilEnd } from "@/components/entry/until-end";
 import { endLabel } from "@/lib/announced-end";
 import { FREE_TIER_TYPE_LABELS, OVERAGE_RISK_LABELS } from "@/lib/content";
 import { formatDay, formatMonth } from "@/lib/format";
@@ -24,7 +25,13 @@ export function RiskPill({ risk, withLabel = true }: { risk: OverageRisk; withLa
 /** An announced end replaces "Changed", because it matters more to someone choosing a service. */
 export function StatusPill({ status, ends }: { status: EntryStatus; ends?: string | null }) {
   if (status === "ended") return <span className={`pill ${RISK_CLASS.high}`}>Ended</span>;
-  if (ends) return <span className={`pill ${RISK_CLASS.high}`}>{endLabel(ends)}</span>;
+  if (ends) {
+    return (
+      <span className={`pill ${RISK_CLASS.high}`}>
+        <UntilEnd ends={ends} before={endLabel(ends)} after={endLabel(ends, true)} />
+      </span>
+    );
+  }
   return status === "changed" ? <span className={`pill ${RISK_CLASS.medium}`}>Changed</span> : null;
 }
 

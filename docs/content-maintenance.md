@@ -192,7 +192,9 @@ Lists then show **Ends 1 Mar 2027**, **Ends Apr 2027** or **Ending soon** instea
 
 Do not set `ends` when only a part of the offer ends, such as one product of a free plan, or when it ends only for some existing accounts. Put that date in `caveats` and the body.
 
-The day itself, or the whole month, still counts as running. The first build after it treats the entry as ended: it leaves every listing, and [Ended offers](https://freetier.wiki/ended-offers/) and the changelog show it with the announced date. The MDX file does not change by itself. The next review confirms the end with the provider and archives the entry as described below, or corrects `ends`.
+The day itself, or the whole month, still counts as running. From the next day (UTC), the label and the notice say **Ended** in the visitor's browser, and the first build treats the entry as ended: it leaves every listing, and [Ended offers](https://freetier.wiki/ended-offers/) and the changelog show it with the announced date. The [ended-offers job](../.github/workflows/ended-offers.yml) asks for that build, usually within a day.
+
+The MDX file does not change by itself. The next review confirms the end with the provider and archives the entry as described below, or corrects `ends`. The job's commit message says what the provider's pages looked like, as a hint only: a missing pricing page supports the end, but a website that still loads proves nothing. If the pricing page loads and no page mentions a shutdown any more, the job opens an issue.
 
 ### Archiving an ended free tier
 

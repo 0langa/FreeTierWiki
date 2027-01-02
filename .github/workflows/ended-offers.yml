@@ -1,0 +1,56 @@
+name: Move ended offers
+
+# Four times a day, asks the live catalog whether it still lists an offer whose announced end has passed. If so, pushes
+# an empty commit to main, which makes Cloudflare Pages rebuild the site, and the build moves the offer to Ended offers.
+# The commit message says what the provider's pages look like now. If a pricing page still loads and nothing on the
+# provider's pages mentions a shutdown any more, the run also opens an issue.
+# GitHub can start a schedule hours late. Until the rebuild, the page itself already says "Ended" (until-end.tsx).
+# Most runs find nothing and stop there. End dates are whole days, so there is one rebuild per date at most, unless a
+# Cloudflare build fails and the next run has to ask again.
+
+on:
+  schedule:
+    - cron: "17 1,7,13,19 * * *"
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ended-offers
+  cancel-in-progress: false
+
+jobs:
+  move:
+    name: Rebuild when an offer has ended
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Look for listed offers past their end
+        run: |
+          set -o pipefail
+          node scripts/verify/check-ended.mjs --out "$RUNNER_TEMP" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Ask for a rebuild
+        run: |
+          [ -f "$RUNNER_TEMP/commit.txt" ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -F "$RUNNER_TEMP/commit.txt"
+          git push origin HEAD:main
+      - name: Report an end that may be off
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: Announced end passed, but the shutdown notice is gone
+        run: |
+          [ -f "$RUNNER_TEMP/issue.md" ] || exit 0
+          open=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then gh issue comment "$open" --body-file "$RUNNER_TEMP/issue.md"
+          else gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/issue.md"; fi
